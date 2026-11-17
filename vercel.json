@@ -10,6 +10,71 @@
       ],
       "destination": "https://vishwawindows.com/$1",
       "permanent": true
+    },
+    {
+      "source": "/window-repair-bandra-juhu",
+      "destination": "/window-repair-mumbai",
+      "permanent": true
+    },
+    {
+      "source": "/window-repair-worli-prabhadevi",
+      "destination": "/window-repair-mumbai",
+      "permanent": true
+    },
+    {
+      "source": "/window-repair-south-mumbai-cuffe-parade",
+      "destination": "/window-repair-mumbai",
+      "permanent": true
+    },
+    {
+      "source": "/window-repair-andheri-west-east",
+      "destination": "/window-repair-chandivali-saki-vihar",
+      "permanent": true
+    },
+    {
+      "source": "/window-repair-goregaon-malad",
+      "destination": "/window-repair-mumbai",
+      "permanent": true
+    },
+    {
+      "source": "/window-repair-santacruz-khar",
+      "destination": "/window-repair-mumbai",
+      "permanent": true
+    },
+    {
+      "source": "/window-repair-dadar-mahim",
+      "destination": "/window-repair-mumbai",
+      "permanent": true
+    },
+    {
+      "source": "/window-repair-chembur-sion",
+      "destination": "/window-repair-mumbai",
+      "permanent": true
+    },
+    {
+      "source": "/window-repair-bkc-kurla",
+      "destination": "/window-repair-mumbai",
+      "permanent": true
+    },
+    {
+      "source": "/window-repair-colaba-fort",
+      "destination": "/window-repair-mumbai",
+      "permanent": true
+    },
+    {
+      "source": "/window-repair-kandivali-borivali",
+      "destination": "/window-repair-mumbai",
+      "permanent": true
+    },
+    {
+      "source": "/window-repair-thane",
+      "destination": "/window-repair-mumbai",
+      "permanent": true
+    },
+    {
+      "source": "/window-repair-mulund-nahur",
+      "destination": "/window-repair-mulund",
+      "permanent": true
     }
   ],
   "headers": [

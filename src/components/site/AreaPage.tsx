@@ -1,27 +1,46 @@
 import type { ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import {
   Faq,
+  FinalCTA,
   Footer,
+  HowItWorks,
   Reviews,
-  ServiceAreas,
-  Services,
   StickyMobileCTA,
   WhyChooseUs,
   WorkGallery,
 } from "@/components/site/Sections";
-import { CallButton, WhatsAppButton } from "@/components/site/cta";
-import { business, businessPostalAddress, serviceCategories } from "@/config/business";
-import { CheckCircle2, ShieldCheck, Clock, Wrench, ArrowRight } from "lucide-react";
+import { CardGrid, PageHero, SignsGrid, cardClass } from "@/components/site/PageBlocks";
+import { business, businessPostalAddress, faqs, serviceCategories } from "@/config/business";
+import { areasList } from "@/config/areas";
+import { getHeroImage } from "@/config/heroImages";
+import { CheckCircle2, Wrench, ArrowRight } from "lucide-react";
 
 /** Highest-search services, each given an area-specific H3 on every area page. */
 const topAreaServices = [
   {
+    name: "Soundproof Windows",
+    path: "/soundproof-window-upgrades-mumbai",
+    text: (a: string) =>
+      `Double glazed and laminated soundproof windows for flats in ${a} facing traffic, metro or construction noise.`,
+  },
+  {
+    name: "Domal Windows",
+    path: "/domal-window-repair-mumbai",
+    text: (a: string) =>
+      `New Domal and slim Domal sliding windows and balcony doors made to size and fitted in ${a}.`,
+  },
+  {
+    name: "Mosquito Net for Windows & Balcony",
+    path: "/mosquito-net-sliding-window-mumbai",
+    text: (a: string) =>
+      `Sliding, pleated, magnetic and fixed mosquito nets for windows, balcony doors and balconies in ${a}.`,
+  },
+  {
     name: "Pigeon Net",
     path: "/pigeon-net-installation-mumbai",
     text: (a: string) =>
-      `Pigeon net (kabutar jali) and bird net for balconies, windows and AC ledges in ${a}. UV-stabilized, tight-fitted, priced per sq. ft.`,
+      `Pigeon net (kabutar jali) and bird net for balconies, windows and AC ledges in ${a}. UV-stabilized and tight-fitted. Price confirmed on WhatsApp.`,
   },
   {
     name: "Invisible Grill",
@@ -60,10 +79,10 @@ const topAreaServices = [
       `Window glass, toughened glass, shower partitions and glass railings measured and fitted in ${a}.`,
   },
   {
-    name: "Mosquito Net for Sliding Window",
-    path: "/mosquito-net-sliding-window-mumbai",
+    name: "uPVC Windows",
+    path: "/upvc-windows-mumbai",
     text: (a: string) =>
-      `Sliding, pleated and fixed mosquito nets fitted to existing aluminium windows in ${a}.`,
+      `uPVC sliding and casement windows and doors supplied, fitted and repaired in ${a}, including soundproof uPVC.`,
   },
 ] as const;
 
@@ -79,6 +98,8 @@ export type AreaPageContent = {
   h1: string;
   intro: string;
   popularComplexes?: string[];
+  localGuide?: string[];
+  faqs?: { q: string; a: string }[];
   commonIssues: readonly string[];
   whatsappMessage: string;
   locationKey: string;
@@ -91,205 +112,146 @@ export function AreaPage({
   content: AreaPageContent;
   children?: ReactNode;
 }) {
+  const heroImage = getHeroImage(`/${content.slug}`);
+  const isHub = content.areaName === "Mumbai";
+  const place = isHub ? "Mumbai" : `${content.areaName}, Mumbai`;
+
   return (
     <>
       <Header />
       <main>
-        {/* Hero Section */}
-        <section className="bg-primary px-4 py-12 sm:py-16 text-primary-foreground">
-          <div className="mx-auto max-w-4xl text-center sm:text-left">
-            <div className="inline-flex items-center gap-2 rounded-full bg-accent/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-accent border border-accent/30 mb-4">
-              <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
-              Serving {content.areaName}, Mumbai
-            </div>
-            <h1 className="hero-h1 text-white">{content.h1}</h1>
-            <p className="hero-sub mt-4 text-base sm:text-lg md:text-xl text-primary-foreground/90 leading-relaxed max-w-2xl">
-              {content.intro}
-            </p>
+        <PageHero
+          eyebrow={`Serving ${place} · Workshop at IIT Market, Powai`}
+          h1={content.h1}
+          intro={content.intro}
+          image={heroImage}
+          whatsappMessage={content.whatsappMessage}
+          locationKey={content.locationKey}
+          ctaLabel={`GET FREE QUOTE IN ${content.areaName.toUpperCase()} ➔`}
+        />
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <WhatsAppButton
-                location={content.locationKey}
-                message={content.whatsappMessage}
-                ariaLabel={`Get free window repair diagnosis in ${content.areaName} on WhatsApp`}
-                className="cta-live"
-              >
-                <span className="flex flex-col items-center leading-tight">
-                  <span className="text-sm sm:text-base font-black tracking-tight uppercase text-white font-display">
-                    GET FREE ESTIMATE IN {content.areaName.toUpperCase()} ➔
-                  </span>
-                  <span className="text-[11px] sm:text-xs font-bold text-white mt-0.5">
-                    Send Photo • 100% Free • No Fix, No Fee
-                  </span>
-                </span>
-              </WhatsAppButton>
-              <CallButton
-                location={content.locationKey}
-                variant="outline"
-                className="border-primary-foreground/30 bg-transparent text-primary-foreground hover:border-primary-foreground/60"
-              />
-            </div>
+        <SignsGrid
+          title="Common problems we solve in"
+          highlight={`${content.areaName}.`}
+          sub="Send a photo on WhatsApp. We tell you what is wrong and what it costs before we visit."
+          items={content.commonIssues}
+          whatsappMessage={content.whatsappMessage}
+          locationKey={content.locationKey}
+          notSure="Not sure what the exact problem is?"
+        />
 
-            <div className="mt-6 flex flex-wrap gap-4 text-xs sm:text-sm text-primary-foreground/75">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-green-400" /> 100% No-Fix-No-Fee Guarantee
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-4 w-4 text-accent" /> 45-Min Doorstep Service
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-blue-400" /> 6-Month Service Warranty
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* Services & Problems in this Area */}
-        <section className="px-4 py-14 bg-background">
-          <div className="mx-auto max-w-4xl">
-            <div className="text-center sm:text-left">
-              <h2 className="section-h2 text-foreground">
-                Common Window & Door Problems We Solve in {content.areaName}
-              </h2>
-              <p className="mt-2 text-sm sm:text-base text-muted-foreground">
-                Don't let local carpenters convince you to replace your entire frame for ₹15,000+.
-                We restore them to factory-smooth glide for a fraction of the cost.
-              </p>
-            </div>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {content.commonIssues.map((issue, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-3.5 rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-sm hover:border-primary/40 transition-colors"
-                >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent font-bold text-sm">
-                    ✓
-                  </span>
-                  <div>
-                    <h3 className="font-bold text-foreground text-base leading-snug">{issue}</h3>
-                    <p className="mt-1 text-xs text-muted-foreground leading-normal">
-                      Quick on-site hardware replacement without breaking walls or civil mess.
-                    </p>
-                  </div>
-                </div>
+        {content.localGuide && content.localGuide.length > 0 && (
+          <CardGrid
+            title={isHub ? "Areas" : "Window & glass work in"}
+            highlight={isHub ? "we serve." : `${content.areaName}.`}
+            tone="tint"
+          >
+            <div className="mx-auto max-w-3xl space-y-4 text-center">
+              {content.localGuide.map((p) => (
+                <p key={p} className="text-[17px] leading-relaxed font-medium text-slate-800">
+                  {p}
+                </p>
               ))}
             </div>
-
-            {/* Photo Tip Box */}
-            <div className="mt-10 rounded-2xl border-2 border-accent/40 bg-accent/10 p-6 sm:p-8 text-center sm:text-left">
-              <h3 className="font-display text-xl sm:text-2xl font-extrabold text-foreground">
-                How It Works: Show Us The Problem
-              </h3>
-              <p className="mt-2 text-sm text-foreground/80 leading-relaxed max-w-2xl">
-                Take a quick 5-second video or photo of your window/door track on your phone and
-                send it to our technicians on WhatsApp. We diagnose the issue and give you upfront
-                pricing before visiting.
-              </p>
-              <div className="mt-6">
-                <WhatsAppButton
-                  location={`${content.locationKey}_photo_box`}
-                  message={content.whatsappMessage}
-                  ariaLabel={`Get free window repair diagnosis in ${content.areaName} on WhatsApp`}
-                  className="cta-live"
-                >
-                  <span className="flex flex-col items-center leading-tight">
-                    <span className="text-sm sm:text-base font-black tracking-tight uppercase text-white font-display">
-                      SEND MY PHOTO ON WHATSAPP ➔
-                    </span>
-                    <span className="text-[11px] sm:text-xs font-bold text-white mt-0.5">
-                      Instant Diagnosis & Upfront Fixed Price
-                    </span>
-                  </span>
-                </WhatsAppButton>
-              </div>
-            </div>
-
-            <div className="mt-10">
-              <h2 className="section-h2 text-foreground">
-                Looking for Window Repair Near Me in {content.areaName}?
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-foreground/85">
-                {business.name} is an aluminium and glass workshop at IIT Market, Powai, and our
-                technicians visit homes, societies and offices in {content.areaName} every week. We
-                repair stuck sliding windows and sliding doors, replace rollers, locks and broken
-                glass, and install pigeon nets, invisible grills, mosquito nets, aluminium bathroom
-                doors, glass partitions and new aluminium sliding windows.
-              </p>
-              <p className="mt-3 text-base leading-relaxed text-foreground/85">
-                Send a photo or short video on WhatsApp. We tell you what is wrong and what it will
-                cost before anyone visits, so you never pay for a wasted trip.
-              </p>
-            </div>
-
-            <div className="mt-10">
-              <h2 className="section-h2 text-foreground">Popular Services in {content.areaName}</h2>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                {topAreaServices.map((s) => (
-                  <a
-                    key={s.path}
-                    href={s.path}
-                    className="rounded-xl border border-border bg-card p-4 hover:border-primary/40"
-                  >
-                    <h3 className="font-bold text-foreground">
-                      {s.name} in {content.areaName}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{s.text(content.areaName)}</p>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-10">
-              <h2 className="section-h2 text-foreground">Our Services in {content.areaName}</h2>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {areaServiceLinks.map((s) => (
-                  <li key={s.path}>
-                    <a
-                      href={s.path}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-sm font-semibold text-foreground hover:border-primary/40"
+            {content.popularComplexes && content.popularComplexes.length > 0 && (
+              <div className="mt-12">
+                <h2 className="text-center text-xl sm:text-2xl font-black uppercase tracking-wide text-primary font-display">
+                  Societies &amp; complexes we serve in {content.areaName}
+                </h2>
+                <ul className="mt-6 flex flex-wrap justify-center gap-2.5">
+                  {content.popularComplexes.map((c) => (
+                    <li
+                      key={c}
+                      className="flex items-center gap-2 rounded-full border-2 border-border/60 bg-white px-4 py-2 text-sm font-bold text-primary shadow-sm"
                     >
-                      <span>
-                        {s.name} in {content.areaName}
-                      </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </CardGrid>
+        )}
 
-            {children}
+        <CardGrid
+          title="Popular services in"
+          highlight={`${content.areaName}.`}
+          sub="Tap a service for details, photos and FAQs."
+        >
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {topAreaServices.map((s) => (
+              <a key={s.path} href={s.path} className={`${cardClass} group block`}>
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary/20">
+                  <Wrench aria-hidden="true" className="h-5 w-5 text-primary" strokeWidth={2.5} />
+                </span>
+                <h3 className="mt-4 text-[18px] font-black leading-tight tracking-wide text-primary font-display uppercase group-hover:underline underline-offset-4">
+                  {s.name} in {content.areaName}
+                </h3>
+                <p className="mt-2.5 text-[14px] leading-relaxed font-medium text-slate-700">
+                  {s.text(content.areaName)}
+                </p>
+              </a>
+            ))}
           </div>
-        </section>
+          <ul className="mt-10 flex flex-wrap justify-center gap-2">
+            {areaServiceLinks.map((s) => (
+              <li key={s.path}>
+                <a
+                  href={s.path}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-1.5 text-[13px] font-semibold text-foreground hover:border-primary/40 hover:text-primary"
+                >
+                  {s.name} in {content.areaName}
+                  <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </CardGrid>
 
-        <Services />
-        <WhyChooseUs />
+        <HowItWorks />
+
+        {children}
+
         <Reviews />
+        <WhyChooseUs />
         <WorkGallery />
-        <ServiceAreas />
-        <Faq />
 
-        {/* Final CTA */}
-        <section className="bg-navy px-4 py-16 text-primary-foreground text-center">
-          <div className="mx-auto max-w-3xl">
-            <h2 className="section-h2 text-white">
-              NEED WINDOW REPAIR IN {content.areaName.toUpperCase()}?
-            </h2>
-            <p className="mt-3 text-base text-primary-foreground/80">
-              Message us right now on WhatsApp. Send a photo and get expert assistance within
-              minutes.
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row">
-              <WhatsAppButton
-                location={`${content.locationKey}_bottom_cta`}
-                message={content.whatsappMessage}
-                ariaLabel={`Get free window repair diagnosis in ${content.areaName} on WhatsApp`}
-              />
-              <CallButton location={`${content.locationKey}_bottom_cta`} />
-            </div>
+        <Faq
+          items={[...(content.faqs ?? []), ...faqs]}
+          sub={`Questions from homeowners in ${content.areaName}.`}
+        />
+
+        <CardGrid
+          title={isHub ? "Choose" : "Other areas"}
+          highlight={isHub ? "your area." : "we serve."}
+          tone="tint"
+        >
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {areasList
+              .filter((a) => a.slug !== content.slug)
+              .map((a) => (
+                <a
+                  key={a.path}
+                  href={a.path}
+                  className={`${cardClass} flex items-center justify-between gap-3`}
+                >
+                  <span className="text-[16px] font-black uppercase tracking-wide text-primary font-display">
+                    {a.name === "Mumbai" ? "All areas we serve" : `Window repair in ${a.name}`}
+                  </span>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                </a>
+              ))}
           </div>
-        </section>
+        </CardGrid>
+
+        <FinalCTA
+          line1="NEED WINDOW WORK IN"
+          line2={`${content.areaName.toUpperCase()}?`}
+          text="Send a photo on WhatsApp right now. We confirm what is needed and the exact price before anyone visits."
+          message={content.whatsappMessage}
+          location={`${content.locationKey}_bottom_cta`}
+        />
       </main>
       <Footer />
       <StickyMobileCTA />
@@ -302,11 +264,13 @@ export function areaHead({
   description,
   path,
   areaName,
+  faqs = [],
 }: {
   title: string;
   description: string;
   path: string;
   areaName: string;
+  faqs?: { q: string; a: string }[];
 }) {
   const fullUrl = `${business.siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
   return {
@@ -335,11 +299,12 @@ export function areaHead({
           url: fullUrl,
           areaServed: {
             "@type": "Place",
-            name: areaName === "Thane" ? "Thane" : `${areaName}, Mumbai`,
+            name: areaName === "Mumbai" ? "Mumbai" : `${areaName}, Mumbai`,
           },
           provider: {
             "@type": "HomeAndConstructionBusiness",
             name: business.name,
+            alternateName: business.alternateNames,
             url: business.siteUrl,
             telephone: business.phone,
             priceRange: "₹₹",
@@ -370,6 +335,22 @@ export function areaHead({
           ],
         }),
       },
+      ...(faqs.length > 0
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: faqs.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
+              }),
+            },
+          ]
+        : []),
     ],
   };
 }

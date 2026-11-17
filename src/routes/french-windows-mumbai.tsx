@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "French Windows in Powai, Mumbai | Sliding Folding Doors & Balcony Glass";
+const title = "French Windows & Sliding Folding Doors in Powai, Mumbai";
 const description =
-  "Aluminium French windows, sliding folding doors and balcony glass enclosures custom made in our Powai workshop and installed across Mumbai. Send a photo of your opening for a price.";
+  "French windows, sliding folding doors and floor-to-ceiling balcony glass made and fitted in Powai, Hiranandani, Chandivali & nearby. Send a photo for the price.";
 
 const sections = [
   {

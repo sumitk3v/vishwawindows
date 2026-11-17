@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Sliding Window Servicing & Alignment in Mumbai | Window Maintenance";
+const title = "Sliding Window Servicing & Alignment in Mumbai";
 const description =
   "Sliding window servicing in Mumbai: alignment, roller height adjustment, track cleaning and lubrication for aluminium and Domal windows. Ideal before the monsoon.";
 
@@ -18,6 +18,15 @@ const sections = [
       "We service all the windows in a flat in one visit, and can plan servicing for whole societies and offices before the monsoon.",
     ],
   },
+  {
+    h2: "Signs Your Windows Need Servicing",
+    body: [
+      "Windows have become stiff or noisy over time.",
+      "Dust and black grime keep collecting in the tracks.",
+      "Shutters rattle in the wind or leave a gap at the top.",
+      "It is just before the monsoon and you want to avoid leaks.",
+    ],
+  },
 ] as const;
 
 const faqs = [
@@ -28,6 +37,14 @@ const faqs = [
   {
     q: "Do you service all windows in a flat in one visit?",
     a: "Yes. Tell us how many windows and doors you have and we plan the visit.",
+  },
+  {
+    q: "Can servicing stop my windows rattling?",
+    a: "Often yes. Re-aligning the shutters, adjusting rollers and replacing worn brush seals usually stops rattling.",
+  },
+  {
+    q: "Is there a warranty on window servicing?",
+    a: "Yes. Parts and work come with a 6-month warranty.",
   },
 ] as const;
 

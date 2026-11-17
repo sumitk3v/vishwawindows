@@ -3,7 +3,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Shower Glass Partition & Bathroom Glass Partition in Mumbai";
 const description =
-  "Shower glass partitions, bathroom glass separators and glass shower doors in toughened glass, made to measure and fitted across Mumbai. Send a photo of your bathroom for a price.";
+  "Shower glass partitions, bathroom glass separators and glass shower doors in toughened glass, made to measure and fitted in Powai & nearby areas. Send a photo of your bathroom for a price.";
 
 const sections = [
   {
@@ -27,6 +27,14 @@ const sections = [
       "Price depends on the glass area and thickness, the type of door and the fittings. Send a photo and rough size for an exact quote.",
     ],
   },
+  {
+    h2: "How We Fit a Shower Glass Partition",
+    body: [
+      "Measure: we measure the shower area and check the walls and floor.",
+      "Make: the toughened glass is made to your size.",
+      "Fit: we fix it with rust-free fittings and seal it with silicone so water stays inside the shower area.",
+    ],
+  },
 ] as const;
 
 const faqs = [
@@ -41,6 +49,14 @@ const faqs = [
   {
     q: "Do you make office glass partitions too?",
     a: "Yes. See our aluminium and glass office partition service.",
+  },
+  {
+    q: "Do you fit shower partitions in Powai and nearby?",
+    a: "Yes. We fit shower and bathroom glass partitions in Powai, Hiranandani, Chandivali, Vikhroli, Ghatkopar, Kanjurmarg, Bhandup and Mulund.",
+  },
+  {
+    q: "What is the price of a shower glass partition?",
+    a: "It depends on the size, glass and fittings, so we do not list a fixed rate. Send a photo on WhatsApp and we confirm the exact price there.",
   },
 ] as const;
 

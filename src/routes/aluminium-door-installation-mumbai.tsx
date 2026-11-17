@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Aluminium Bathroom Door & Washroom Door in Powai, Mumbai";
+const title = "Bathroom Door in Powai, Mumbai | Aluminium & Washroom Doors";
 const description =
-  "Aluminium bathroom doors, washroom doors, aluminium sliding doors and balcony doors made and fitted in Powai & across Mumbai. Waterproof and termite-proof. Send a photo for a price.";
+  "Aluminium bathroom doors, washroom doors, aluminium sliding doors and balcony doors made and fitted in Powai & nearby areas. Waterproof and termite-proof. Send a photo for a price.";
 
 const sections = [
   {
@@ -65,7 +65,7 @@ function Page() {
   return (
     <ServicePage
       content={{
-        h1: "Aluminium Bathroom Doors & Washroom Doors in Mumbai",
+        h1: "Bathroom Doors in Mumbai: Waterproof Aluminium Bathroom & Washroom Doors",
         intro:
           "Wooden bathroom doors swell, rot and get termites in Mumbai's humidity. We fabricate aluminium bathroom doors, sliding glass balcony doors and swing doors in our Powai workshop, with powder-coated or anodized finishes, ACP or frosted glass panels, and proper locks and hinges.",
         signs: [

@@ -5,7 +5,9 @@
 
 export const business = {
   // Business details
-  name: "Vishwa Windows",
+  name: "Vishwakarma Windows",
+  // Other names the same business uses (Google Business Profile, review replies).
+  alternateNames: ["Vishwa Windows", "Vishwakarma Furnitures", "Vishwakarma Works"],
   founder: "Sumit Vishwakarma",
   tagline: "Show Us The Problem.",
   siteUrl: "https://vishwawindows.com",
@@ -28,27 +30,21 @@ export const business = {
   hours: "",
 
   primaryArea: "Mumbai",
-  areaLine: "Serving Premium High-Rises in Powai, Bandra, Worli & South Mumbai",
+  areaLine: "Serving Powai, Chandivali, Vikhroli, Ghatkopar, Kanjurmarg, Bhandup & Mulund",
 
+  // Must match the service areas listed on the Google Business Profile.
   serviceAreas: [
-    "Powai & Hiranandani",
-    "Chandivali & Saki Vihar",
-    "Bandra & Juhu",
-    "Worli & Prabhadevi",
-    "South Mumbai & Cuffe Parade",
-    "Andheri West & East",
-    "Vikhroli & Ghatkopar",
-    "Kanjurmarg & Bhandup",
-    "Mulund & Nahur",
-    "Goregaon & Malad",
-    "Santacruz & Khar",
-    "Dadar & Mahim",
-    "Chembur & Sion",
-    "BKC & Kurla",
-    "Colaba & Fort",
-    "Kandivali & Borivali",
-    "Thane",
-    "Premium Mumbai Complexes",
+    "Powai",
+    "Hiranandani Gardens",
+    "Chandivali",
+    "Saki Vihar",
+    "Vikhroli East",
+    "Ghatkopar",
+    "Kanjurmarg East",
+    "Kanjurmarg West",
+    "Bhandup East",
+    "Bhandup West",
+    "Mulund",
   ],
 } as const;
 
@@ -75,18 +71,18 @@ export function whatsappLink(message: string = whatsappMessages.default) {
 }
 
 export const problems = [
-  { title: "Sliding Glass Door Not Moving", desc: "Lifting a heavy balcony door with both hands just to walk out? Ruining your back every day.", icon: "🚪" },
-  { title: "Window Won't Slide Or Jammed", desc: "Stuck halfway? Pushing with all your strength and worrying the glass panel might shatter.", icon: "🪟" },
-  { title: "Crushed Rollers & Screeching Sound", desc: "Horrible grinding noise every time you touch it. Flattened wheels are cutting into the track.", icon: "⚙️" },
-  { title: "Bent Track Or Window Jumping Off", desc: "Track is dented, warped, or full of grime. Window wobbles and jumps off the channel.", icon: "📏" },
-  { title: "Broken Lock, Latch Or Handle", desc: "Can't lock it securely at night? Or broken handles cutting your fingers every time you pull.", icon: "🔒" },
-  { title: "Cracked Or Broken Window Glass", desc: "Dangerous safety hazard waiting to fall, especially in high-rise winds and around kids.", icon: "💥" },
-  { title: "Monsoon Rain Leakage & Drafts", desc: "Water pooling on the sill during heavy Mumbai rains, or expensive AC cooling escaping.", icon: "🌧️" },
-  { title: "Loud Street Traffic & Rattling Noise", desc: "Traffic horns and construction noise keeping you awake. Single glass window rattles in the wind.", icon: "📢" },
-  { title: "Torn Mosquito Net Or Bird Menace", desc: "Mosquitoes entering your home every evening, or pigeons nesting on your balcony tracks.", icon: "🦟" },
-  { title: "Kitchen Exhaust Duct Or Ventilator", desc: "Chimney duct won't fit through the glass, or bathroom ventilator louvers need repair.", icon: "🍳" },
-  { title: "Heavy Domal Sliding Door Issues", desc: "Heavy luxury Domal panel tilted, dragging on the marble frame, or extremely stiff to slide.", icon: "🏢" },
-  { title: "Need Brand New Custom Windows", desc: "Old wooden/iron frames are rusted. Want brand new Jindal aluminium sliding windows custom fitted.", icon: "🔨" },
+  { title: "Sliding Glass Door Not Moving", desc: "Lifting a heavy balcony door with both hands just to walk out? Ruining your back every day." },
+  { title: "Window Won't Slide Or Jammed", desc: "Stuck halfway? Pushing with all your strength and worrying the glass panel might shatter." },
+  { title: "Crushed Rollers & Screeching Sound", desc: "Horrible grinding noise every time you touch it. Flattened wheels are cutting into the track." },
+  { title: "Bent Track Or Window Jumping Off", desc: "Track is dented, warped, or full of grime. Window wobbles and jumps off the channel." },
+  { title: "Broken Lock, Latch Or Handle", desc: "Can't lock it securely at night? Or broken handles cutting your fingers every time you pull." },
+  { title: "Cracked Or Broken Window Glass", desc: "Dangerous safety hazard waiting to fall, especially in high-rise winds and around kids." },
+  { title: "Monsoon Rain Leakage & Drafts", desc: "Water pooling on the sill during heavy Mumbai rains, or expensive AC cooling escaping." },
+  { title: "Loud Street Traffic & Rattling Noise", desc: "Traffic horns and construction noise keeping you awake. Single glass window rattles in the wind." },
+  { title: "Torn Mosquito Net Or Bird Menace", desc: "Mosquitoes entering your home every evening, or pigeons nesting on your balcony tracks." },
+  { title: "Kitchen Exhaust Duct Or Ventilator", desc: "Chimney duct won't fit through the glass, or bathroom ventilator louvers need repair." },
+  { title: "Heavy Domal Sliding Door Issues", desc: "Heavy luxury Domal panel tilted, dragging on the marble frame, or extremely stiff to slide." },
+  { title: "Need Brand New Custom Windows", desc: "Old wooden/iron frames are rusted. Want brand new Jindal aluminium sliding windows custom fitted." },
 ] as const;
 
 export const serviceCategories = [
@@ -95,7 +91,9 @@ export const serviceCategories = [
     items: [
       { name: "Sliding Glass Door Repair Mumbai", path: "/sliding-door-repair-powai", desc: "Looking for sliding glass door repair near me? Heavy balcony door stuck, off-track, or dragging? We fix it fast." },
       { name: "Aluminium Sliding Window Repair", path: "/sliding-window-repair-powai", desc: "Trouble opening or closing? We fix jammed sliding windows and window sliders instantly. Send a photo for quick diagnosis." },
+      { name: "Aluminium Window Repair", path: "/aluminium-window-repair-powai", desc: "Repair for aluminium sliding and Domal windows: rollers, corner joints, rubber and fittings, without replacing the frame." },
       { name: "Sliding Window Roller & Wheels Replacement", path: "/window-roller-repair-powai", desc: "We provide sliding window wheels replacement, new rollers for sliding glass doors, and track repair to restore effortless sliding." },
+      { name: "Sliding Window Track Repair", path: "/window-track-repair-powai", desc: "Bent, worn or dirty bottom tracks repaired or replaced so shutters stop jumping off and slide smoothly." },
       { name: "Lock & Latch Replacement", path: "/window-lock-repair-powai", desc: "Replace sliding glass door locks, aluminium latches and handles for smooth & secure operation." },
       { name: "Window Glass Replacement", path: "/window-glass-replacement-powai", desc: "Cracked or broken sliding door glass repair and window glass pane replacement with safe cleanup." },
       { name: "Glass Shop & Toughened Glass", path: "/glass-shop-powai", desc: "Window glass, toughened (tuffen) glass, frosted bathroom glass and mirrors cut to size and fitted from our IIT Market, Powai workshop." },
@@ -105,11 +103,12 @@ export const serviceCategories = [
   {
     category: "Specialty Upgrades & Installations",
     items: [
-      { name: "Soundproof Window Upgrades", path: "/soundproof-window-upgrades-mumbai", desc: "Improve noise insulation with acoustic double glass. Sleep peacefully without traffic or monsoon noise." },
-      { name: "Domal & Slim Domal Windows", path: "/domal-window-repair-mumbai", desc: "Professional repair, heavy bearing replacement, and servicing for premium Domal sliding doors & windows." },
+      { name: "Soundproof & Double Glazed Windows", path: "/soundproof-window-upgrades-mumbai", desc: "Improve noise insulation with acoustic double glass. Sleep peacefully without traffic or monsoon noise." },
+      { name: "Domal & Slim Domal Windows", path: "/domal-window-repair-mumbai", desc: "New Domal and slim Domal sliding windows and doors made to size, plus Domal bearing, lock and track repair." },
       { name: "Invisible Grills For Balconies & Windows", path: "/invisible-grills-mumbai", desc: "SS316 marine-grade stainless steel invisible grills for high-rise balconies and windows. Child-safe, rust-proof and keeps your open view." },
       { name: "Pigeon Net Installation", path: "/pigeon-net-installation-mumbai", desc: "UV-stabilized pigeon & bird nets for balconies, windows, AC ducts and building shafts. Stops nesting and droppings for good." },
-      { name: "Mosquito Net For Sliding Windows", path: "/mosquito-net-sliding-window-mumbai", desc: "Pleated, sliding and fixed insect mesh fitted to your existing aluminium sliding windows and balcony doors." },
+      { name: "Balcony Safety Nets", path: "/safety-nets-installation-mumbai", desc: "Child and pet safety nets for balconies, windows and ducts, plus anti-bird spikes." },
+      { name: "Mosquito Net For Windows & Balcony", path: "/mosquito-net-sliding-window-mumbai", desc: "Sliding, pleated, magnetic and fixed insect mesh for windows, balcony doors and open balconies." },
       { name: "Rubber, Gasket & Silicone Sealing", path: "/rubber-gasket-sealing-mumbai", desc: "Stop water leakage, drafts & black dust. High-durability EPDM rubber seals and monsoon waterproofing." },
       { name: "Aluminium Partition & Shutter Repair", path: "/aluminium-partition-repair-mumbai", desc: "Fix loose, jammed or damaged commercial office partitions, floor springs, and aluminium frames." },
       { name: "Custom Window Modification", path: "/custom-window-modification-mumbai", desc: "Upgrade old windows with custom sizing, extra mosquito tracks, and modern security hardware." },
@@ -119,7 +118,8 @@ export const serviceCategories = [
     category: "New Window Fabrication & Installation",
     items: [
       { name: "Brand New Aluminium Sliding Windows", path: "/new-window-installation-mumbai", desc: "Custom designed, fabricated & installed from our Powai workshop. High-grade Jindal aluminium, smooth-glide rollers, and premium powder-coated finishes." },
-      { name: "New Domal & Slim Profile Systems", desc: "Heavy-duty luxury Domal sliding systems for high-rises and large balcony openings. Maximum wind resistance and acoustic sound isolation." },
+      { name: "uPVC Windows & Doors", path: "/upvc-windows-mumbai", desc: "uPVC sliding and casement windows and doors supplied, installed and repaired, including soundproof uPVC with double-glazed glass." },
+      { name: "New Domal & Slim Profile Systems", path: "/domal-window-repair-mumbai", desc: "Heavy-duty luxury Domal sliding systems for high-rises and large balcony openings. Maximum wind resistance and acoustic sound isolation." },
       { name: "Aluminium Doors & Bathroom Doors", path: "/aluminium-door-installation-mumbai", desc: "Waterproof aluminium bathroom doors, sliding & swing glass doors and balcony doors, custom fabricated and installed." },
       { name: "Bathroom Windows & Exhaust Fan Ventilators", path: "/bathroom-window-mumbai", desc: "Aluminium bathroom windows, louvre ventilators, frosted glass and exhaust fan panels for damp-free washrooms." },
       { name: "Shower & Bathroom Glass Partitions", path: "/glass-partition-mumbai", desc: "Toughened glass shower partitions, bathroom separators and sliding glass shower doors with rust-free fittings." },
@@ -158,6 +158,10 @@ export const faqs = [
     a: "Zero hidden fees. Costs depend on whether it's a standard bedroom window or a heavy 70kg balcony sliding door. When you send a 5-second video on WhatsApp, our technicians see the exact roller size and give you an upfront, fixed price before visiting. What we quote is what you pay.",
   },
   {
+    q: "Do you give a warranty on repairs and installations?",
+    a: "Yes. Every repair and installation comes with a 6-month warranty on parts and work.",
+  },
+  {
     q: "What if you come to my house and cannot fix the problem?",
     a: "You pay ₹0. Zero. Nada. We operate on a strict 'No Fix, No Fee' guarantee. If our technicians cannot get your sliding window or door to glide smoothly, you do not owe us a single rupee for the visit. All the risk is on us.",
   },
@@ -171,7 +175,7 @@ export const faqs = [
   },
   {
     q: "Which areas in Mumbai do you cover, and how quickly can you visit?",
-    a: "We provide 100% doorstep service anywhere in Mumbai — Powai, Bandra, Andheri, Worli, South Mumbai, Chembur, Ghatkopar, Goregaon, Malad, Mulund, and surrounding suburbs. Because our service vans carry heavy-duty replacement parts, we offer same-day doorstep visits. Message us early to lock in today's slot.",
+    a: "We provide doorstep service across Powai, Hiranandani, Chandivali, Saki Vihar, Vikhroli East, Ghatkopar, Kanjurmarg, Bhandup and Mulund — all close to our IIT Market, Powai workshop. Because our service vans carry heavy-duty replacement parts, we offer same-day doorstep visits. Message us early to lock in today's slot.",
   },
   {
     q: "Do you install invisible grills and pigeon nets?",

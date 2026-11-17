@@ -7,7 +7,6 @@ import {
   FinalCTA,
   Footer,
   HowItWorks,
-  NoNeedToKnow,
   Offer,
   ProblemSelector,
   Reviews,
@@ -27,9 +26,9 @@ import { business, businessPostalAddress } from "@/config/business";
 import heroVideo from "@/assets/videos/hero-sliding-window-pigeon-net-installation-mumbai.mp4";
 import heroPoster from "@/assets/images/hero-sliding-window-pigeon-net-installation-mumbai.jpg";
 
-const title = "Window Repair Near Me in Powai, Mumbai | Sliding Windows, Pigeon Nets";
+const title = "Window Repair Near Me in Powai | Pigeon Net, Invisible Grill";
 const description =
-  "Sliding window repair, new aluminium sliding windows, pigeon nets, invisible grills, toughened glass, bathroom doors & partitions from our IIT Market, Powai workshop. Free WhatsApp estimate.";
+  "Sliding window repair, uPVC & aluminium windows, pigeon nets, invisible grills and glass work from our IIT Market, Powai workshop. Free WhatsApp diagnosis.";
 const liveUrl = business.siteUrl;
 
 export const Route = createFileRoute("/")({
@@ -58,6 +57,7 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "HomeAndConstructionBusiness",
           name: business.name,
+          alternateName: business.alternateNames,
           image: `${liveUrl}${heroPoster}`,
           description,
           url: liveUrl,
@@ -65,14 +65,12 @@ export const Route = createFileRoute("/")({
           priceRange: "₹₹",
           areaServed: business.serviceAreas.map((a) => ({
             "@type": "Place",
-            name: a === "Thane" ? "Thane" : `${a}, Mumbai`,
+            name: `${a}, Mumbai`,
           })),
           address: businessPostalAddress,
           hasMap: business.googleBusinessProfileUrl,
           sameAs: [
             business.googleBusinessProfileUrl,
-            "https://www.facebook.com/vishwawindows",
-            "https://www.instagram.com/vishwawindows",
           ],
           ...(business.hours ? { openingHours: business.hours } : {}),
         }),
@@ -112,7 +110,6 @@ function Index() {
         <Offer />
         <Benefits />
         <HowItWorks />
-        <NoNeedToKnow />
 
         {/* Phase 3: Avalanche of Proof */}
         <RealWorkGallery />

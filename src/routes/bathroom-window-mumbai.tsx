@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Bathroom Window in Mumbai | Washroom Window With Exhaust Fan & Louvres";
+const title = "Bathroom Window With Exhaust Fan & Louvres in Mumbai";
 const description =
-  "Aluminium bathroom windows, washroom louvre ventilators, frosted bathroom window glass and bathroom windows with exhaust fan, made and fitted across Mumbai.";
+  "Aluminium bathroom windows, washroom louvre ventilators, frosted bathroom window glass and bathroom windows with exhaust fan, made and fitted in Powai & nearby areas.";
 
 const sections = [
   {

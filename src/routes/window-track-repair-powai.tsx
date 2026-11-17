@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Sliding Window Track Repair in Powai, Mumbai | Bent & Worn Tracks";
+const title = "Sliding Window Track Repair in Powai, Mumbai";
 const description =
   "Bent, worn or blocked sliding window track? We repair aluminium window and glass sliding door tracks in Powai & Mumbai without replacing the frame. Send a photo on WhatsApp.";
 

@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Aluminium Kitchen Cupboard & Cabinet in Mumbai | Waterproof Kitchen";
+const title = "Aluminium Kitchen Cupboard & Cabinets in Mumbai | Waterproof";
 const description =
-  "Aluminium kitchen cupboards, cabinets, trolleys and shutters made to measure in our Powai workshop and fitted across Mumbai. Waterproof and termite-proof. Send a photo for a price.";
+  "Aluminium kitchen cupboards, cabinets, trolleys and shutters made to measure in our Powai workshop and fitted in Powai & nearby areas. Waterproof and termite-proof. Send a photo for a price.";
 
 const sections = [
   {
@@ -27,6 +27,14 @@ const sections = [
       "The price depends on size, shutter type and fittings. Send a photo and rough measurements on WhatsApp for a quote.",
     ],
   },
+  {
+    h2: "How We Make Your Kitchen Cupboard",
+    body: [
+      "Measure: we visit, measure the kitchen and discuss shutters, shelves and finish.",
+      "Fabricate: the cupboard is made to size in our IIT Market, Powai workshop.",
+      "Install: we fit it on site with clean, quick work and minimal disturbance.",
+    ],
+  },
 ] as const;
 
 const faqs = [
@@ -41,6 +49,14 @@ const faqs = [
   {
     q: "Do you also make aluminium wardrobes?",
     a: "Yes. We make aluminium wardrobes and storage cupboards too.",
+  },
+  {
+    q: "How long does an aluminium kitchen cupboard take?",
+    a: "It depends on the size and design. We confirm the timeline along with the price on WhatsApp.",
+  },
+  {
+    q: "Do aluminium kitchen cupboards rust?",
+    a: "No. Aluminium does not rust, and it does not swell or get termites like wood, which makes it good for Mumbai kitchens.",
   },
 ] as const;
 

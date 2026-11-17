@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Window Glass Replacement in Powai, Mumbai | Toughened & Sliding Glass";
+const title = "Window Glass Replacement in Powai | Toughened Glass";
 const description =
   "Cracked or broken window glass? We replace sliding window glass, toughened glass, frosted bathroom glass and balcony door glass in Powai & Mumbai. Send a photo for a price.";
 
@@ -22,6 +22,15 @@ const sections = [
       "Send a photo of the whole window and the broken panel, with the rough size. We confirm the glass type, thickness and price, then cut it to size at our Powai workshop and fit it with new rubber beading, so it is sealed against rain and does not rattle.",
     ],
   },
+  {
+    h2: "Choosing the Right Replacement Glass",
+    body: [
+      "Plain glass: for regular windows where safety glass is not needed.",
+      "Toughened glass: much stronger, and breaks into small blunt pieces. Best for balcony doors, large windows and homes with children.",
+      "Frosted glass: for bathroom windows and privacy.",
+      "Laminated glass: stays in one piece if broken and reduces noise.",
+    ],
+  },
 ] as const;
 
 const faqs = [
@@ -36,6 +45,14 @@ const faqs = [
   {
     q: "Can you replace glass in a sliding door?",
     a: "Yes. We replace glass in sliding windows, balcony sliding doors, French windows and bathroom windows.",
+  },
+  {
+    q: "How fast can broken window glass be replaced?",
+    a: "Plain and frosted glass can often be cut and fitted quickly from our Powai glass shop. Toughened glass is made to order after measurement, so it takes longer.",
+  },
+  {
+    q: "Do you clean up the broken glass?",
+    a: "Yes. We remove the broken pieces safely before fitting the new glass.",
   },
 ] as const;
 

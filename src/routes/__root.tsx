@@ -78,11 +78,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Window Repair in Powai | Sliding & Aluminium Window Repair" },
+      { title: "Vishwakarma Windows | Window Repair & Pigeon Nets in Powai" },
       {
         name: "description",
         content:
-          "Window repair in Powai — sliding windows, aluminium windows, rollers, tracks, locks, handles and glass. Send a photo on WhatsApp.",
+          "Window repair, uPVC & aluminium windows, pigeon nets, invisible grills, mosquito nets and glass work in Powai, Chandivali, Vikhroli, Kanjurmarg, Bhandup & Mulund.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: business.name },
@@ -91,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "Vishwa Windows - Sliding Window & Glass Door Repair Mumbai",
+        content: "Vishwakarma Windows - Sliding Window & Glass Door Repair Mumbai",
       },
     ],
     links: [

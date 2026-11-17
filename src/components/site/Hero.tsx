@@ -31,16 +31,16 @@ export function Hero() {
               <span className="relative inline-flex h-3 w-3 sm:h-3.5 sm:w-3.5 rounded-full bg-[#e84141] shadow-[0_0_8px_rgba(232,65,65,0.8)]"></span>
             </span>
             <span className="tracking-wide sm:tracking-wider text-white font-extrabold text-[11px] sm:text-xs md:text-sm uppercase leading-tight font-sans">
-              ATTENTION MUMBAI: STUCK SLIDING WINDOW? READ THIS.
+              STUCK SLIDING WINDOW? REPAIR IT, DON'T REPLACE IT.
             </span>
           </div>
 
-          <h1 className="hero-h1 max-w-2xl font-extrabold uppercase tracking-tight text-white font-display">
-            <span className="mb-3 block text-sm sm:text-base font-bold normal-case tracking-normal text-accent font-sans">
-              Sliding Window Repair, Invisible Grills &amp; Pigeon Nets in Powai, Mumbai
-            </span>
-            Don't Pay <span className="highlighter">₹15,000</span> For New Windows When Your Old Ones Just Need A <span className="text-red-500">45-Minute Fix</span>
+          <h1 className="mb-3 block max-w-2xl text-sm sm:text-base font-bold normal-case tracking-normal text-accent font-sans">
+            Sliding Window Repair, Invisible Grills &amp; Pigeon Nets in Powai, Mumbai
           </h1>
+          <p className="hero-h1 max-w-2xl font-extrabold uppercase tracking-tight text-white font-display">
+            Don't Pay <span className="highlighter">₹15,000</span> For New Windows When Your Old Ones Just Need A <span className="text-red-500">45-Minute Fix</span>
+          </p>
           <p className="hero-sub mt-4 sm:mt-6 max-w-lg font-medium text-primary-foreground/90">
             Is your sliding door stuck? Does your maid need both hands just to move it 2 inches? Local mistris say: <i>"Pura window change karna padega."</i> <b>Don't believe them.</b>
           </p>
@@ -48,9 +48,6 @@ export function Hero() {
             We replace crushed bottom wheels with heavy-duty steel bearings so your windows glide with <span className="highlighter">One Single Finger</span>. No fix, no fee.
           </p>
 
-          <div className="mt-6 flex justify-center sm:justify-start text-[40px] animate-bounce">
-             👇
-          </div>
 
           <div className="mt-8 flex flex-col gap-4">
             <WhatsAppButton location="hero" className="cta-live pulse shadow-[var(--shadow-cta)]" />
@@ -73,6 +70,9 @@ export function Hero() {
             </p>
             <ul className="mt-2 flex flex-wrap gap-2">
               {[
+                { to: "/soundproof-window-upgrades-mumbai", label: "Soundproof Windows" },
+                { to: "/domal-window-repair-mumbai", label: "Domal Windows" },
+                { to: "/mosquito-net-sliding-window-mumbai", label: "Mosquito Net" },
                 { to: "/pigeon-net-installation-mumbai", label: "Pigeon Net" },
                 { to: "/invisible-grills-mumbai", label: "Invisible Grill" },
                 { to: "/new-window-installation-mumbai", label: "New Sliding Windows" },
@@ -111,27 +111,7 @@ export function Hero() {
               </span>
             </div>
 
-            <a
-              href={googleProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View Vishwa Windows 4.9-star customer reviews on Google Maps"
-              onClick={() => track("google_profile_click", { location: "hero" })}
-              className="mt-4 mx-auto flex w-fit items-center justify-center gap-2 sm:gap-3 rounded-full bg-gradient-to-b from-gray-50 to-gray-200 px-4 py-2 sm:px-6 sm:py-2.5 shadow-md transition-transform hover:scale-[1.02]"
-            >
-              <img src={wreathLeft} alt="" width={25} height={64} className="h-6 w-auto sm:h-8 shrink-0 opacity-80" aria-hidden="true" />
-              <div className="flex text-yellow-500 drop-shadow-sm">
-                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
-                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
-                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
-                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
-                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
-              </div>
-              <span className="text-[15px] sm:text-[18px] font-black uppercase tracking-tight text-gray-900 font-display pt-0.5">
-                4.9 OUT OF 120+ REVIEWS
-              </span>
-              <img src={wreathRight} alt="" width={25} height={64} className="h-6 w-auto sm:h-8 shrink-0 opacity-80" aria-hidden="true" />
-            </a>
+            <GoogleRatingBadge location="hero" />
           </div>
 
           <div className="mt-6 mx-auto flex max-w-md items-start justify-center gap-2 text-sm sm:text-base font-bold text-primary-foreground">
@@ -228,5 +208,32 @@ export function Hero() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** "Rated 4.9 on Google" badge with laurels, linking to the Business Profile. */
+export function GoogleRatingBadge({ location }: { location: string }) {
+  return (
+    <a
+      href={googleProfileUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="View Vishwakarma Windows customer reviews on Google (rated 4.9)"
+      onClick={() => track("google_profile_click", { location })}
+      className="mt-4 mx-auto flex w-fit items-center justify-center gap-2 sm:gap-3 rounded-full bg-gradient-to-b from-gray-50 to-gray-200 px-4 py-2 sm:px-6 sm:py-2.5 shadow-md transition-transform hover:scale-[1.02]"
+    >
+      <img src={wreathLeft} alt="" width={25} height={64} className="h-6 w-auto sm:h-8 shrink-0 opacity-80" aria-hidden="true" />
+      <div className="flex text-yellow-500 drop-shadow-sm">
+        <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+        <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+        <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+        <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+        <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+      </div>
+      <span className="text-[15px] sm:text-[18px] font-black uppercase tracking-tight text-gray-900 font-display pt-0.5">
+        RATED 4.9 ON GOOGLE
+      </span>
+      <img src={wreathRight} alt="" width={25} height={64} className="h-6 w-auto sm:h-8 shrink-0 opacity-80" aria-hidden="true" />
+    </a>
   );
 }

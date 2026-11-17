@@ -19,7 +19,7 @@ const sections = [
     body: [
       "Nylon and steel ball-bearing rollers for standard 2-track and 3-track aluminium sliding windows.",
       "Heavy-duty bearings for Domal and slim Domal windows and large balcony glass doors.",
-      "Rust-resistant stainless steel bearings for sea-facing flats in Bandra, Juhu, Worli and South Mumbai.",
+      "Rust-resistant stainless steel bearings for high-rise flats exposed to monsoon moisture and dust.",
     ],
   },
 ] as const;

@@ -9,6 +9,14 @@ export type AreaDetail = {
   commonIssues: string[];
   whatsappMessage: string;
   locationKey: string;
+  /** Localities from the Google Business Profile that this page covers. */
+  localities: string[];
+  /** Housing societies we serve in this area. */
+  popularComplexes: string[];
+  /** Area-specific paragraphs shown on the area page. */
+  localGuide: string[];
+  /** Area-specific FAQs (also output as FAQPage structured data). */
+  faqs: { q: string; a: string }[];
 };
 
 export const areasList: AreaDetail[] = [
@@ -16,12 +24,12 @@ export const areasList: AreaDetail[] = [
     name: "Powai & Hiranandani",
     slug: "window-repair-powai-hiranandani",
     path: "/window-repair-powai-hiranandani",
-    title: "Window Repair in Powai & Hiranandani | Sliding Window, Pigeon Net & Invisible Grill",
+    title: "Window Repair in Powai & Hiranandani | Pigeon Net & Invisible Grill",
     description:
       "Window repair near me in Powai & Hiranandani: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
     h1: "Window Repair, Pigeon Nets & Invisible Grills in Powai & Hiranandani",
     intro:
-      "Stuck or noisy sliding windows in Hiranandani Gardens or Powai high-rises? Send us a quick photo or video on WhatsApp for an upfront estimate and fast on-site repair.",
+      "Stuck or noisy sliding windows in Hiranandani Gardens, Hiranandani Highland, Regent Hill, Lake Florence, L&T Elixir Reserve or L&T Emerald Isle? Send us a quick photo or video on WhatsApp for an upfront estimate and fast on-site repair.",
     commonIssues: [
       "Jammed heavy balcony sliding doors in high-rise towers",
       "Worn-out nylon rollers grinding on aluminium tracks",
@@ -31,18 +39,29 @@ export const areasList: AreaDetail[] = [
     whatsappMessage:
       "Hi, I live in Powai / Hiranandani and have a window/sliding door problem. I am sending a photo/video. Please give me an estimate.",
     locationKey: "area_powai_hiranandani",
+    localities: ["Powai", "Hiranandani Gardens"],
+    popularComplexes: ["Hiranandani Highland", "Hiranandani Regent Hill", "Tivoli Cooperative Housing Society", "Lake Florence Phase One", "L&T Elixir Reserve", "L&T Emerald Isle"],
+    localGuide: [
+      "Our workshop is at IIT Market, Powai, so Powai and Hiranandani Gardens are the areas we reach fastest. Most calls here are for heavy balcony sliding doors and bedroom sliding windows in high-rise towers that have become stiff, noisy or have jumped off the track.",
+      "Hiranandani towers like Highland, Regent Hill and Lake Florence, and newer projects like L&T Emerald Isle and L&T Elixir Reserve, also ask us for invisible grills on balconies, pigeon nets for utility areas, and toughened glass cut and fitted from our glass shop.",
+      "Recent work here includes window barrel and fitting replacement in Hiranandani, Powai."
+    ],
+    faqs: [
+      { q: "How fast can you reach Powai and Hiranandani?", a: "Our workshop is at IIT Market, Powai, so this is our closest area. Send a photo on WhatsApp and we usually offer a same-day visit." },
+      { q: "Do you have a glass shop near Hiranandani?", a: "Yes. Our glass shop at IIT Market, Powai cuts window glass, toughened glass, frosted bathroom glass and mirrors to size and fits them on site." },
+      { q: "Can you install invisible grills in Hiranandani towers?", a: "Yes. We fit SS316 invisible grills on balconies and windows in Hiranandani Gardens and Powai towers. Send a balcony photo and the floor number for the price." },
+    ],
   },
   {
     name: "Chandivali & Saki Vihar",
     slug: "window-repair-chandivali-saki-vihar",
     path: "/window-repair-chandivali-saki-vihar",
-    title:
-      "Window Repair in Chandivali & Saki Vihar | Sliding Window, Pigeon Net & Invisible Grill",
+    title: "Window Repair in Chandivali & Saki Vihar | Pigeon Net & Invisible Grill",
     description:
       "Window repair near me in Chandivali & Saki Vihar: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
     h1: "Window Repair, Pigeon Nets & Invisible Grills in Chandivali & Saki Vihar",
     intro:
-      "Serving Nahar Amrit Shakti, Raheja Vihar, and Chandivali societies. We restore jammed sliding panels and heavy glass balcony doors to smooth operation.",
+      "Serving Nahar Amrit Shakti, Shapoorji Pallonji Vicinia, Mahindra Alcove, Godrej Urban Park, Amaryllis Towers, Raheja Vihar, NG Complex and offices at Boomerang and L&T Business Park across Chandivali and Saki Vihar. We restore jammed sliding panels and heavy glass balcony doors to smooth operation.",
     commonIssues: [
       "Sliding windows stuck or requiring heavy effort to push",
       "Corroded bearings due to dust and moisture",
@@ -52,97 +71,28 @@ export const areasList: AreaDetail[] = [
     whatsappMessage:
       "Hi, I need window repair service in Chandivali / Saki Vihar. Sending a photo of the issue.",
     locationKey: "area_chandivali",
-  },
-  {
-    name: "Bandra & Juhu",
-    slug: "window-repair-bandra-juhu",
-    path: "/window-repair-bandra-juhu",
-    title: "Window Repair in Bandra & Juhu | Sliding Window, Pigeon Net & Invisible Grill",
-    description:
-      "Window repair near me in Bandra & Juhu: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
-    h1: "Window Repair, Pigeon Nets & Invisible Grills in Bandra & Juhu",
-    intro:
-      "Coastal air in Bandra & Juhu quickly corrodes cheap window rollers and tracks. We install high-grade, rust-resistant heavy-duty bearings for smooth, quiet sliding.",
-    commonIssues: [
-      "Sea-breeze corrosion causing rusted roller wheels",
-      "Heavy French window and acoustic glass door jamming",
-      "Broken multipoint locks and premium window handles",
-      "Rubber gasket replacement to block coastal monsoon leaks",
+    localities: ["Chandivali", "Saki Vihar"],
+    popularComplexes: ["Nahar Amrit Shakti", "Shapoorji Pallonji Vicinia", "Mahindra Alcove", "Godrej Urban Park", "Amaryllis Towers and Plaza", "Raheja Vihar", "NG Complex", "Boomerang (Commercial)", "L&T Business Park (Commercial)"],
+    localGuide: [
+      "Chandivali and Saki Vihar have a mix of large residential towers and offices. Homes in Nahar Amrit Shakti, Raheja Vihar, Shapoorji Pallonji Vicinia, Mahindra Alcove, Godrej Urban Park and Amaryllis usually call us for sliding window repair, pigeon nets for balconies and invisible grills.",
+      "Offices in Boomerang, L&T Business Park and NG Complex call us for aluminium and glass partitions, cabin doors, floor-spring glass door repair and sliding window servicing."
     ],
-    whatsappMessage:
-      "Hi, I need window repair in Bandra / Juhu. I'm sharing a photo of my window problem.",
-    locationKey: "area_bandra_juhu",
-  },
-  {
-    name: "Worli & Prabhadevi",
-    slug: "window-repair-worli-prabhadevi",
-    path: "/window-repair-worli-prabhadevi",
-    title: "Window Repair in Worli & Prabhadevi | Sliding Window, Pigeon Net & Invisible Grill",
-    description:
-      "Window repair near me in Worli & Prabhadevi: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
-    h1: "Window Repair, Pigeon Nets & Invisible Grills in Worli & Prabhadevi",
-    intro:
-      "Experienced in servicing premium high-rise apartments and sea-facing towers in Worli and Prabhadevi. We fix heavy sliding systems safely without disturbing your home.",
-    commonIssues: [
-      "High-rise wind pressure making heavy sliding panels shudder",
-      "Domal and slim-profile sliding door roller failures",
-      "Soundproofing gasket wear causing street noise intrusion",
-      "Child safety window locks and restrictor installation",
+    faqs: [
+      { q: "Do you install office partitions in Chandivali and Saki Vihar?", a: "Yes. We make and fit aluminium and toughened glass partitions, cabins and partition doors for offices, including in Boomerang and L&T Business Park." },
+      { q: "Do you fit pigeon nets in Chandivali societies?", a: "Yes. We fit UV-stabilised pigeon nets on balconies, windows, ducts and AC ledges. Send a photo and the floor number for the price." },
+      { q: "Can you repair a balcony sliding door in Raheja Vihar or Nahar?", a: "Yes. Heavy balcony sliding doors that are stiff or off-track are usually fixed with new rollers and track alignment in one visit." },
     ],
-    whatsappMessage:
-      "Hi, I need sliding window repair in Worli / Prabhadevi. Sharing photos of the problem.",
-    locationKey: "area_worli_prabhadevi",
-  },
-  {
-    name: "South Mumbai & Cuffe Parade",
-    slug: "window-repair-south-mumbai-cuffe-parade",
-    path: "/window-repair-south-mumbai-cuffe-parade",
-    title:
-      "Window Repair in South Mumbai & Cuffe Parade | Sliding Window, Pigeon Net & Invisible Grill",
-    description:
-      "Window repair near me in South Mumbai & Cuffe Parade: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
-    h1: "Window Repair, Pigeon Nets & Invisible Grills in South Mumbai & Cuffe Parade",
-    intro:
-      "Serving heritage homes and luxury sea-view residences across South Mumbai. We provide custom hardware replacement that matches your existing frames perfectly.",
-    commonIssues: [
-      "Heavy vintage and modern sliding glass systems off-track",
-      "Brass and aluminium latch repair and replacement",
-      "Acoustic sealing to minimize traffic and city noise",
-      "Emergency cracked window glass pane replacement",
-    ],
-    whatsappMessage:
-      "Hi, I have a window repair requirement in South Mumbai. Sending a photo for a quote.",
-    locationKey: "area_south_mumbai",
-  },
-  {
-    name: "Andheri West & East",
-    slug: "window-repair-andheri-west-east",
-    path: "/window-repair-andheri-west-east",
-    title: "Window Repair in Andheri West & East | Sliding Window, Pigeon Net & Invisible Grill",
-    description:
-      "Window repair near me in Andheri West & East: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
-    h1: "Window Repair, Pigeon Nets & Invisible Grills in Andheri West & East",
-    intro:
-      "From Lokhandwala and Versova to Chakala and Marol, we fix jammed sliding windows, off-track balcony doors, and worn-out wheels within 45 minutes.",
-    commonIssues: [
-      "Balcony sliding door off-track and scraping the floor",
-      "Broken window handles and stuck safety locks",
-      "Damaged aluminium bottom channels and bent guide tracks",
-      "Pigeon protection nets and pleated mosquito screens",
-    ],
-    whatsappMessage: "Hi, I need window repair in Andheri. Sending photo and location details.",
-    locationKey: "area_andheri",
   },
   {
     name: "Vikhroli & Ghatkopar",
     slug: "window-repair-vikhroli-ghatkopar",
     path: "/window-repair-vikhroli-ghatkopar",
-    title: "Window Repair in Vikhroli & Ghatkopar | Sliding Window, Pigeon Net & Invisible Grill",
+    title: "Window Repair in Vikhroli & Ghatkopar | Pigeon Net & Invisible Grill",
     description:
       "Window repair near me in Vikhroli & Ghatkopar: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
     h1: "Window Repair, Pigeon Nets & Invisible Grills in Vikhroli & Ghatkopar",
     intro:
-      "Serving Godrej The Trees, Pant Nagar, Ghatkopar and surrounding societies. We eliminate screeching noise and hard-to-push window panels fast.",
+      "Serving Godrej Platinum, Godrej The Trees and MICL Aaradhya EastWind in Vikhroli East, plus The Address by Wadhwa, Kalpataru Aura, Hubtown Rising City and MICL Aaradhya OnePark along LBS Marg, Ghatkopar. We eliminate screeching noise and hard-to-push window panels fast.",
     commonIssues: [
       "Loud screeching noise when opening balcony windows",
       "Uneven gap at the top allowing dust and insects inside",
@@ -151,17 +101,28 @@ export const areasList: AreaDetail[] = [
     ],
     whatsappMessage: "Hi, I have a window problem in Ghatkopar / Vikhroli. Sending photo.",
     locationKey: "area_vikhroli_ghatkopar",
+    localities: ["Vikhroli East", "Ghatkopar"],
+    popularComplexes: ["Godrej Platinum", "Godrej The Trees", "MICL Aaradhya EastWind", "The Address by Wadhwa Group", "Kalpataru Aura", "Hubtown Rising City", "MICL Aaradhya OnePark"],
+    localGuide: [
+      "In Vikhroli East, societies like Godrej Platinum, Godrej The Trees and MICL Aaradhya EastWind call us for pigeon nets, invisible grills and mosquito nets for windows and balconies.",
+      "Along LBS Marg in Ghatkopar, towers like The Address by Wadhwa, Kalpataru Aura, Hubtown Rising City and MICL Aaradhya OnePark need sliding window repair, soundproof window upgrades against road noise, and glass work."
+    ],
+    faqs: [
+      { q: "Do you have a glass shop for Ghatkopar?", a: "Our glass shop is at IIT Market, Powai. We cut window glass, toughened glass and mirrors to size and fit them in Ghatkopar and Vikhroli." },
+      { q: "Can you reduce road noise in my Ghatkopar flat?", a: "Yes. We upgrade windows with laminated or double-glazed glass and new seals, or fit new soundproof aluminium or uPVC windows." },
+      { q: "Do you fit mosquito nets in Vikhroli East?", a: "Yes. We fit sliding, pleated, magnetic and fixed mosquito nets on windows, balcony doors and balconies." },
+    ],
   },
   {
     name: "Kanjurmarg & Bhandup",
     slug: "window-repair-kanjurmarg-bhandup",
     path: "/window-repair-kanjurmarg-bhandup",
-    title: "Window Repair in Kanjurmarg & Bhandup | Sliding Window, Pigeon Net & Invisible Grill",
+    title: "Window Repair in Kanjurmarg & Bhandup | Pigeon Net & Invisible Grill",
     description:
       "Window repair near me in Kanjurmarg & Bhandup: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
     h1: "Window Repair, Pigeon Nets & Invisible Grills in Kanjurmarg & Bhandup",
     intro:
-      "Serving Runwal Forests, Lodha Aurum, Dreams Complex and all nearby residential societies with fast, dependable on-site hardware repairs.",
+      "Serving Runwal Forests, Runwal Bliss, Runwal Avenue, Lodha Aurum Grande and Arkade Earth in Kanjurmarg, plus Mahindra Splendour, Dreams Complex, DSS Mahavir Universe Phoenix, Arkade Rare and Neelam Senroofs in Bhandup East & West with fast, dependable on-site hardware repairs.",
     commonIssues: [
       "Stuck high-rise sliding windows exposed to heavy winds",
       "Broken plastic or metal roller wheels inside the frame",
@@ -171,191 +132,58 @@ export const areasList: AreaDetail[] = [
     whatsappMessage:
       "Hi, I live in Kanjurmarg / Bhandup and need my window repaired. Here is a photo.",
     locationKey: "area_kanjurmarg_bhandup",
+    localities: ["Kanjurmarg East", "Kanjurmarg West", "Bhandup East", "Bhandup West"],
+    popularComplexes: ["Runwal Forests", "Runwal Bliss", "Runwal Avenue", "Lodha Aurum Grande", "Arkade Earth", "Mahindra Splendour", "Dheeraj Dreams / Dreams Complex", "DSS Mahavir Universe Phoenix", "Arkade Rare", "Neelam Senroofs"],
+    localGuide: [
+      "Kanjurmarg and Bhandup are full of high-rise towers like Runwal Forests, Runwal Bliss, Runwal Avenue, Lodha Aurum Grande, Arkade Earth, Mahindra Splendour, Dreams Complex, DSS Mahavir Universe Phoenix, Arkade Rare and Neelam Senroofs. Most calls are for invisible grills, pigeon nets for balconies and stuck sliding windows.",
+      "Recent work here includes a soundproof window installed in Kanjurmarg, with a noticeable drop in outside noise."
+    ],
+    faqs: [
+      { q: "Do you install soundproof windows in Kanjurmarg?", a: "Yes. We install soundproof windows with laminated or double-glazed glass and tight seals in Kanjurmarg and Bhandup flats." },
+      { q: "Do you fit invisible grills in Runwal and Lodha towers?", a: "Yes. We fit SS316 invisible grills on balconies and windows in Kanjurmarg and Bhandup towers. Send a balcony photo and the floor number for the price." },
+      { q: "Do you cover both Bhandup East and Bhandup West?", a: "Yes. We cover Kanjurmarg East and West and Bhandup East and West." },
+    ],
   },
   {
-    name: "Mulund & Nahur",
-    slug: "window-repair-mulund-nahur",
-    path: "/window-repair-mulund-nahur",
-    title: "Window Repair in Mulund & Nahur | Sliding Window, Pigeon Net & Invisible Grill",
+    name: "Mulund",
+    slug: "window-repair-mulund",
+    path: "/window-repair-mulund",
+    title: "Window Repair in Mulund | Pigeon Net & Invisible Grill",
     description:
-      "Window repair near me in Mulund & Nahur: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
-    h1: "Window Repair, Pigeon Nets & Invisible Grills in Mulund & Nahur",
+      "Window repair near me in Mulund: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
+    h1: "Window Repair, Pigeon Nets & Invisible Grills in Mulund",
     intro:
-      "Serving residential complexes in Mulund and Nahur. We arrive equipped with replacement parts to fix your window in a single quick visit.",
+      "Serving The Prestige City, Prestige Mulund, Eternia by Oberoi Realty, Kalpataru Elitus, Runwal Greens and other societies in Mulund West. We arrive equipped with replacement parts to fix your window in a single quick visit.",
     commonIssues: [
       "Windows hard to slide or jumping out of the bottom track",
       "Shattered or cracked window glass needing urgent replacement",
       "Faulty latch locks leaving windows unlocked",
       "Sealing gaps to stop monsoon rain leaks",
     ],
-    whatsappMessage: "Hi, I need window repair in Mulund / Nahur. Sending photos of the issue.",
-    locationKey: "area_mulund_nahur",
-  },
-  {
-    name: "Goregaon & Malad",
-    slug: "window-repair-goregaon-malad",
-    path: "/window-repair-goregaon-malad",
-    title: "Window Repair in Goregaon & Malad | Sliding Window, Pigeon Net & Invisible Grill",
-    description:
-      "Window repair near me in Goregaon & Malad: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
-    h1: "Window Repair, Pigeon Nets & Invisible Grills in Goregaon & Malad",
-    intro:
-      "Serving Gokuldham, Oberoi Woods, Mindspace, and residential complexes across Goregaon and Malad with professional window hardware servicing.",
-    commonIssues: [
-      "Heavy 3-track sliding balcony doors jammed or dragging",
-      "Cracked roller wheels causing damage to the bottom rail",
-      "Loose handles and missing end-caps on aluminium sashes",
-      "Noise isolation and acoustic window brush seal replacement",
+    whatsappMessage: "Hi, I need window repair in Mulund. Sending photos of the issue.",
+    locationKey: "area_mulund",
+    localities: ["Mulund"],
+    popularComplexes: ["The Prestige City", "Prestige Mulund", "Eternia by Oberoi Realty", "Kalpataru Elitus", "Runwal Greens"],
+    localGuide: [
+      "In Mulund West, large projects like The Prestige City, Prestige Mulund, Eternia by Oberoi Realty, Kalpataru Elitus and Runwal Greens ask us for invisible grills, pigeon nets and new uPVC or aluminium windows.",
+      "Older Mulund buildings mostly need sliding window repair: new rollers, locks and tracks instead of replacing the whole window."
     ],
-    whatsappMessage:
-      "Hi, I need window repair service in Goregaon / Malad. Sending photos on WhatsApp.",
-    locationKey: "area_goregaon_malad",
-  },
-  {
-    name: "Santacruz & Khar",
-    slug: "window-repair-santacruz-khar",
-    path: "/window-repair-santacruz-khar",
-    title: "Window Repair in Santacruz & Khar | Sliding Window, Pigeon Net & Invisible Grill",
-    description:
-      "Window repair near me in Santacruz & Khar: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
-    h1: "Window Repair, Pigeon Nets & Invisible Grills in Santacruz & Khar",
-    intro:
-      "Providing smooth sliding window repairs for apartments and bungalows across Khar and Santacruz. Quality parts with 6 months warranty.",
-    commonIssues: [
-      "Jammed bedroom and balcony sliding windows",
-      "Worn out bearings causing scraping friction on tracks",
-      "Damaged sliding locks and child-safety restrictors",
-      "Balcony pigeon safety nets and invisible grill mesh",
+    faqs: [
+      { q: "Do you install invisible grills in Mulund?", a: "Yes. We fit SS316 invisible grills on balconies and windows in Mulund towers. Send a balcony photo and the floor number for the price." },
+      { q: "Do you supply uPVC windows in Mulund?", a: "Yes. We supply, install and repair uPVC sliding and casement windows and doors in Mulund." },
+      { q: "Can you repair old sliding windows in Mulund instead of replacing them?", a: "Usually yes. Most stuck windows only need new rollers, locks or track repair. Send a photo on WhatsApp and we tell you what is needed." },
     ],
-    whatsappMessage: "Hi, I have a window problem in Santacruz / Khar. Sharing a photo.",
-    locationKey: "area_santacruz_khar",
   },
   {
-    name: "Dadar & Mahim",
-    slug: "window-repair-dadar-mahim",
-    path: "/window-repair-dadar-mahim",
-    title: "Window Repair in Dadar & Mahim | Sliding Window, Pigeon Net & Invisible Grill",
-    description:
-      "Window repair near me in Dadar & Mahim: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
-    h1: "Window Repair, Pigeon Nets & Invisible Grills in Dadar & Mahim",
-    intro:
-      "Serving Shivaji Park, Hindu Colony, Matunga, Dadar and Mahim with reliable, honest window restoration without costly frame replacement.",
-    commonIssues: [
-      "Old sliding windows with worn-out bottom rollers",
-      "Bent aluminium rails causing panels to stick midway",
-      "Window handles snapped or locking latches loose",
-      "Glass pane replacement and silicone weatherproofing",
-    ],
-    whatsappMessage: "Hi, I need window repair in Dadar / Mahim. Sending photo on WhatsApp.",
-    locationKey: "area_dadar_mahim",
-  },
-  {
-    name: "Chembur & Sion",
-    slug: "window-repair-chembur-sion",
-    path: "/window-repair-chembur-sion",
-    title: "Window Repair in Chembur & Sion | Sliding Window, Pigeon Net & Invisible Grill",
-    description:
-      "Window repair near me in Chembur & Sion: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
-    h1: "Window Repair, Pigeon Nets & Invisible Grills in Chembur & Sion",
-    intro:
-      "Serving high-rises and societies across Chembur and Sion. We fix screeching, heavy, or jammed windows on the spot with zero mess.",
-    commonIssues: [
-      "Stiff sliding panels needing two hands to open",
-      "Corroded tracks from dust and rainwater pooling",
-      "Broken window glass replacement with safe cleanup",
-      "Mosquito mesh replacement on existing window frames",
-    ],
-    whatsappMessage:
-      "Hi, I live in Chembur / Sion and have a window repair enquiry. Sending photo.",
-    locationKey: "area_chembur_sion",
-  },
-  {
-    name: "BKC & Kurla",
-    slug: "window-repair-bkc-kurla",
-    path: "/window-repair-bkc-kurla",
-    title: "Window Repair in BKC & Kurla | Sliding Window, Pigeon Net & Invisible Grill",
-    description:
-      "Window repair near me in BKC & Kurla: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
-    h1: "Window Repair, Pigeon Nets & Invisible Grills in BKC & Kurla",
-    intro:
-      "Providing rapid sliding window, acoustic glass and door repairs for residential apartments and commercial properties around BKC and Kalina.",
-    commonIssues: [
-      "Heavy glass sliding doors off alignment",
-      "Soundproofing upgrades to block road & airport noise",
-      "Commercial aluminium partition and sliding window maintenance",
-      "Roller bearing replacements and security lock fittings",
-    ],
-    whatsappMessage:
-      "Hi, I have a window/door repair issue in BKC / Kurla. Sending photo for quotation.",
-    locationKey: "area_bkc_kurla",
-  },
-  {
-    name: "Colaba & Fort",
-    slug: "window-repair-colaba-fort",
-    path: "/window-repair-colaba-fort",
-    title: "Window Repair in Colaba & Fort | Sliding Window, Pigeon Net & Invisible Grill",
-    description:
-      "Window repair near me in Colaba & Fort: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
-    h1: "Window Repair, Pigeon Nets & Invisible Grills in Colaba & Fort",
-    intro:
-      "Specializing in maintaining and repairing sliding windows and French doors in heritage and modern buildings across Colaba and Fort.",
-    commonIssues: [
-      "Coastal salt-air corrosion causing frozen window rollers",
-      "Heavy aluminium sash alignment and friction reduction",
-      "Lock replacements and security latches",
-      "Weather-stripping and noise reduction seals",
-    ],
-    whatsappMessage: "Hi, I have a window repair requirement in Colaba / Fort. Sending photo.",
-    locationKey: "area_colaba_fort",
-  },
-  {
-    name: "Kandivali & Borivali",
-    slug: "window-repair-kandivali-borivali",
-    path: "/window-repair-kandivali-borivali",
-    title: "Window Repair in Kandivali & Borivali | Sliding Window, Pigeon Net & Invisible Grill",
-    description:
-      "Window repair near me in Kandivali & Borivali: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
-    h1: "Window Repair, Pigeon Nets & Invisible Grills in Kandivali & Borivali",
-    intro:
-      "Serving Kandivali East and West, Thakur Village, Mahavir Nagar, Borivali East and West and nearby societies. Send a photo on WhatsApp and we tell you what is wrong and what it costs before we visit.",
-    commonIssues: [
-      "Stuck or noisy sliding windows and balcony doors",
-      "Pigeons nesting on balconies, ducts and AC ledges",
-      "Open balconies that need an invisible grill for child safety",
-      "Monsoon leakage through old window seals",
-    ],
-    whatsappMessage: "Hi, I am in Kandivali / Borivali and have a window problem. Sending a photo.",
-    locationKey: "area_kandivali_borivali",
-  },
-  {
-    name: "Thane",
-    slug: "window-repair-thane",
-    path: "/window-repair-thane",
-    title: "Window Repair in Thane | Sliding Window, Pigeon Net & Invisible Grill",
-    description:
-      "Window repair near me in Thane: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
-    h1: "Window Repair, Pigeon Nets & Invisible Grills in Thane",
-    intro:
-      "Serving Thane West, Ghodbunder Road, Majiwada, Kolshet, Vartak Nagar and Hiranandani Estate. Send a photo on WhatsApp and we tell you what is wrong and what it costs before we visit.",
-    commonIssues: [
-      "Stuck or heavy sliding windows and balcony doors in high-rise towers",
-      "Pigeons nesting on balconies and AC ledges",
-      "Open balconies that need an invisible grill for child safety",
-      "Monsoon leakage and broken rubber seals around windows",
-    ],
-    whatsappMessage: "Hi, I am in Thane and have a window problem. Sending a photo.",
-    locationKey: "area_thane",
-  },
-  {
-    name: "Premium Mumbai Complexes",
+    name: "Mumbai",
     slug: "window-repair-mumbai",
     path: "/window-repair-mumbai",
-    title: "Window Repair Near Me in Mumbai | Sliding Window, Pigeon Net, Invisible Grill",
+    title: "Window Repair Near Me in Mumbai | Pigeon Net & Invisible Grill",
     description:
       "Window repair near me in Mumbai: sliding window repair, pigeon net, invisible grill, mosquito net, glass & aluminium doors. Send a photo on WhatsApp for a free quote.",
     h1: "Window Repair, Pigeon Nets & Invisible Grills in Mumbai",
     intro:
-      "Covering premium high-rises and residential societies throughout Mumbai. Don't replace your entire frame — our technicians restore 90% of stuck windows in under 45 minutes.",
+      "Covering high-rises and societies in Powai, Chandivali, Saki Vihar, Vikhroli, Ghatkopar, Kanjurmarg, Bhandup and Mulund. Don't replace your entire frame — our technicians restore 90% of stuck windows in under 45 minutes.",
     commonIssues: [
       "Jammed or stuck sliding windows and balcony doors",
       "Screeching or broken roller wheels destroying bottom tracks",
@@ -365,6 +193,14 @@ export const areasList: AreaDetail[] = [
     whatsappMessage:
       "Hi, I am in Mumbai and need sliding window repair. Sending a photo of the problem.",
     locationKey: "area_mumbai_all",
+    localities: [],
+    popularComplexes: [],
+    localGuide: [
+      "We are based at IIT Market, Powai and serve Powai, Hiranandani Gardens, Chandivali, Saki Vihar, Vikhroli East, Ghatkopar, Kanjurmarg, Bhandup and Mulund. Pick your area below for local details and societies we serve."
+    ],
+    faqs: [
+      { q: "Which areas do you serve?", a: "Powai, Hiranandani Gardens, Chandivali, Saki Vihar, Vikhroli East, Ghatkopar, Kanjurmarg East and West, Bhandup East and West, and Mulund." },
+    ],
   },
 ];
 
@@ -373,5 +209,11 @@ export function getAreaBySlug(slug: string): AreaDetail | undefined {
 }
 
 export function getAreaByName(name: string): AreaDetail | undefined {
-  return areasList.find((a) => a.name.toLowerCase() === name.toLowerCase());
+  const n = name.toLowerCase();
+  return areasList.find(
+    (a) => a.name.toLowerCase() === n || a.localities.some((l) => l.toLowerCase() === n),
+  );
 }
+
+/** Every society and complex we list, across all areas. */
+export const allPopularComplexes: string[] = areasList.flatMap((a) => a.popularComplexes);

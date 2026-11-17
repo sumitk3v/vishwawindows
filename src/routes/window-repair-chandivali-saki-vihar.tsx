@@ -11,6 +11,7 @@ export const Route = createFileRoute("/window-repair-chandivali-saki-vihar")({
       description: area.description,
       path: area.path,
       areaName: area.name,
+      faqs: area.faqs,
     }),
   component: () => <AreaPage content={{ ...area, areaName: area.name }} />,
 });

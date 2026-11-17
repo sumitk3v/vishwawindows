@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Invisible Grill & Balcony Safety Grill in Powai, Mumbai | SS316";
+const title = "Invisible Grill for Balcony in Powai, Mumbai | SS316";
 const description =
-  "Invisible grill, balcony grill & balcony safety grill for windows in Powai, Hiranandani, Chandivali & across Mumbai. Stainless steel SS316 cables, child-safe, rust-proof. Send a photo for a per sq. ft. price.";
+  "Invisible grill for balcony & windows in Powai, Hiranandani, Chandivali, Mulund & nearby. SS316 stainless steel, child-safe, rust-proof. Send a photo for the price.";
 
 const sections = [
   {
@@ -29,13 +29,14 @@ const sections = [
     ],
   },
   {
-    h2: "Invisible Grill Price per Sq Ft in Mumbai",
+    h2: "Invisible Grill for Balcony Price in Mumbai",
     body: [
-      "Invisible grill price is charged per square foot and depends on the steel grade, cable thickness and spacing, total area and floor height. Send a photo of your balcony or window on WhatsApp with the approximate width and height and we will share the exact per sq. ft. price before the measurement visit.",
+      "We do not publish a fixed invisible grill price because it changes with every balcony. It depends on the total area, the steel grade, cable thickness and spacing, the top and bottom channel, and the floor height.",
+      "Send a photo of your balcony or window on WhatsApp with the approximate width and height. We confirm the exact price on WhatsApp before the measurement visit, so there are no surprises.",
     ],
   },
   {
-    h2: "Why Choose Vishwa Windows for Invisible Grills",
+    h2: "Why Choose Vishwakarma Windows for Invisible Grills",
     body: [
       "We are a Powai-based aluminium workshop, so the aluminium top and bottom channels are fabricated and fixed properly into your frame or wall. Installation is clean, fast and without civil work.",
     ],
@@ -44,8 +45,8 @@ const sections = [
 
 const faqs = [
   {
-    q: "How much does an invisible grill cost in Mumbai?",
-    a: "Invisible grill price is per square foot and depends on the steel grade, cable spacing, area and floor height. Send a photo with the size on WhatsApp for an exact quote.",
+    q: "What is the invisible grill price for a balcony in Mumbai?",
+    a: "It depends on the area, steel grade, cable spacing and floor height, so we do not list a fixed rate. Send a photo with the size on WhatsApp and we confirm the exact price there.",
   },
   {
     q: "Is an invisible grill strong enough for children?",
@@ -65,7 +66,11 @@ const faqs = [
   },
   {
     q: "Do you install invisible grills in Powai and Hiranandani?",
-    a: "Yes. We are based at IIT Market, Powai and install invisible grills across Hiranandani, Chandivali, Andheri and all of Mumbai.",
+    a: "Yes. We are based at IIT Market, Powai and install invisible grills across Hiranandani, Chandivali, Saki Vihar, Vikhroli, Ghatkopar, Kanjurmarg, Bhandup and Mulund.",
+  },
+  {
+    q: "Do you install invisible grills in Mulund?",
+    a: "Yes. We install SS316 invisible grills on balconies and windows in Mulund, including towers like The Prestige City, Eternia by Oberoi Realty, Kalpataru Elitus and Runwal Greens.",
   },
 ] as const;
 
@@ -96,7 +101,7 @@ function Page() {
           "Want a safety barrier on windows without losing light and airflow",
         ],
         photoTip:
-          "Send a photo of the full balcony or window opening from inside, and tell us the floor number and the approximate width and height. We will share a per sq. ft. estimate before the measurement visit.",
+          "Send a photo of the full balcony or window opening from inside, and tell us the floor number and the approximate width and height. We will confirm the price on WhatsApp before the measurement visit.",
         whatsappMessage:
           "Hi, I need invisible grill installation in Mumbai. Sending a photo of my balcony/window.",
         locationKey: "service_invisible_grills_mumbai",

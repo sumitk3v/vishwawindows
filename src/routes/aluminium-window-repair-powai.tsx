@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Aluminium Window Repair in Powai, Mumbai | Sliding & Domal Windows";
+const title = "Aluminium Window Repair in Powai, Mumbai | Sliding & Domal";
 const description =
   "Aluminium window repair in Powai & Mumbai: loose joints, leaks, broken fittings, rollers and locks on aluminium sliding and Domal windows. Send a photo for a free estimate.";
 
@@ -22,6 +22,16 @@ const sections = [
       "Adding an extra mosquito net track to an existing 2-track window.",
     ],
   },
+  {
+    h2: "Signs Your Aluminium Window Needs Repair",
+    body: [
+      "The window needs two hands to slide, or stops halfway.",
+      "You hear grinding or screeching from the bottom track.",
+      "The shutter rattles in the wind or has jumped off the track.",
+      "The lock does not catch, so the window cannot be locked at night.",
+      "Rain water collects on the sill or comes inside in the monsoon.",
+    ],
+  },
 ] as const;
 
 const faqs = [
@@ -32,6 +42,14 @@ const faqs = [
   {
     q: "Do you repair Domal and Jindal aluminium windows?",
     a: "Yes. We repair standard aluminium sections as well as Domal and slim Domal systems.",
+  },
+  {
+    q: "How long does aluminium window repair take?",
+    a: "Most roller, lock and track repairs are done in one visit, often in about 45 minutes per window.",
+  },
+  {
+    q: "Is there a warranty on aluminium window repair?",
+    a: "Yes. Repairs come with a 6-month warranty on parts and work.",
   },
 ] as const;
 

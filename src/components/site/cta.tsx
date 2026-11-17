@@ -40,7 +40,7 @@ export function WhatsAppButton({
       aria-label={
         ariaLabel ||
         (message === whatsappMessages.default
-          ? "Contact Vishwa Windows on WhatsApp for Free Window Repair Diagnosis"
+          ? "Contact Vishwakarma Windows on WhatsApp for Free Window Repair Diagnosis"
           : undefined)
       }
       onClick={() => track("whatsapp_click", { location })}
@@ -64,7 +64,7 @@ export function CallButton({
   location,
   children = (
     <span className="text-xs sm:text-sm md:text-base font-extrabold uppercase tracking-wide">
-      📞 CALL: {business.phone}
+      CALL: {business.phone}
     </span>
   ),
   className,
@@ -80,7 +80,7 @@ export function CallButton({
   return (
     <a
       href={business.phoneHref}
-      aria-label={ariaLabel || `Call Vishwa Windows at ${business.phone}`}
+      aria-label={ariaLabel || `Call Vishwakarma Windows at ${business.phone}`}
       onClick={() => track("call_click", { location })}
       className={cn(
         base,

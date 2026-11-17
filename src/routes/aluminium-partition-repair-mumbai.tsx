@@ -3,7 +3,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Aluminium Partition, Glass Door & Floor Spring Repair in Mumbai";
 const description =
-  "Repair of aluminium and glass office partitions, glass doors, floor springs, door closers and patch fittings across Mumbai. Fast technician visits. Send a photo on WhatsApp.";
+  "Repair of aluminium and glass office partitions, glass doors, floor springs, door closers and patch fittings in Powai & nearby areas. Fast technician visits. Send a photo on WhatsApp.";
 
 const sections = [
   {
@@ -18,6 +18,15 @@ const sections = [
       "We service and replace floor springs, hydraulic door closers and glass door patch fittings on toughened glass doors in offices, shops and clinics, so the door closes gently instead of slamming.",
     ],
   },
+  {
+    h2: "What We Check on a Partition or Glass Door Visit",
+    body: [
+      "Floor springs, patch fittings and door closers on glass doors.",
+      "Handles, locks and pivots on cabin and partition doors.",
+      "Loose aluminium frame joints, screws and sagging panels.",
+      "Glass alignment, gaps and broken or chipped glass panels.",
+    ],
+  },
 ] as const;
 
 const faqs = [
@@ -28,6 +37,14 @@ const faqs = [
   {
     q: "Do you work after office hours?",
     a: "Tell us on WhatsApp. We try to schedule commercial repairs at a time that disturbs work the least.",
+  },
+  {
+    q: "Can you replace a broken glass panel in an office partition?",
+    a: "Yes. We measure the panel and replace it with new glass of the right type and size.",
+  },
+  {
+    q: "Do you repair partitions in Chandivali and Saki Vihar offices?",
+    a: "Yes. We repair partitions and glass doors in offices across Powai, Chandivali and Saki Vihar, including business parks like Boomerang and L&T Business Park.",
   },
 ] as const;
 
@@ -49,7 +66,7 @@ function Page() {
       content={{
         h1: "Aluminium Partition & Glass Door Repair in Mumbai",
         intro:
-          "We repair and reinforce commercial and residential aluminium partitions, sliding office cubicles, heavy glass doors, floor springs, and rolling shutters throughout Mumbai.",
+          "We repair and reinforce commercial and residential aluminium partitions, sliding office cubicles, heavy glass doors, floor springs, and rolling shutters in Powai & nearby areas.",
         signs: [
           "Partition doors sagging, scraping the floor or failing to latch",
           "Glass panels wobbling inside loose aluminium framing",

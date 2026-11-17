@@ -33,27 +33,16 @@ import { Route as SlidingDoorRepairPowaiRouteImport } from './routes/sliding-doo
 import { Route as SlidingWindowRepairPowaiRouteImport } from './routes/sliding-window-repair-powai'
 import { Route as SoundproofWindowUpgradesMumbaiRouteImport } from './routes/soundproof-window-upgrades-mumbai'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as UpvcWindowsMumbaiRouteImport } from './routes/upvc-windows-mumbai'
 import { Route as WindowAlignmentMaintenanceMumbaiRouteImport } from './routes/window-alignment-maintenance-mumbai'
 import { Route as WindowGlassReplacementPowaiRouteImport } from './routes/window-glass-replacement-powai'
 import { Route as WindowLockRepairPowaiRouteImport } from './routes/window-lock-repair-powai'
-import { Route as WindowRepairAndheriWestEastRouteImport } from './routes/window-repair-andheri-west-east'
-import { Route as WindowRepairBandraJuhuRouteImport } from './routes/window-repair-bandra-juhu'
-import { Route as WindowRepairBkcKurlaRouteImport } from './routes/window-repair-bkc-kurla'
 import { Route as WindowRepairChandivaliSakiViharRouteImport } from './routes/window-repair-chandivali-saki-vihar'
-import { Route as WindowRepairChemburSionRouteImport } from './routes/window-repair-chembur-sion'
-import { Route as WindowRepairColabaFortRouteImport } from './routes/window-repair-colaba-fort'
-import { Route as WindowRepairDadarMahimRouteImport } from './routes/window-repair-dadar-mahim'
-import { Route as WindowRepairGoregaonMaladRouteImport } from './routes/window-repair-goregaon-malad'
-import { Route as WindowRepairKandivaliBorivaliRouteImport } from './routes/window-repair-kandivali-borivali'
 import { Route as WindowRepairKanjurmargBhandupRouteImport } from './routes/window-repair-kanjurmarg-bhandup'
-import { Route as WindowRepairMulundNahurRouteImport } from './routes/window-repair-mulund-nahur'
+import { Route as WindowRepairMulundRouteImport } from './routes/window-repair-mulund'
 import { Route as WindowRepairMumbaiRouteImport } from './routes/window-repair-mumbai'
 import { Route as WindowRepairPowaiHiranandaniRouteImport } from './routes/window-repair-powai-hiranandani'
-import { Route as WindowRepairSantacruzKharRouteImport } from './routes/window-repair-santacruz-khar'
-import { Route as WindowRepairSouthMumbaiCuffeParadeRouteImport } from './routes/window-repair-south-mumbai-cuffe-parade'
-import { Route as WindowRepairThaneRouteImport } from './routes/window-repair-thane'
 import { Route as WindowRepairVikhroliGhatkoparRouteImport } from './routes/window-repair-vikhroli-ghatkopar'
-import { Route as WindowRepairWorliPrabhadeviRouteImport } from './routes/window-repair-worli-prabhadevi'
 import { Route as WindowRollerRepairPowaiRouteImport } from './routes/window-roller-repair-powai'
 import { Route as WindowTrackRepairPowaiRouteImport } from './routes/window-track-repair-powai'
 
@@ -191,6 +180,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UpvcWindowsMumbaiRoute = UpvcWindowsMumbaiRouteImport.update({
+  id: '/upvc-windows-mumbai',
+  path: '/upvc-windows-mumbai',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WindowAlignmentMaintenanceMumbaiRoute =
   WindowAlignmentMaintenanceMumbaiRouteImport.update({
     id: '/window-alignment-maintenance-mumbai',
@@ -208,53 +202,10 @@ const WindowLockRepairPowaiRoute = WindowLockRepairPowaiRouteImport.update({
   path: '/window-lock-repair-powai',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WindowRepairAndheriWestEastRoute =
-  WindowRepairAndheriWestEastRouteImport.update({
-    id: '/window-repair-andheri-west-east',
-    path: '/window-repair-andheri-west-east',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const WindowRepairBandraJuhuRoute = WindowRepairBandraJuhuRouteImport.update({
-  id: '/window-repair-bandra-juhu',
-  path: '/window-repair-bandra-juhu',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WindowRepairBkcKurlaRoute = WindowRepairBkcKurlaRouteImport.update({
-  id: '/window-repair-bkc-kurla',
-  path: '/window-repair-bkc-kurla',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const WindowRepairChandivaliSakiViharRoute =
   WindowRepairChandivaliSakiViharRouteImport.update({
     id: '/window-repair-chandivali-saki-vihar',
     path: '/window-repair-chandivali-saki-vihar',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const WindowRepairChemburSionRoute = WindowRepairChemburSionRouteImport.update({
-  id: '/window-repair-chembur-sion',
-  path: '/window-repair-chembur-sion',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WindowRepairColabaFortRoute = WindowRepairColabaFortRouteImport.update({
-  id: '/window-repair-colaba-fort',
-  path: '/window-repair-colaba-fort',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WindowRepairDadarMahimRoute = WindowRepairDadarMahimRouteImport.update({
-  id: '/window-repair-dadar-mahim',
-  path: '/window-repair-dadar-mahim',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WindowRepairGoregaonMaladRoute =
-  WindowRepairGoregaonMaladRouteImport.update({
-    id: '/window-repair-goregaon-malad',
-    path: '/window-repair-goregaon-malad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const WindowRepairKandivaliBorivaliRoute =
-  WindowRepairKandivaliBorivaliRouteImport.update({
-    id: '/window-repair-kandivali-borivali',
-    path: '/window-repair-kandivali-borivali',
     getParentRoute: () => rootRouteImport,
   } as any)
 const WindowRepairKanjurmargBhandupRoute =
@@ -263,9 +214,9 @@ const WindowRepairKanjurmargBhandupRoute =
     path: '/window-repair-kanjurmarg-bhandup',
     getParentRoute: () => rootRouteImport,
   } as any)
-const WindowRepairMulundNahurRoute = WindowRepairMulundNahurRouteImport.update({
-  id: '/window-repair-mulund-nahur',
-  path: '/window-repair-mulund-nahur',
+const WindowRepairMulundRoute = WindowRepairMulundRouteImport.update({
+  id: '/window-repair-mulund',
+  path: '/window-repair-mulund',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WindowRepairMumbaiRoute = WindowRepairMumbaiRouteImport.update({
@@ -279,33 +230,10 @@ const WindowRepairPowaiHiranandaniRoute =
     path: '/window-repair-powai-hiranandani',
     getParentRoute: () => rootRouteImport,
   } as any)
-const WindowRepairSantacruzKharRoute =
-  WindowRepairSantacruzKharRouteImport.update({
-    id: '/window-repair-santacruz-khar',
-    path: '/window-repair-santacruz-khar',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const WindowRepairSouthMumbaiCuffeParadeRoute =
-  WindowRepairSouthMumbaiCuffeParadeRouteImport.update({
-    id: '/window-repair-south-mumbai-cuffe-parade',
-    path: '/window-repair-south-mumbai-cuffe-parade',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const WindowRepairThaneRoute = WindowRepairThaneRouteImport.update({
-  id: '/window-repair-thane',
-  path: '/window-repair-thane',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const WindowRepairVikhroliGhatkoparRoute =
   WindowRepairVikhroliGhatkoparRouteImport.update({
     id: '/window-repair-vikhroli-ghatkopar',
     path: '/window-repair-vikhroli-ghatkopar',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const WindowRepairWorliPrabhadeviRoute =
-  WindowRepairWorliPrabhadeviRouteImport.update({
-    id: '/window-repair-worli-prabhadevi',
-    path: '/window-repair-worli-prabhadevi',
     getParentRoute: () => rootRouteImport,
   } as any)
 const WindowRollerRepairPowaiRoute = WindowRollerRepairPowaiRouteImport.update({
@@ -344,27 +272,16 @@ export interface FileRoutesByFullPath {
   '/sliding-window-repair-powai': typeof SlidingWindowRepairPowaiRoute
   '/soundproof-window-upgrades-mumbai': typeof SoundproofWindowUpgradesMumbaiRoute
   '/terms': typeof TermsRoute
+  '/upvc-windows-mumbai': typeof UpvcWindowsMumbaiRoute
   '/window-alignment-maintenance-mumbai': typeof WindowAlignmentMaintenanceMumbaiRoute
   '/window-glass-replacement-powai': typeof WindowGlassReplacementPowaiRoute
   '/window-lock-repair-powai': typeof WindowLockRepairPowaiRoute
-  '/window-repair-andheri-west-east': typeof WindowRepairAndheriWestEastRoute
-  '/window-repair-bandra-juhu': typeof WindowRepairBandraJuhuRoute
-  '/window-repair-bkc-kurla': typeof WindowRepairBkcKurlaRoute
   '/window-repair-chandivali-saki-vihar': typeof WindowRepairChandivaliSakiViharRoute
-  '/window-repair-chembur-sion': typeof WindowRepairChemburSionRoute
-  '/window-repair-colaba-fort': typeof WindowRepairColabaFortRoute
-  '/window-repair-dadar-mahim': typeof WindowRepairDadarMahimRoute
-  '/window-repair-goregaon-malad': typeof WindowRepairGoregaonMaladRoute
-  '/window-repair-kandivali-borivali': typeof WindowRepairKandivaliBorivaliRoute
   '/window-repair-kanjurmarg-bhandup': typeof WindowRepairKanjurmargBhandupRoute
-  '/window-repair-mulund-nahur': typeof WindowRepairMulundNahurRoute
+  '/window-repair-mulund': typeof WindowRepairMulundRoute
   '/window-repair-mumbai': typeof WindowRepairMumbaiRoute
   '/window-repair-powai-hiranandani': typeof WindowRepairPowaiHiranandaniRoute
-  '/window-repair-santacruz-khar': typeof WindowRepairSantacruzKharRoute
-  '/window-repair-south-mumbai-cuffe-parade': typeof WindowRepairSouthMumbaiCuffeParadeRoute
-  '/window-repair-thane': typeof WindowRepairThaneRoute
   '/window-repair-vikhroli-ghatkopar': typeof WindowRepairVikhroliGhatkoparRoute
-  '/window-repair-worli-prabhadevi': typeof WindowRepairWorliPrabhadeviRoute
   '/window-roller-repair-powai': typeof WindowRollerRepairPowaiRoute
   '/window-track-repair-powai': typeof WindowTrackRepairPowaiRoute
 }
@@ -393,27 +310,16 @@ export interface FileRoutesByTo {
   '/sliding-window-repair-powai': typeof SlidingWindowRepairPowaiRoute
   '/soundproof-window-upgrades-mumbai': typeof SoundproofWindowUpgradesMumbaiRoute
   '/terms': typeof TermsRoute
+  '/upvc-windows-mumbai': typeof UpvcWindowsMumbaiRoute
   '/window-alignment-maintenance-mumbai': typeof WindowAlignmentMaintenanceMumbaiRoute
   '/window-glass-replacement-powai': typeof WindowGlassReplacementPowaiRoute
   '/window-lock-repair-powai': typeof WindowLockRepairPowaiRoute
-  '/window-repair-andheri-west-east': typeof WindowRepairAndheriWestEastRoute
-  '/window-repair-bandra-juhu': typeof WindowRepairBandraJuhuRoute
-  '/window-repair-bkc-kurla': typeof WindowRepairBkcKurlaRoute
   '/window-repair-chandivali-saki-vihar': typeof WindowRepairChandivaliSakiViharRoute
-  '/window-repair-chembur-sion': typeof WindowRepairChemburSionRoute
-  '/window-repair-colaba-fort': typeof WindowRepairColabaFortRoute
-  '/window-repair-dadar-mahim': typeof WindowRepairDadarMahimRoute
-  '/window-repair-goregaon-malad': typeof WindowRepairGoregaonMaladRoute
-  '/window-repair-kandivali-borivali': typeof WindowRepairKandivaliBorivaliRoute
   '/window-repair-kanjurmarg-bhandup': typeof WindowRepairKanjurmargBhandupRoute
-  '/window-repair-mulund-nahur': typeof WindowRepairMulundNahurRoute
+  '/window-repair-mulund': typeof WindowRepairMulundRoute
   '/window-repair-mumbai': typeof WindowRepairMumbaiRoute
   '/window-repair-powai-hiranandani': typeof WindowRepairPowaiHiranandaniRoute
-  '/window-repair-santacruz-khar': typeof WindowRepairSantacruzKharRoute
-  '/window-repair-south-mumbai-cuffe-parade': typeof WindowRepairSouthMumbaiCuffeParadeRoute
-  '/window-repair-thane': typeof WindowRepairThaneRoute
   '/window-repair-vikhroli-ghatkopar': typeof WindowRepairVikhroliGhatkoparRoute
-  '/window-repair-worli-prabhadevi': typeof WindowRepairWorliPrabhadeviRoute
   '/window-roller-repair-powai': typeof WindowRollerRepairPowaiRoute
   '/window-track-repair-powai': typeof WindowTrackRepairPowaiRoute
 }
@@ -443,27 +349,16 @@ export interface FileRoutesById {
   '/sliding-window-repair-powai': typeof SlidingWindowRepairPowaiRoute
   '/soundproof-window-upgrades-mumbai': typeof SoundproofWindowUpgradesMumbaiRoute
   '/terms': typeof TermsRoute
+  '/upvc-windows-mumbai': typeof UpvcWindowsMumbaiRoute
   '/window-alignment-maintenance-mumbai': typeof WindowAlignmentMaintenanceMumbaiRoute
   '/window-glass-replacement-powai': typeof WindowGlassReplacementPowaiRoute
   '/window-lock-repair-powai': typeof WindowLockRepairPowaiRoute
-  '/window-repair-andheri-west-east': typeof WindowRepairAndheriWestEastRoute
-  '/window-repair-bandra-juhu': typeof WindowRepairBandraJuhuRoute
-  '/window-repair-bkc-kurla': typeof WindowRepairBkcKurlaRoute
   '/window-repair-chandivali-saki-vihar': typeof WindowRepairChandivaliSakiViharRoute
-  '/window-repair-chembur-sion': typeof WindowRepairChemburSionRoute
-  '/window-repair-colaba-fort': typeof WindowRepairColabaFortRoute
-  '/window-repair-dadar-mahim': typeof WindowRepairDadarMahimRoute
-  '/window-repair-goregaon-malad': typeof WindowRepairGoregaonMaladRoute
-  '/window-repair-kandivali-borivali': typeof WindowRepairKandivaliBorivaliRoute
   '/window-repair-kanjurmarg-bhandup': typeof WindowRepairKanjurmargBhandupRoute
-  '/window-repair-mulund-nahur': typeof WindowRepairMulundNahurRoute
+  '/window-repair-mulund': typeof WindowRepairMulundRoute
   '/window-repair-mumbai': typeof WindowRepairMumbaiRoute
   '/window-repair-powai-hiranandani': typeof WindowRepairPowaiHiranandaniRoute
-  '/window-repair-santacruz-khar': typeof WindowRepairSantacruzKharRoute
-  '/window-repair-south-mumbai-cuffe-parade': typeof WindowRepairSouthMumbaiCuffeParadeRoute
-  '/window-repair-thane': typeof WindowRepairThaneRoute
   '/window-repair-vikhroli-ghatkopar': typeof WindowRepairVikhroliGhatkoparRoute
-  '/window-repair-worli-prabhadevi': typeof WindowRepairWorliPrabhadeviRoute
   '/window-roller-repair-powai': typeof WindowRollerRepairPowaiRoute
   '/window-track-repair-powai': typeof WindowTrackRepairPowaiRoute
 }
@@ -494,27 +389,16 @@ export interface FileRouteTypes {
     | '/sliding-window-repair-powai'
     | '/soundproof-window-upgrades-mumbai'
     | '/terms'
+    | '/upvc-windows-mumbai'
     | '/window-alignment-maintenance-mumbai'
     | '/window-glass-replacement-powai'
     | '/window-lock-repair-powai'
-    | '/window-repair-andheri-west-east'
-    | '/window-repair-bandra-juhu'
-    | '/window-repair-bkc-kurla'
     | '/window-repair-chandivali-saki-vihar'
-    | '/window-repair-chembur-sion'
-    | '/window-repair-colaba-fort'
-    | '/window-repair-dadar-mahim'
-    | '/window-repair-goregaon-malad'
-    | '/window-repair-kandivali-borivali'
     | '/window-repair-kanjurmarg-bhandup'
-    | '/window-repair-mulund-nahur'
+    | '/window-repair-mulund'
     | '/window-repair-mumbai'
     | '/window-repair-powai-hiranandani'
-    | '/window-repair-santacruz-khar'
-    | '/window-repair-south-mumbai-cuffe-parade'
-    | '/window-repair-thane'
     | '/window-repair-vikhroli-ghatkopar'
-    | '/window-repair-worli-prabhadevi'
     | '/window-roller-repair-powai'
     | '/window-track-repair-powai'
   fileRoutesByTo: FileRoutesByTo
@@ -543,27 +427,16 @@ export interface FileRouteTypes {
     | '/sliding-window-repair-powai'
     | '/soundproof-window-upgrades-mumbai'
     | '/terms'
+    | '/upvc-windows-mumbai'
     | '/window-alignment-maintenance-mumbai'
     | '/window-glass-replacement-powai'
     | '/window-lock-repair-powai'
-    | '/window-repair-andheri-west-east'
-    | '/window-repair-bandra-juhu'
-    | '/window-repair-bkc-kurla'
     | '/window-repair-chandivali-saki-vihar'
-    | '/window-repair-chembur-sion'
-    | '/window-repair-colaba-fort'
-    | '/window-repair-dadar-mahim'
-    | '/window-repair-goregaon-malad'
-    | '/window-repair-kandivali-borivali'
     | '/window-repair-kanjurmarg-bhandup'
-    | '/window-repair-mulund-nahur'
+    | '/window-repair-mulund'
     | '/window-repair-mumbai'
     | '/window-repair-powai-hiranandani'
-    | '/window-repair-santacruz-khar'
-    | '/window-repair-south-mumbai-cuffe-parade'
-    | '/window-repair-thane'
     | '/window-repair-vikhroli-ghatkopar'
-    | '/window-repair-worli-prabhadevi'
     | '/window-roller-repair-powai'
     | '/window-track-repair-powai'
   id:
@@ -592,27 +465,16 @@ export interface FileRouteTypes {
     | '/sliding-window-repair-powai'
     | '/soundproof-window-upgrades-mumbai'
     | '/terms'
+    | '/upvc-windows-mumbai'
     | '/window-alignment-maintenance-mumbai'
     | '/window-glass-replacement-powai'
     | '/window-lock-repair-powai'
-    | '/window-repair-andheri-west-east'
-    | '/window-repair-bandra-juhu'
-    | '/window-repair-bkc-kurla'
     | '/window-repair-chandivali-saki-vihar'
-    | '/window-repair-chembur-sion'
-    | '/window-repair-colaba-fort'
-    | '/window-repair-dadar-mahim'
-    | '/window-repair-goregaon-malad'
-    | '/window-repair-kandivali-borivali'
     | '/window-repair-kanjurmarg-bhandup'
-    | '/window-repair-mulund-nahur'
+    | '/window-repair-mulund'
     | '/window-repair-mumbai'
     | '/window-repair-powai-hiranandani'
-    | '/window-repair-santacruz-khar'
-    | '/window-repair-south-mumbai-cuffe-parade'
-    | '/window-repair-thane'
     | '/window-repair-vikhroli-ghatkopar'
-    | '/window-repair-worli-prabhadevi'
     | '/window-roller-repair-powai'
     | '/window-track-repair-powai'
   fileRoutesById: FileRoutesById
@@ -642,27 +504,16 @@ export interface RootRouteChildren {
   SlidingWindowRepairPowaiRoute: typeof SlidingWindowRepairPowaiRoute
   SoundproofWindowUpgradesMumbaiRoute: typeof SoundproofWindowUpgradesMumbaiRoute
   TermsRoute: typeof TermsRoute
+  UpvcWindowsMumbaiRoute: typeof UpvcWindowsMumbaiRoute
   WindowAlignmentMaintenanceMumbaiRoute: typeof WindowAlignmentMaintenanceMumbaiRoute
   WindowGlassReplacementPowaiRoute: typeof WindowGlassReplacementPowaiRoute
   WindowLockRepairPowaiRoute: typeof WindowLockRepairPowaiRoute
-  WindowRepairAndheriWestEastRoute: typeof WindowRepairAndheriWestEastRoute
-  WindowRepairBandraJuhuRoute: typeof WindowRepairBandraJuhuRoute
-  WindowRepairBkcKurlaRoute: typeof WindowRepairBkcKurlaRoute
   WindowRepairChandivaliSakiViharRoute: typeof WindowRepairChandivaliSakiViharRoute
-  WindowRepairChemburSionRoute: typeof WindowRepairChemburSionRoute
-  WindowRepairColabaFortRoute: typeof WindowRepairColabaFortRoute
-  WindowRepairDadarMahimRoute: typeof WindowRepairDadarMahimRoute
-  WindowRepairGoregaonMaladRoute: typeof WindowRepairGoregaonMaladRoute
-  WindowRepairKandivaliBorivaliRoute: typeof WindowRepairKandivaliBorivaliRoute
   WindowRepairKanjurmargBhandupRoute: typeof WindowRepairKanjurmargBhandupRoute
-  WindowRepairMulundNahurRoute: typeof WindowRepairMulundNahurRoute
+  WindowRepairMulundRoute: typeof WindowRepairMulundRoute
   WindowRepairMumbaiRoute: typeof WindowRepairMumbaiRoute
   WindowRepairPowaiHiranandaniRoute: typeof WindowRepairPowaiHiranandaniRoute
-  WindowRepairSantacruzKharRoute: typeof WindowRepairSantacruzKharRoute
-  WindowRepairSouthMumbaiCuffeParadeRoute: typeof WindowRepairSouthMumbaiCuffeParadeRoute
-  WindowRepairThaneRoute: typeof WindowRepairThaneRoute
   WindowRepairVikhroliGhatkoparRoute: typeof WindowRepairVikhroliGhatkoparRoute
-  WindowRepairWorliPrabhadeviRoute: typeof WindowRepairWorliPrabhadeviRoute
   WindowRollerRepairPowaiRoute: typeof WindowRollerRepairPowaiRoute
   WindowTrackRepairPowaiRoute: typeof WindowTrackRepairPowaiRoute
 }
@@ -837,6 +688,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/upvc-windows-mumbai': {
+      id: '/upvc-windows-mumbai'
+      path: '/upvc-windows-mumbai'
+      fullPath: '/upvc-windows-mumbai'
+      preLoaderRoute: typeof UpvcWindowsMumbaiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/window-alignment-maintenance-mumbai': {
       id: '/window-alignment-maintenance-mumbai'
       path: '/window-alignment-maintenance-mumbai'
@@ -858,67 +716,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WindowLockRepairPowaiRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/window-repair-andheri-west-east': {
-      id: '/window-repair-andheri-west-east'
-      path: '/window-repair-andheri-west-east'
-      fullPath: '/window-repair-andheri-west-east'
-      preLoaderRoute: typeof WindowRepairAndheriWestEastRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/window-repair-bandra-juhu': {
-      id: '/window-repair-bandra-juhu'
-      path: '/window-repair-bandra-juhu'
-      fullPath: '/window-repair-bandra-juhu'
-      preLoaderRoute: typeof WindowRepairBandraJuhuRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/window-repair-bkc-kurla': {
-      id: '/window-repair-bkc-kurla'
-      path: '/window-repair-bkc-kurla'
-      fullPath: '/window-repair-bkc-kurla'
-      preLoaderRoute: typeof WindowRepairBkcKurlaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/window-repair-chandivali-saki-vihar': {
       id: '/window-repair-chandivali-saki-vihar'
       path: '/window-repair-chandivali-saki-vihar'
       fullPath: '/window-repair-chandivali-saki-vihar'
       preLoaderRoute: typeof WindowRepairChandivaliSakiViharRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/window-repair-chembur-sion': {
-      id: '/window-repair-chembur-sion'
-      path: '/window-repair-chembur-sion'
-      fullPath: '/window-repair-chembur-sion'
-      preLoaderRoute: typeof WindowRepairChemburSionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/window-repair-colaba-fort': {
-      id: '/window-repair-colaba-fort'
-      path: '/window-repair-colaba-fort'
-      fullPath: '/window-repair-colaba-fort'
-      preLoaderRoute: typeof WindowRepairColabaFortRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/window-repair-dadar-mahim': {
-      id: '/window-repair-dadar-mahim'
-      path: '/window-repair-dadar-mahim'
-      fullPath: '/window-repair-dadar-mahim'
-      preLoaderRoute: typeof WindowRepairDadarMahimRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/window-repair-goregaon-malad': {
-      id: '/window-repair-goregaon-malad'
-      path: '/window-repair-goregaon-malad'
-      fullPath: '/window-repair-goregaon-malad'
-      preLoaderRoute: typeof WindowRepairGoregaonMaladRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/window-repair-kandivali-borivali': {
-      id: '/window-repair-kandivali-borivali'
-      path: '/window-repair-kandivali-borivali'
-      fullPath: '/window-repair-kandivali-borivali'
-      preLoaderRoute: typeof WindowRepairKandivaliBorivaliRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/window-repair-kanjurmarg-bhandup': {
@@ -928,11 +730,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WindowRepairKanjurmargBhandupRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/window-repair-mulund-nahur': {
-      id: '/window-repair-mulund-nahur'
-      path: '/window-repair-mulund-nahur'
-      fullPath: '/window-repair-mulund-nahur'
-      preLoaderRoute: typeof WindowRepairMulundNahurRouteImport
+    '/window-repair-mulund': {
+      id: '/window-repair-mulund'
+      path: '/window-repair-mulund'
+      fullPath: '/window-repair-mulund'
+      preLoaderRoute: typeof WindowRepairMulundRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/window-repair-mumbai': {
@@ -949,39 +751,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WindowRepairPowaiHiranandaniRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/window-repair-santacruz-khar': {
-      id: '/window-repair-santacruz-khar'
-      path: '/window-repair-santacruz-khar'
-      fullPath: '/window-repair-santacruz-khar'
-      preLoaderRoute: typeof WindowRepairSantacruzKharRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/window-repair-south-mumbai-cuffe-parade': {
-      id: '/window-repair-south-mumbai-cuffe-parade'
-      path: '/window-repair-south-mumbai-cuffe-parade'
-      fullPath: '/window-repair-south-mumbai-cuffe-parade'
-      preLoaderRoute: typeof WindowRepairSouthMumbaiCuffeParadeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/window-repair-thane': {
-      id: '/window-repair-thane'
-      path: '/window-repair-thane'
-      fullPath: '/window-repair-thane'
-      preLoaderRoute: typeof WindowRepairThaneRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/window-repair-vikhroli-ghatkopar': {
       id: '/window-repair-vikhroli-ghatkopar'
       path: '/window-repair-vikhroli-ghatkopar'
       fullPath: '/window-repair-vikhroli-ghatkopar'
       preLoaderRoute: typeof WindowRepairVikhroliGhatkoparRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/window-repair-worli-prabhadevi': {
-      id: '/window-repair-worli-prabhadevi'
-      path: '/window-repair-worli-prabhadevi'
-      fullPath: '/window-repair-worli-prabhadevi'
-      preLoaderRoute: typeof WindowRepairWorliPrabhadeviRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/window-roller-repair-powai': {
@@ -1027,28 +801,16 @@ const rootRouteChildren: RootRouteChildren = {
   SlidingWindowRepairPowaiRoute: SlidingWindowRepairPowaiRoute,
   SoundproofWindowUpgradesMumbaiRoute: SoundproofWindowUpgradesMumbaiRoute,
   TermsRoute: TermsRoute,
+  UpvcWindowsMumbaiRoute: UpvcWindowsMumbaiRoute,
   WindowAlignmentMaintenanceMumbaiRoute: WindowAlignmentMaintenanceMumbaiRoute,
   WindowGlassReplacementPowaiRoute: WindowGlassReplacementPowaiRoute,
   WindowLockRepairPowaiRoute: WindowLockRepairPowaiRoute,
-  WindowRepairAndheriWestEastRoute: WindowRepairAndheriWestEastRoute,
-  WindowRepairBandraJuhuRoute: WindowRepairBandraJuhuRoute,
-  WindowRepairBkcKurlaRoute: WindowRepairBkcKurlaRoute,
   WindowRepairChandivaliSakiViharRoute: WindowRepairChandivaliSakiViharRoute,
-  WindowRepairChemburSionRoute: WindowRepairChemburSionRoute,
-  WindowRepairColabaFortRoute: WindowRepairColabaFortRoute,
-  WindowRepairDadarMahimRoute: WindowRepairDadarMahimRoute,
-  WindowRepairGoregaonMaladRoute: WindowRepairGoregaonMaladRoute,
-  WindowRepairKandivaliBorivaliRoute: WindowRepairKandivaliBorivaliRoute,
   WindowRepairKanjurmargBhandupRoute: WindowRepairKanjurmargBhandupRoute,
-  WindowRepairMulundNahurRoute: WindowRepairMulundNahurRoute,
+  WindowRepairMulundRoute: WindowRepairMulundRoute,
   WindowRepairMumbaiRoute: WindowRepairMumbaiRoute,
   WindowRepairPowaiHiranandaniRoute: WindowRepairPowaiHiranandaniRoute,
-  WindowRepairSantacruzKharRoute: WindowRepairSantacruzKharRoute,
-  WindowRepairSouthMumbaiCuffeParadeRoute:
-    WindowRepairSouthMumbaiCuffeParadeRoute,
-  WindowRepairThaneRoute: WindowRepairThaneRoute,
   WindowRepairVikhroliGhatkoparRoute: WindowRepairVikhroliGhatkoparRoute,
-  WindowRepairWorliPrabhadeviRoute: WindowRepairWorliPrabhadeviRoute,
   WindowRollerRepairPowaiRoute: WindowRollerRepairPowaiRoute,
   WindowTrackRepairPowaiRoute: WindowTrackRepairPowaiRoute,
 }

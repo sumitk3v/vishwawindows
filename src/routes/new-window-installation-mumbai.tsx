@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Aluminium Sliding Window Installation in Mumbai | New Sliding Windows";
+const title = "Aluminium Sliding Windows & Fabricator in Powai, Mumbai";
 const description =
-  "New aluminium sliding windows, Domal windows and uPVC-style sliding windows made in our Powai workshop and installed across Mumbai. 2-track, 3-track with mosquito net. Send a photo for a price.";
+  "New aluminium sliding windows, Domal and uPVC windows made in our Powai workshop and fitted in your flat. 2-track or 3-track with mosquito net. Price on WhatsApp.";
 
 const sections = [
   {
@@ -28,6 +28,13 @@ const sections = [
       "The sliding window price depends on the section, glass, finish and size, and is usually charged per square foot. Send the opening size and a photo and we share a clear quote before measurement.",
     ],
   },
+  {
+    h2: "Aluminium Fabricator in Powai",
+    body: [
+      "We are an aluminium fabricator with our own workshop at IIT Market, Powai. Windows, sliding doors, partitions, bathroom doors and kitchen cupboards are cut and assembled in our workshop and fitted at your home, so you deal with the maker directly, not a middleman.",
+      "Being close by means quick measurement visits and easy after-service in Powai, Hiranandani, Chandivali, Saki Vihar, Vikhroli, Ghatkopar, Kanjurmarg, Bhandup and Mulund.",
+    ],
+  },
 ] as const;
 
 const faqs = [
@@ -41,11 +48,15 @@ const faqs = [
   },
   {
     q: "Do you make uPVC windows?",
-    a: "We specialise in aluminium and Domal windows. Tell us your needs and we will recommend the right system.",
+    a: "Yes. We supply, install and repair uPVC sliding and casement windows and doors. See our uPVC windows page, or send a photo on WhatsApp and we will recommend uPVC or aluminium for your flat.",
   },
   {
     q: "Can you replace my old windows without breaking the wall?",
     a: "In most cases yes. We remove the old frame and fit the new one with minimal plaster work.",
+  },
+  {
+    q: "Are you an aluminium fabricator near me in Powai?",
+    a: "Yes. Our aluminium fabrication workshop is at IIT Market, Powai. We make and fit aluminium windows, doors, partitions and cupboards in Powai and nearby areas.",
   },
 ] as const;
 

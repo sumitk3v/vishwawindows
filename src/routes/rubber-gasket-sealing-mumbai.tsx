@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Window Leakage Repair in Mumbai | Rubber Gasket & Silicone Sealing";
+const title = "Window Leakage Repair & Waterproofing in Mumbai | Gasket";
 const description =
-  "Window leaking in the rain? We replace window rubber gaskets and brushes and reseal with silicone to stop window water leakage, dust and wind noise across Mumbai.";
+  "Window leaking in the rain? We replace window rubber gaskets and brushes and reseal with silicone to stop window water leakage, dust and wind noise in Powai & nearby areas.";
 
 const sections = [
   {
@@ -21,6 +21,15 @@ const sections = [
       "Removing old silicone and resealing the frame with weatherproof silicone.",
     ],
   },
+  {
+    h2: "Signs Your Window Seals Need Replacing",
+    body: [
+      "Water comes in around the glass or frame during heavy rain.",
+      "Rubber around the glass is cracked, hard or coming out.",
+      "Black dust keeps collecting near the window.",
+      "Wind whistles through the window and outside noise is louder than before.",
+    ],
+  },
 ] as const;
 
 const faqs = [
@@ -31,6 +40,14 @@ const faqs = [
   {
     q: "When should I do window waterproofing?",
     a: "Ideally before the monsoon, but we fix leaks in the rainy season too.",
+  },
+  {
+    q: "What is a window gasket?",
+    a: "A gasket is the rubber strip that holds the glass in the frame and seals the gaps. When it dries and cracks, water, dust and noise come in.",
+  },
+  {
+    q: "Will new gaskets reduce dust and noise?",
+    a: "Yes. New gaskets and seals close the gaps, which reduces dust, drafts and outside noise.",
   },
 ] as const;
 
@@ -50,7 +67,7 @@ function Page() {
   return (
     <ServicePage
       content={{
-        h1: "Window Leakage Repair & Rubber Gasket Replacement in Mumbai",
+        h1: "Window Leakage Repair, Window Waterproofing & Rubber Gasket Replacement in Mumbai",
         intro:
           "Over time, sun exposure and Mumbai weather dry out rubber gaskets and shrink weatherpile brushes. We replace degraded EPDM rubber beadings and apply commercial-grade silicone weatherproofing to keep your home 100% leak-proof and dust-free.",
         signs: [

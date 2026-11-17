@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Sliding Window Repair in Powai, Mumbai | Near Me Doorstep Service";
+const title = "Sliding Window Repair Near Me in Powai, Mumbai";
 const description =
   "Sliding window repair near you in Powai & Mumbai: stuck or jammed windows, rollers, tracks and locks fixed at your doorstep. Send a photo on WhatsApp for a quote.";
 
@@ -11,7 +11,7 @@ const sections = [
     h2: "Aluminium Sliding Window Repair at Your Doorstep",
     body: [
       "If your sliding window is stuck, jammed, hard to push or making a grinding noise, the frame is almost always fine. The problem is usually crushed rollers, a dirty or bent track, a broken lock or worn rubber. We repair aluminium sliding windows and sliding glass doors at your home, usually in under an hour, without breaking walls or replacing the whole window.",
-      "We are a sliding window repair workshop at IIT Market, Powai, serving Hiranandani, Chandivali, Andheri, Vikhroli, Ghatkopar and all of Mumbai.",
+      "We are a sliding window repair workshop at IIT Market, Powai, serving Hiranandani, Chandivali, Saki Vihar, Vikhroli, Ghatkopar, Kanjurmarg, Bhandup and Mulund.",
     ],
   },
   {
@@ -43,7 +43,7 @@ const faqs = [
   },
   {
     q: "Do you repair sliding windows near me in Powai?",
-    a: "Yes. We are based in Powai and do doorstep sliding window repair across Powai, Hiranandani, Chandivali and all of Mumbai.",
+    a: "Yes. We are based in Powai and do doorstep sliding window repair across Powai, Hiranandani, Chandivali, Saki Vihar, Vikhroli, Ghatkopar, Kanjurmarg, Bhandup and Mulund.",
   },
   {
     q: "How long does a sliding window repair take?",

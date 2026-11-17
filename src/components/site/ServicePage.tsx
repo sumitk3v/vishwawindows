@@ -3,14 +3,25 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/site/Header";
 import {
   Faq,
+  FinalCTA,
   Footer,
+  HowItWorks,
   Reviews,
-  ServiceAreas,
   Services,
   StickyMobileCTA,
+  WhyChooseUs,
 } from "@/components/site/Sections";
-import { CallButton, WhatsAppButton } from "@/components/site/cta";
+import {
+  CardGrid,
+  InfoCards,
+  PageHero,
+  PhotoTipBand,
+  SignsGrid,
+  cardClass,
+} from "@/components/site/PageBlocks";
 import { business, businessPostalAddress } from "@/config/business";
+import { getHeroImage } from "@/config/heroImages";
+import { useRouterState } from "@tanstack/react-router";
 
 export type ServicePageContent = {
   h1: string;
@@ -32,35 +43,23 @@ export type ServiceFaq = { q: string; a: string };
 const serviceAreaGroups = [
   {
     name: "Powai & Hiranandani",
-    text: "Hiranandani Gardens, Lake Homes, IIT Market area and Chandivali, minutes from our workshop.",
+    text: "Hiranandani Gardens, Hiranandani Highland, Regent Hill, Tivoli CHS, Lake Florence, L&T Elixir Reserve and L&T Emerald Isle, minutes from our workshop.",
   },
   {
-    name: "Andheri, Vikhroli & Ghatkopar",
-    text: "Lokhandwala, Marol, JB Nagar, Kanjurmarg and Ghatkopar East and West.",
+    name: "Chandivali & Saki Vihar",
+    text: "Nahar Amrit Shakti, Shapoorji Pallonji Vicinia, Mahindra Alcove, Godrej Urban Park, Amaryllis Towers, Raheja Vihar, NG Complex, Boomerang and L&T Business Park.",
   },
   {
-    name: "Bandra, Santacruz & Juhu",
-    text: "Sea-facing flats and coastal towers where salt air quickly damages ordinary hardware.",
+    name: "Vikhroli & Ghatkopar",
+    text: "Godrej Platinum, Godrej The Trees, MICL Aaradhya EastWind, The Address by Wadhwa, Kalpataru Aura, Hubtown Rising City and MICL Aaradhya OnePark.",
   },
   {
-    name: "Worli, Dadar & South Mumbai",
-    text: "High-rise towers in Worli, Lower Parel, Prabhadevi, Colaba and Cuffe Parade.",
+    name: "Kanjurmarg & Bhandup",
+    text: "Runwal Forests, Runwal Bliss, Runwal Avenue, Lodha Aurum Grande, Arkade Earth, Mahindra Splendour, Dreams Complex, DSS Mahavir Universe Phoenix, Arkade Rare and Neelam Senroofs.",
   },
   {
-    name: "Chembur, Mulund & Bhandup",
-    text: "Chembur, Sion, Mulund, Nahur and Bhandup societies.",
-  },
-  {
-    name: "Goregaon & Malad",
-    text: "Western suburbs including Goregaon East, Malad and nearby complexes.",
-  },
-  {
-    name: "Kandivali & Borivali",
-    text: "Kandivali East and West, Thakur Village, Mahavir Nagar and Borivali societies.",
-  },
-  {
-    name: "Thane",
-    text: "Thane West, Ghodbunder Road, Majiwada, Kolshet and Hiranandani Estate high-rises.",
+    name: "Mulund",
+    text: "The Prestige City, Prestige Mulund, Eternia by Oberoi Realty, Kalpataru Elitus and Runwal Greens in Mulund West.",
   },
 ] as const;
 
@@ -71,150 +70,90 @@ export function ServicePage({
   content: ServicePageContent;
   children?: ReactNode;
 }) {
+  const pathname = useRouterState({ select: (st) => st.location.pathname });
+  const heroImage = getHeroImage(pathname);
+  const keyword = content.areaKeyword ?? "Window & Glass Work";
+  const isRepair = /repair|servicing|alignment|sealing|gasket/i.test(`${pathname} ${keyword}`);
+
   return (
     <>
       <Header />
       <main>
-        <section className="bg-primary px-4 py-12 text-primary-foreground">
-          <div className="mx-auto max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent">
-              {business.areaLine}
-            </p>
-            <h1 className="hero-h1 mt-3 text-white">{content.h1}</h1>
-            <p className="hero-sub mt-4 text-base sm:text-lg md:text-xl text-primary-foreground/90">
-              {content.intro}
-            </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <WhatsAppButton
-                location={content.locationKey}
-                message={content.whatsappMessage}
-                ariaLabel={`Get free diagnosis for ${content.title || content.h1} on WhatsApp`}
-                className="cta-live"
-              >
-                <span className="flex flex-col items-center leading-tight">
-                  <span className="text-sm sm:text-base font-black tracking-tight uppercase text-white font-display">
-                    GET MY FREE 15-MIN DIAGNOSIS ➔
-                  </span>
-                  <span className="text-[11px] sm:text-xs font-bold text-white mt-0.5">
-                    Send Photo/Video • 100% Free • No Fix, No Fee
-                  </span>
-                </span>
-              </WhatsAppButton>
-              <CallButton
-                location={content.locationKey}
-                variant="outline"
-                className="border-primary-foreground/30 bg-transparent text-primary-foreground hover:border-primary-foreground/60"
-              />
-            </div>
-            <p className="mt-4 text-xs sm:text-sm text-primary-foreground/75 font-medium">
-              ✅ No technical knowledge needed. Just show us the problem on WhatsApp.
-            </p>
-          </div>
-        </section>
+        <PageHero
+          eyebrow={`${keyword} · Powai & Nearby Areas`}
+          h1={content.h1}
+          intro={content.intro}
+          image={heroImage}
+          whatsappMessage={content.whatsappMessage}
+          locationKey={content.locationKey}
+          ctaLabel={isRepair ? "GET MY FREE 15-MIN DIAGNOSIS ➔" : "GET MY FREE QUOTE ➔"}
+        />
 
-        <section className="px-4 py-12">
-          <div className="mx-auto max-w-3xl">
-            <h2 className="section-h2 text-foreground">
-              {content.areaKeyword
-                ? `Signs You Need ${content.areaKeyword}`
-                : "Signs you may need this repair"}
-            </h2>
-            <ul className="mt-5 space-y-3">
-              {content.signs.map((s) => (
-                <li
-                  key={s}
-                  className="rounded-xl border border-border bg-card p-4 text-sm font-medium"
-                >
-                  {s}
-                </li>
+        <SignsGrid
+          title={isRepair ? "Signs you need" : "Is this"}
+          highlight={isRepair ? `${keyword}.` : "you?"}
+          sub="Tap the WhatsApp button and send a photo. We tell you what is needed and the price."
+          items={content.signs}
+          whatsappMessage={content.whatsappMessage}
+          locationKey={content.locationKey}
+          notSure={isRepair ? "Not sure what the exact problem is?" : "Not sure what you need?"}
+          {...(isRepair ? {} : { ctaLabel: "GET MY FREE QUOTE ➔" })}
+        />
+
+        <HowItWorks />
+
+        {content.sections && content.sections.length > 0 && (
+          <InfoCards
+            title={keyword}
+            highlight="explained."
+            sub="Everything you need to know before you message us."
+            cards={content.sections}
+            tone="tint"
+          />
+        )}
+
+        <PhotoTipBand
+          tip={content.photoTip}
+          whatsappMessage={content.whatsappMessage}
+          locationKey={content.locationKey}
+        />
+
+        {content.areaKeyword && (
+          <CardGrid
+            title={content.areaKeyword}
+            highlight="near you."
+            sub="Societies we serve from our IIT Market, Powai workshop."
+          >
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {serviceAreaGroups.map((g) => (
+                <div key={g.name} className={cardClass}>
+                  <h3 className="text-[18px] font-black leading-tight tracking-wide text-primary font-display uppercase">
+                    {content.areaKeyword} in {g.name}
+                  </h3>
+                  <p className="mt-2.5 text-[14px] leading-relaxed font-medium text-slate-700">{g.text}</p>
+                </div>
               ))}
-            </ul>
-
-            <div className="mt-8 rounded-2xl border-2 border-accent/40 bg-accent/10 p-5">
-              <h2 className="font-display text-xl font-extrabold">What photo should you send?</h2>
-              <p className="mt-2 text-sm text-foreground/80">{content.photoTip}</p>
-              <div className="mt-5">
-                <WhatsAppButton
-                  location={`${content.locationKey}_photo_tip`}
-                  message={content.whatsappMessage}
-                  ariaLabel={`Get free diagnosis for ${content.title || content.h1} on WhatsApp`}
-                  className="cta-live"
-                >
-                  <span className="flex flex-col items-center leading-tight">
-                    <span className="text-sm sm:text-base font-black tracking-tight uppercase text-white font-display">
-                      SEND MY PHOTO ON WHATSAPP ➔
-                    </span>
-                    <span className="text-[11px] sm:text-xs font-bold text-white mt-0.5">
-                      Get Instant Technical Opinion
-                    </span>
-                  </span>
-                </WhatsAppButton>
-              </div>
             </div>
+          </CardGrid>
+        )}
 
-            {content.sections?.map((s) => (
-              <div key={s.h2} className="mt-10">
-                <h2 className="section-h2 text-foreground">{s.h2}</h2>
-                {s.body.map((p) => (
-                  <p key={p} className="mt-3 text-base leading-relaxed text-foreground/85">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            ))}
+        {children}
 
-            {content.areaKeyword && (
-              <div className="mt-10">
-                <h2 className="section-h2 text-foreground">{content.areaKeyword} Across Mumbai</h2>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {serviceAreaGroups.map((a) => (
-                    <div key={a.name} className="rounded-xl border border-border bg-card p-4">
-                      <h3 className="font-bold text-foreground">
-                        {content.areaKeyword} in {a.name}
-                      </h3>
-                      <p className="mt-1 text-sm text-muted-foreground">{a.text}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {content.faqs && content.faqs.length > 0 && (
-              <div className="mt-10">
-                <h2 className="section-h2 text-foreground">Frequently Asked Questions</h2>
-                <div className="mt-5 space-y-4">
-                  {content.faqs.map((f) => (
-                    <div key={f.q} className="rounded-xl border border-border bg-card p-4">
-                      <h3 className="font-bold text-foreground">{f.q}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-foreground/80">{f.a}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {children}
-          </div>
-        </section>
-
-        <Services />
         <Reviews />
-        <ServiceAreas />
-        <Faq />
-
-        <section className="bg-navy px-4 py-14 text-primary-foreground">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="section-h2 text-white">GOT A WINDOW PROBLEM? SHOW US. DON'T GUESS.</h2>
-            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-              <WhatsAppButton
-                location={`${content.locationKey}_final`}
-                message={content.whatsappMessage}
-                ariaLabel={`Get free diagnosis for ${content.title || content.h1} on WhatsApp`}
-              />
-              <CallButton location={`${content.locationKey}_final`} />
-            </div>
-          </div>
-        </section>
+        <WhyChooseUs />
+        <Services />
+        {content.faqs && content.faqs.length > 0 ? (
+          <Faq items={content.faqs} sub={`Common questions about ${keyword.toLowerCase()}.`} />
+        ) : (
+          <Faq />
+        )}
+        <FinalCTA
+          line1={isRepair ? "STOP STRUGGLING WITH" : "READY FOR"}
+          line2={isRepair ? "STUCK WINDOWS." : `${keyword.toUpperCase()}?`}
+          text="Send a photo on WhatsApp right now. We confirm what is needed and the exact price before anyone visits."
+          message={content.whatsappMessage}
+          location={`${content.locationKey}_final`}
+        />
       </main>
       <Footer />
       <StickyMobileCTA />
@@ -262,11 +201,12 @@ export function serviceHead({
           url: fullUrl,
           areaServed: business.serviceAreas.map((a) => ({
             "@type": "Place",
-            name: a === "Thane" ? "Thane" : `${a}, Mumbai`,
+            name: `${a}, Mumbai`,
           })),
           provider: {
             "@type": "HomeAndConstructionBusiness",
             name: business.name,
+            alternateName: business.alternateNames,
             url: business.siteUrl,
             telephone: business.phone,
             address: businessPostalAddress,

@@ -6,12 +6,12 @@ import { WhatsAppIcon } from "./icons";
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/95 backdrop-blur shadow-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 min-[360px]:gap-3 px-4">
         <a href="/" className="flex flex-col leading-none">
-          <span className="font-display text-lg sm:text-xl font-extrabold text-primary tracking-tight">
+          <span className="whitespace-nowrap font-display text-[13px] min-[360px]:text-[15px] min-[390px]:text-lg sm:text-xl font-extrabold text-primary tracking-tight">
             {business.name}
           </span>
-          <span className="text-[11px] font-bold text-emerald-900">
+          <span className="hidden min-[360px]:block text-[11px] font-bold text-emerald-900">
             ⚡ Same-Day Mumbai Service
           </span>
         </a>
@@ -19,7 +19,7 @@ export function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           <a
             href={business.phoneHref}
-            aria-label={`Call Vishwa Windows at ${business.phone}`}
+            aria-label={`Call Vishwakarma Windows at ${business.phone}`}
             onClick={() => track("call_click", { location: "header" })}
             className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-primary hover:bg-secondary/20 transition-colors"
           >
@@ -31,9 +31,9 @@ export function Header() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Contact Vishwa Windows on WhatsApp for Free Window Repair Diagnosis"
+            aria-label="Contact Vishwakarma Windows on WhatsApp for Free Window Repair Diagnosis"
             onClick={() => track("whatsapp_click", { location: "header" })}
-            className="inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-xl bg-whatsapp px-3 sm:px-5 text-xs sm:text-sm font-black text-white shadow-[var(--shadow-cta)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 shrink-0"
+            className="inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-xl bg-whatsapp px-2.5 min-[360px]:px-3 sm:px-5 text-xs sm:text-sm font-black text-white shadow-[var(--shadow-cta)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 shrink-0"
           >
             <WhatsAppIcon className="h-4 w-4 sm:h-5 sm:w-5 text-white fill-current shrink-0" />
             <span className="font-display uppercase tracking-wide">

@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Pigeon Net (Kabutar Jali) for Balcony in Powai, Mumbai | Bird Net";
+const title = "Pigeon Net for Balcony in Powai, Mumbai | Bird Net";
 const description =
-  "Pigeon net (kabutar jali) for balcony & windows, bird net and anti-bird netting installed in Powai, Hiranandani, Chandivali & all Mumbai. UV-stabilized nylon. Send a photo for a per sq. ft. price.";
+  "Pigeon net (kabutar jali) & bird net for balconies, windows and ducts in Powai, Hiranandani, Chandivali & nearby. UV-stabilised. Send a photo for the price.";
 
 const sections = [
   {
@@ -25,11 +25,12 @@ const sections = [
   {
     h2: "Pigeon Net Price in Mumbai",
     body: [
-      "Pigeon net price is calculated per square foot and depends on the net material (nylon or HDPE), mesh size, the frame and fixing needed, and the floor height. Send a photo of your balcony or window on WhatsApp with the rough size and we will tell you the exact per sq. ft. price before visiting. No hidden charges.",
+      "We do not publish a fixed pigeon net price because every balcony is different. The price depends on the area in square feet, the net material (nylon or HDPE), the mesh size, the frame and fixing needed, and the floor height.",
+      "Send a photo of your balcony, window or duct on WhatsApp with the rough size. We confirm the exact price on WhatsApp before anyone visits, and that is the price you pay. No hidden charges.",
     ],
   },
   {
-    h2: "Why Choose Vishwa Windows for Pigeon Nets",
+    h2: "Why Choose Vishwakarma Windows for Pigeon Nets",
     body: [
       "We are an aluminium and window workshop based at IIT Market, Powai, so we fix nets to window and balcony frames properly instead of just tying them to grills. We use UV-stabilized nets, stainless steel hooks and wire, and finish most balconies the same day.",
     ],
@@ -38,8 +39,8 @@ const sections = [
 
 const faqs = [
   {
-    q: "How much does pigeon net installation cost in Mumbai?",
-    a: "Pigeon net price is charged per square foot and depends on the net material, mesh size and floor height. Send a photo with the rough size on WhatsApp and we share an exact quote before visiting.",
+    q: "What is the pigeon net price for a balcony in Mumbai?",
+    a: "It depends on the balcony size, net material, mesh size and floor height, so we do not list a fixed rate. Send a photo with the rough size on WhatsApp and we confirm the exact price there before visiting.",
   },
   {
     q: "How long does a pigeon net last?",
@@ -51,7 +52,7 @@ const faqs = [
   },
   {
     q: "Do you install pigeon nets in Powai and nearby areas?",
-    a: "Yes. We are based in Powai and install pigeon nets across Hiranandani, Chandivali, Andheri, Vikhroli, Ghatkopar and all of Mumbai.",
+    a: "Yes. We are based in Powai and install pigeon nets across Hiranandani, Chandivali, Saki Vihar, Vikhroli, Ghatkopar, Kanjurmarg, Bhandup and Mulund.",
   },
   {
     q: "What is kabutar jali?",

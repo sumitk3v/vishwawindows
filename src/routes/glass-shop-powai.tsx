@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Glass Shop Near Me in Powai, Mumbai | Toughened Glass & Window Glass";
+const title = "Glass Shop Near Me in Powai | Toughened & Window Glass";
 const description =
-  "Glass shop at IIT Market, Powai: toughened (tuffen) glass, window glass, frosted bathroom glass, mirrors and glass doors, cut to size and fitted across Mumbai. Send a photo for a price.";
+  "Glass shop at IIT Market, Powai, near Ghatkopar & Vikhroli: window glass, toughened glass, frosted bathroom glass and mirrors cut to size and fitted. Send a photo on WhatsApp for the price.";
 
 const sections = [
   {
@@ -34,7 +34,7 @@ const sections = [
 const faqs = [
   {
     q: "Where is your glass shop?",
-    a: "Our workshop is at Shop S/159/160, IIT Market, near IIT Bombay, Powai, Mumbai 400076. We also visit sites across Mumbai to measure and fit.",
+    a: "Our workshop is at Shop S/159/160, IIT Market, near IIT Bombay, Powai, Mumbai 400076. We also visit sites in Powai & nearby areas to measure and fit.",
   },
   {
     q: "What is the price of toughened glass?",
@@ -47,6 +47,10 @@ const faqs = [
   {
     q: "Can toughened glass be cut to size later?",
     a: "No. Toughened glass must be cut before toughening, which is why we measure on site first.",
+  },
+  {
+    q: "Is there a glass shop near Ghatkopar?",
+    a: "Yes. Our glass shop at IIT Market, Powai is a short drive from Ghatkopar and Vikhroli. We cut window glass, toughened glass and mirrors to size and fit them at your home in Ghatkopar.",
   },
 ] as const;
 

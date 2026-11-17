@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Sliding Door Repair Near Me in Powai, Mumbai | Glass Door Rollers & Track";
+const title = "Sliding Door Repair Near Me in Powai | Rollers & Track";
 const description =
   "Sliding door repair in Powai & Mumbai: heavy, stuck or off-track glass sliding doors, balcony and kitchen sliding doors. Rollers, tracks and locks replaced. Send a photo on WhatsApp.";
 
@@ -11,7 +11,7 @@ const sections = [
     h2: "Glass Sliding Door Repair for Balconies and Kitchens",
     body: [
       "Balcony sliding doors carry heavy glass, so the bottom rollers and track wear out faster than on windows. When the door drags, jumps off the track or needs both hands to move, the frame is almost always fine. Only the rollers, track or lock need attention.",
-      "We repair aluminium and uPVC glass sliding doors, kitchen sliding doors, sliding partition doors and wardrobe-style sliding shutters in homes and offices across Mumbai.",
+      "We repair aluminium and uPVC glass sliding doors, kitchen sliding doors, sliding partition doors and wardrobe-style sliding shutters in homes and offices in Powai & nearby areas.",
     ],
   },
   {
@@ -46,7 +46,7 @@ const faqs = [
   },
   {
     q: "Which areas do you cover for sliding door repair?",
-    a: "We are based in Powai and cover Hiranandani, Chandivali, Andheri, Vikhroli, Ghatkopar, Bandra, Worli and the rest of Mumbai.",
+    a: "We are based in Powai and cover Hiranandani, Chandivali, Saki Vihar, Vikhroli, Ghatkopar, Kanjurmarg, Bhandup and Mulund.",
   },
 ] as const;
 

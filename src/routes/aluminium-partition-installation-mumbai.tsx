@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Aluminium Partition & Glass Partition for Office in Mumbai | Cabins";
+const title = "Aluminium Partition & Office Glass Partition in Mumbai";
 const description =
-  "Aluminium partitions, glass partitions for offices, cabins, shop and clinic partitions and sliding partition doors in Powai, Andheri, BKC & across Mumbai. Made to measure.";
+  "Aluminium partitions and glass partitions for offices, cabins, shops and clinics in Powai, Chandivali, Saki Vihar & nearby. Made to measure. Price on WhatsApp.";
 
 const sections = [
   {

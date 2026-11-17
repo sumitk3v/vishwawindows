@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Glass Balcony Railing in Mumbai | Toughened Glass Railing & Handrail";
+const title = "Glass Balcony Railing in Mumbai | Toughened Glass Railing";
 const description =
-  "Glass balcony railings, toughened glass handrails, SS glass railings and terrace glass railings made to measure and installed across Mumbai. Send a photo for a price.";
+  "Glass balcony railings, toughened glass handrails, SS glass railings and terrace glass railings made to measure and installed in Powai & nearby areas. Send a photo for a price.";
 
 const sections = [
   {

@@ -1,7 +1,22 @@
 import { useState, useEffect, useRef } from "react";
+import {
+  AppWindow,
+  Bug,
+  Building2,
+  CloudRain,
+  Cog,
+  DoorOpen,
+  Fan,
+  Grid2x2X,
+  Hammer,
+  LockOpen,
+  MoveHorizontal,
+  Volume2,
+  type LucideIcon,
+} from "lucide-react";
 import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
-import { getAreaByName } from "@/config/areas";
+import { allPopularComplexes, getAreaByName } from "@/config/areas";
 import {
   ArrowRight,
   CalendarCheck,
@@ -38,7 +53,7 @@ import { Button } from "@/components/ui/button";
 import { CallButton, WhatsAppButton } from "./cta";
 import { WhatsAppIcon } from "./icons";
 
-function Heading({ children, sub }: { children: React.ReactNode; sub?: string }) {
+export function Heading({ children, sub }: { children: React.ReactNode; sub?: string }) {
   return (
     <div className="mx-auto max-w-3xl text-center px-2">
       <h2 className="section-h2 text-primary drop-shadow-sm pb-1">
@@ -55,6 +70,21 @@ function Heading({ children, sub }: { children: React.ReactNode; sub?: string })
 
 /* ---------------- 6. PROBLEM / AGITATION ---------------- */
 
+const problemIcons: Record<string, LucideIcon> = {
+  "Sliding Glass Door Not Moving": DoorOpen,
+  "Window Won't Slide Or Jammed": AppWindow,
+  "Crushed Rollers & Screeching Sound": Cog,
+  "Bent Track Or Window Jumping Off": MoveHorizontal,
+  "Broken Lock, Latch Or Handle": LockOpen,
+  "Cracked Or Broken Window Glass": Grid2x2X,
+  "Monsoon Rain Leakage & Drafts": CloudRain,
+  "Loud Street Traffic & Rattling Noise": Volume2,
+  "Torn Mosquito Net Or Bird Menace": Bug,
+  "Kitchen Exhaust Duct Or Ventilator": Fan,
+  "Heavy Domal Sliding Door Issues": Building2,
+  "Need Brand New Custom Windows": Hammer,
+};
+
 export function ProblemSelector() {
   return (
     <section className="reveal-section mx-auto max-w-6xl px-4 py-20 sm:py-28">
@@ -63,7 +93,9 @@ export function ProblemSelector() {
       </Heading>
 
       <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {problems.map((p) => (
+        {problems.map((p) => {
+          const Icon = problemIcons[p.title] ?? AppWindow;
+          return (
           <a
             key={p.title}
             href={whatsappLink(
@@ -79,7 +111,7 @@ export function ProblemSelector() {
             className="tap group rounded-2xl border-2 border-red-500/10 bg-card p-4 text-left transition-all duration-300 hover:-translate-y-1 hover:border-red-500/40 hover:shadow-xl hover:shadow-red-500/10 sm:p-5"
           >
             <span className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-red-500/10 text-xl sm:text-2xl transition-transform group-hover:scale-110 group-hover:bg-red-500/20">
-              {(p as any).icon || "❌"}
+              <Icon aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-red-600" strokeWidth={2.25} />
             </span>
             <h3 className="mt-3 text-sm font-black text-primary font-display uppercase tracking-tight sm:text-base">
               {p.title}
@@ -88,7 +120,8 @@ export function ProblemSelector() {
               {p.desc}
             </p>
           </a>
-        ))}
+          );
+        })}
       </div>
 
       <div className="mt-16 text-center flex flex-col items-center">
@@ -96,7 +129,7 @@ export function ProblemSelector() {
           Not sure what the exact problem is?
         </h3>
         <p className="text-lg sm:text-xl font-bold mb-8">
-          <span className="highlighter px-2 text-black">That's completely fine.</span> 👇
+          <span className="highlighter px-2 text-black">That's completely fine.</span>
         </p>
         <WhatsAppButton location="problem_section" className="max-w-md mx-auto cta-live" />
       </div>
@@ -238,11 +271,7 @@ export function Services() {
                       />
                     </span>
                     <h4 className="mt-4 text-[18px] font-black text-primary leading-tight tracking-wide font-display">
-                      {"path" in s ? (
-                        <a href={s.path} className="hover:underline underline-offset-4">{s.name}</a>
-                      ) : (
-                        s.name
-                      )}
+                      <a href={s.path} className="hover:underline underline-offset-4">{s.name}</a>
                     </h4>
                     <p className="mt-2.5 flex-1 text-[14px] sm:text-[15px] font-medium leading-relaxed text-slate-800">
                       {s.desc}
@@ -282,12 +311,12 @@ export function Offer() {
       <div className="rounded-3xl border-4 border-red-500 bg-yellow-50/50 p-6 text-center sm:p-12 shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 right-0 bg-red-600 text-white px-4 py-1.5 font-bold text-xs sm:text-sm uppercase tracking-widest rounded-bl-xl shadow-md">Risk-Free</div>
         <h2 className="section-h2 text-black mt-4 sm:mt-0">
-          The "No Fix, No Fee" <br className="hidden sm:block" /><span className="text-red-600 drop-shadow-sm">Iron-Clad Guarantee</span>
+          The "No Fix, No Fee" <br className="hidden sm:block" /><span className="text-red-600 drop-shadow-sm">Guarantee</span>
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-slate-800 sm:text-[19px] font-medium">
-          You're busy. You don't have time to chase unreliable mistris who do trial-and-error 'jugaad' on your expensive windows. 
+          You're busy, and you shouldn't have to chase mistris who try trial-and-error fixes on your windows. 
           <br className="hidden sm:block" />
-          Send us a quick WhatsApp photo for a zero-BS diagnosis. Here is what you get:
+          Send us a quick WhatsApp photo and we'll tell you honestly what's wrong. Here is what you get:
         </p>
         
         <div className="mt-8 mx-auto max-w-md bg-white rounded-2xl p-6 text-left border border-border shadow-sm">
@@ -310,6 +339,10 @@ export function Offer() {
               <span className="text-[15px] font-black text-emerald-800">✅ The "No Fix, No Fee"<br/>Guarantee</span>
               <span className="text-[15px] font-black text-amber-950 bg-amber-100/90 px-2.5 py-0.5 rounded-md border border-amber-300">PRICELESS</span>
             </li>
+            <li className="flex justify-between items-center pb-4 border-b border-border/60">
+              <span className="text-[15px] font-black text-emerald-800">🛡️ 6-Month Warranty<br/>On Parts &amp; Work</span>
+              <span className="text-[15px] font-black text-amber-950 bg-amber-100/90 px-2.5 py-0.5 rounded-md border border-amber-300">INCLUDED</span>
+            </li>
             <li className="flex justify-between items-center pt-2">
               <span className="text-[17px] font-black text-primary">Total Value:</span>
               <span className="text-[17px] font-black text-primary line-through drop-shadow-sm">₹1,300</span>
@@ -328,9 +361,6 @@ export function Offer() {
           If you decide to book us, and we can't fix the problem, <b className="text-red-600">you don't pay a single rupee.</b> No excuses. No hidden visiting charges. Just honest, professional work.
         </p>
         
-        <div className="flex justify-center mt-6 text-[40px] animate-bounce drop-shadow-sm">
-          👇
-        </div>
         <WhatsAppButton location="offer" className="mt-2 max-w-md mx-auto cta-live" />
       </div>
     </section>
@@ -378,7 +408,7 @@ const realWorkProjects: RealWorkProject[] = [
   {
     title: "Heavy Balcony Sliding Windows & Multi-Track Doors",
     category: "Balcony Sliders",
-    location: "Powai & Bandra High-Rise",
+    location: "Powai & Hiranandani High-Rise",
     description: "Real repair and roller realignment for heavy multi-track sliding balcony doors in Mumbai high-rises. Restores effortless 1-finger glide and eliminates track grinding.",
     images: [
       imgLivingRoomSlider1,
@@ -390,7 +420,7 @@ const realWorkProjects: RealWorkProject[] = [
   {
     title: "Soundproof Domal & Double-Glazed (DGU) Windows",
     category: "Soundproof & Domal",
-    location: "Bandra, Worli & JVLR High-Rises",
+    location: "Powai, Chandivali & JVLR High-Rises",
     description: "Heavy Domal 27mm & 40mm sliding profiles fitted with double-glazed acoustic laminated glass (DGU) and EPDM weather gaskets. Cuts outside traffic horns and metro noise by up to 80%.",
     images: [
       imgSoundproofDomal,
@@ -401,7 +431,7 @@ const realWorkProjects: RealWorkProject[] = [
   {
     title: "Office Glass Partitions & Sliding Commercial Cabins",
     category: "Office & Cabins",
-    location: "BKC, Andheri East & Lower Parel",
+    location: "Saki Vihar & Chandivali",
     description: "Floor-to-ceiling 10mm/12mm toughened glass partitions with slim anodized aluminium framework, frosted privacy film, and heavy-duty sliding glass door systems.",
     images: [
       imgOfficePartition1,
@@ -413,7 +443,7 @@ const realWorkProjects: RealWorkProject[] = [
   {
     title: "Invisible Stainless Steel Safety Wire Grill Systems",
     category: "Invisible Safety Grills",
-    location: "Kandivali & Thane Apartments",
+    location: "Kanjurmarg & Bhandup Apartments",
     description: "High-tensile 316 marine-grade nylon-coated stainless steel invisible safety wires installed across balcony railings. Unblocked skyline views with 100% child and pet fall protection.",
     images: [
       imgInvisibleGrill3,
@@ -425,7 +455,7 @@ const realWorkProjects: RealWorkProject[] = [
   {
     title: "Balcony Pigeon Netting & High-Rise Bird Protection",
     category: "Pigeon Netting",
-    location: "Goregaon & Chembur",
+    location: "Mulund & Vikhroli",
     description: "Durable UV-stabilized transparent nylon safety netting securely anchored with stainless steel hooks. Keeps pigeons, dirt, and droppings out while maintaining complete daylight and airflow.",
     images: [
       imgPigeonNet1,
@@ -437,7 +467,7 @@ const realWorkProjects: RealWorkProject[] = [
   {
     title: "Concealed Flush Locks, Handles & Keyed Latches",
     category: "Locks & Hardware",
-    location: "Andheri West & Malad",
+    location: "Chandivali & Ghatkopar",
     description: "Broken, loose, and snapped sliding window locks replaced on-site with heavy-duty powder-coated aluminium flush latches, dual-hook locks, and high-security key sets.",
     images: [
       imgLockHandleKey,
@@ -448,7 +478,7 @@ const realWorkProjects: RealWorkProject[] = [
   {
     title: "Kitchen Utility Windows & Custom Exhaust Cutouts",
     category: "Kitchen & Ventilators",
-    location: "Dadar & Ghatkopar",
+    location: "Ghatkopar & Bhandup",
     description: "Custom precision exhaust fan and chimney duct cutouts directly in toughened glass, integrated with sliding mosquito screens and anodized frames.",
     images: [
       imgKitchenDuct1,
@@ -603,7 +633,7 @@ function ProjectImageCarousel({ images, alt }: { images: string[]; alt: string }
 export function WorkGallery() {
   return (
     <section id="our-work" className="reveal-section mx-auto max-w-7xl px-4 py-20 sm:py-28">
-      <Heading sub="Real job site photos from Mumbai apartments across Powai, Bandra, Andheri, and Thane. Genuine parts, clean work, no shortcuts.">
+      <Heading sub="Real job site photos from Mumbai apartments across Powai, Chandivali, Kanjurmarg and Mulund. Genuine parts, clean work, no shortcuts.">
         THIS IS <span className="highlighter px-2 text-black">HOW WE FIX IT.</span>
       </Heading>
 
@@ -658,7 +688,7 @@ export function WorkGallery() {
             <div className="relative w-full h-[260px] sm:h-[340px] lg:h-full min-h-[320px] rounded-2xl sm:rounded-3xl overflow-hidden border border-border shadow-md group bg-slate-900">
               <img
                 src={wsWorkshopShelf}
-                alt="Vishwa Windows Powai Workshop and Hardware Inventory"
+                alt="Vishwakarma Windows Powai Workshop and Hardware Inventory"
                 width={640}
                 height={480}
                 loading="lazy"
@@ -674,7 +704,7 @@ export function WorkGallery() {
                   GENUINE HARDWARE READY IN STOCK
                 </p>
                 <p className="text-xs text-white/90 font-medium mt-1 leading-snug">
-                  Opp. IIT Market, Powai • 1,000+ Domal & Jindal bearings ready for same-day doorstep dispatch across Mumbai.
+                  Opp. IIT Market, Powai • 1,000+ Domal & Jindal bearings ready for same-day doorstep visits in Powai and nearby areas.
                 </p>
               </div>
             </div>
@@ -692,7 +722,7 @@ export function WorkGallery() {
                 <span className="highlighter px-1.5 text-black">We Stock 1,000+ Bearings</span> In Our Own Powai Workshop.
               </h3>
 
-              {/* The Mistri Trap vs. Vishwa Windows Way */}
+              {/* The Mistri Trap vs. Vishwakarma Windows Way */}
               <div className="mt-5 rounded-2xl bg-white border border-border shadow-sm divide-y divide-border overflow-hidden">
                 <div className="p-3.5 sm:p-4 flex items-start gap-3 bg-red-500/[0.03]">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600 text-xs font-black">
@@ -714,7 +744,7 @@ export function WorkGallery() {
                   </span>
                   <div>
                     <p className="text-xs sm:text-sm font-black text-emerald-950">
-                      The Honest Mumbai Vishwa Windows Way
+                      The Honest Mumbai Vishwakarma Windows Way
                     </p>
                     <p className="text-xs sm:text-sm text-slate-800 mt-1 leading-relaxed font-medium">
                       Our technician arrives with genuine Domal, Jindal, and heavy-duty steel roller bearings in his toolkit. Fixed right in front of your eyes in <b>45 minutes flat</b> with a 1-year smooth glide guarantee.
@@ -758,9 +788,9 @@ export function WorkGallery() {
 /* ---------------- 13. WHY CHOOSE US ---------------- */
 
 const reasons = [
-  { t: "We Are Local", d: "Serving premium apartments across Powai, Bandra, and South Mumbai." },
+  { t: "We Are Local", d: "Serving apartments across Powai, Chandivali, Vikhroli, Kanjurmarg, Bhandup and Mulund." },
   {
-    t: "Zero Technical BS",
+    t: "No Technical Jargon",
     d: "Don't know the parts? Just send a WhatsApp photo and we figure it out.",
   },
   {
@@ -768,6 +798,7 @@ const reasons = [
     d: "Other guys force you to buy new windows. We fix your old ones to save you money.",
   },
   { t: "100% Honest Proof", d: "No hidden costs. No fake stock photos. What you see is exactly what you get." },
+  { t: "6-Month Warranty", d: "Every repair and installation comes with a 6-month warranty on parts and work." },
 ];
 
 export function WhyChooseUs() {
@@ -836,7 +867,7 @@ export function ServiceAreas() {
   return (
     <section id="areas" className="reveal-section py-20 sm:py-28 overflow-hidden bg-background">
       <div className="mx-auto max-w-7xl px-4 text-center mb-10">
-        <Heading sub="Serving homeowners in Powai, Bandra, Worli, South Mumbai, and premium complexes everywhere in between. When you search for 'window repair near me', 'pigeon net near me', 'invisible grill near me' or 'glass shop near me', we are your local workshop at IIT Market, Powai.">
+        <Heading sub="Serving homeowners in Powai, Hiranandani, Chandivali, Saki Vihar, Vikhroli, Ghatkopar, Kanjurmarg, Bhandup and Mulund. When you search for 'window repair near me', 'pigeon net near me', 'invisible grill near me' or 'glass shop near me', we are your local workshop at IIT Market, Powai.">
           FAST, ON-SITE REPAIRS <br className="hidden sm:block" />ACROSS <span className="highlighter px-2 text-black">MUMBAI.</span>
         </Heading>
       </div>
@@ -847,11 +878,27 @@ export function ServiceAreas() {
         <AreaMarqueeRow items={row3} direction="left" />
       </div>
 
+      <div className="mx-auto mt-12 max-w-5xl px-4 text-center">
+        <h3 className="text-lg font-black uppercase tracking-wide text-foreground">
+          Societies & Complexes We Serve
+        </h3>
+        <ul className="mt-4 flex flex-wrap justify-center gap-2">
+          {allPopularComplexes.map((c) => (
+            <li
+              key={c}
+              className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-semibold text-foreground/85"
+            >
+              {c}
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <div className="mt-12 flex flex-col justify-center gap-3 sm:flex-row px-4 text-center items-center">
         <WhatsAppButton
           location="areas_cta"
           message={whatsappMessages.area}
-          ariaLabel="Check if Vishwa Windows serves your area on WhatsApp"
+          ariaLabel="Check if Vishwakarma Windows serves your area on WhatsApp"
         >
           CHECK IF WE SERVE YOUR AREA
         </WhatsAppButton>
@@ -875,9 +922,37 @@ const reviews = [
     date: "Google Review"
   },
   {
-    name: "Tanzim Farooqui",
-    title: "Reasonable price & good service",
-    text: "Overall Good Service & at a very reasonable price.",
+    name: "Archana Yadav",
+    title: "Window repair in Powai",
+    text: "Very happy with the window repair service in powai. The problem was checked properly and the required parts were replaced. The window is working perfectly now.",
+    rating: 5,
+    date: "Google Review"
+  },
+  {
+    name: "Krishna Pharmacy",
+    title: "Window repaired at Hiranandani, Powai",
+    text: "Got my window repaired at Hiranandani, Powai. The window barrel and fittings were changed properly, and now it is working very smoothly. Good finishing and professional work. Really happy with the service",
+    rating: 5,
+    date: "Google Review"
+  },
+  {
+    name: "Yogendra Yadav",
+    title: "Soundproof window in Kanjurmarg",
+    text: "Got a soundproof window installed at kanjurmarg The fitting and finishing were very neat, and there is a noticeable reduction in outside noise. The window works smoothly and the overall quality is excellent.",
+    rating: 5,
+    date: "Google Review"
+  },
+  {
+    name: "Vinayak Chavan",
+    title: "Attended the same day",
+    text: "Prompt reply to the call and attended the problem the same day. Excellent service. Reasonable charges",
+    rating: 5,
+    date: "Google Review"
+  },
+  {
+    name: "Trupti Panchal",
+    title: "Done neatly with perfect finishing",
+    text: "Excellent work Window fitting done very neatly with perfect finishing and alignment. Fully satisfied. Worth the money paid",
     rating: 5,
     date: "Google Review"
   },
@@ -889,89 +964,26 @@ const reviews = [
     date: "Google Review"
   },
   {
-    name: "Trupti Panchal",
-    title: "Done neatly with perfect finishing",
-    text: "Excellent work Window fitting done very neatly with perfect finishing and alignment. Fully satisfied. Worth the money paid.",
+    name: "Prathamesh Salvi",
+    title: "Work done on time and very neatly",
+    text: "Their work was amazing the work was done on time and very neatly the price is also very reasonable.",
     rating: 5,
     date: "Google Review"
   },
   {
-    name: "Rahul M.",
-    title: "Saved me ₹15,000!",
-    text: "My sliding window was stuck for months. Two local carpenters said I had to replace the entire frame (quoted ₹15k). Vishwa Windows replaced the rollers in 45 minutes for a fraction of the cost.",
+    name: "Vishakha Shelar",
+    title: "Neat finishing, good quality",
+    text: "Really happy with d window work d finishing is neat quality is good & d work was done professionally Highly recommended!",
     rating: 5,
     date: "Google Review"
   },
   {
-    name: "Sneha P.",
-    title: "Super fast and clean",
-    text: "Sent a photo on WhatsApp, got a quote in 10 mins. The technician arrived the same day and fixed the broken track. Super professional. They didn't even leave a mess.",
+    name: "Tanzim Farooqui",
+    title: "Reasonable price & good service",
+    text: "Overall Good Service & at a very reasonable price.",
     rating: 5,
     date: "Google Review"
   },
-  {
-    name: "Vikram S.",
-    title: "Finally, actual experts",
-    text: "Finally, a service that knows what they are doing. Replaced my broken locks perfectly. The 'No Fix No Fee' guarantee gave me the confidence to call them.",
-    rating: 5,
-    date: "Google Review"
-  },
-  {
-    name: "Pooja K.",
-    title: "No more noise!",
-    text: "The street noise was unbearable until they fixed the sealing on my bedroom windows. I can finally sleep in peace. Highly recommended for anyone in Powai.",
-    rating: 5,
-    date: "Google Review"
-  },
-  {
-    name: "Amit D.",
-    title: "Excellent WhatsApp support",
-    text: "Loved the fact that I didn't have to explain technical terms. Just sent a video of my jammed balcony door and they knew exactly what was wrong.",
-    rating: 5,
-    date: "Google Review"
-  },
-  {
-    name: "Neha R.",
-    title: "Honest and transparent",
-    text: "I thought the glass needed replacement, but their technician honestly told me it was just a track alignment issue. Saved me a lot of money.",
-    rating: 5,
-    date: "Google Review"
-  },
-  {
-    name: "Karan T.",
-    title: "Best in Hiranandani",
-    text: "Tried three different handymen before finding Vishwa Windows. They had the exact branded rollers my premium windows needed.",
-    rating: 5,
-    date: "Google Review"
-  },
-  {
-    name: "Meera V.",
-    title: "Very professional team",
-    text: "The team arrived on time, wearing uniforms, and carried all necessary tools. Fixed our French windows effortlessly. Will definitely use again.",
-    rating: 5,
-    date: "Google Review"
-  },
-  {
-    name: "Siddharth B.",
-    title: "Smooth like butter",
-    text: "My heavy balcony doors were a nightmare to open. After they changed the bearings, I can slide them with one finger!",
-    rating: 5,
-    date: "Google Review"
-  },
-  {
-    name: "Anjali M.",
-    title: "Highly responsive",
-    text: "Messaged them on a Sunday evening and got a reply instantly. They booked an appointment for Monday morning and sorted out the lock issue.",
-    rating: 5,
-    date: "Google Review"
-  },
-  {
-    name: "Rohan J.",
-    title: "Great value for money",
-    text: "You pay a slight premium compared to local guys, but the peace of mind and quality of parts is 100% worth it. The 6-month warranty is a big plus.",
-    rating: 5,
-    date: "Google Review"
-  }
 ];
 
 function ReviewCard({ review }: { review: typeof reviews[0] }) {
@@ -1019,12 +1031,11 @@ function MarqueeRow({ items, direction = "left" }: { items: typeof reviews, dire
 export function Reviews() {
   const row1 = reviews.slice(0, 5);
   const row2 = reviews.slice(5, 10);
-  const row3 = reviews.slice(10, 15);
 
   return (
     <section className="reveal-section bg-secondary/30 w-full py-20 sm:py-28 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4">
-        <Heading sub="Real verified feedback from Mumbai homeowners">
+        <Heading sub="Real reviews from our Google Business Profile">
           WHAT OUR <span className="highlighter px-2 text-black">CUSTOMERS SAY</span>
         </Heading>
 
@@ -1032,7 +1043,6 @@ export function Reviews() {
         <div className="mt-12 -mx-4 sm:-mx-6 lg:-mx-8 overflow-hidden relative flex flex-col gap-2">
           <MarqueeRow items={row1} direction="left" />
           <MarqueeRow items={row2} direction="right" />
-          <MarqueeRow items={row3} direction="left" />
         </div>
 
         <div className="mt-12 text-center relative z-20">
@@ -1040,11 +1050,11 @@ export function Reviews() {
             href={business.googleBusinessProfileUrl || business.googleMapsSearchUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="View Vishwa Windows 4.9-star customer reviews on Google Maps"
+            aria-label="View Vishwakarma Windows customer reviews on Google (rated 4.9)"
             onClick={() => track("google_profile_click", { location: "reviews" })}
             className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm sm:text-base font-bold text-primary shadow-md hover:shadow-lg hover:text-accent transition-all border border-border/80"
           >
-            <span>⭐️⭐️⭐️⭐️⭐️ See all 120+ verified reviews on Google Maps →</span>
+            <span>⭐️⭐️⭐️⭐️⭐️ Rated 4.9 on Google · See all reviews →</span>
           </a>
         </div>
       </div>
@@ -1054,11 +1064,17 @@ export function Reviews() {
 
 /* ---------------- 16. FAQ ---------------- */
 
-export function Faq() {
+export function Faq({
+  items = faqs,
+  sub = "Got doubts before messaging us? Here is everything you need to know upfront:",
+}: {
+  items?: readonly { q: string; a: string }[];
+  sub?: string;
+} = {}) {
   return (
     <section id="faq" className="reveal-section bg-secondary/5 py-20 sm:py-28">
       <div className="mx-auto max-w-4xl px-4">
-        <Heading sub="Got doubts before messaging us? Here is everything you need to know upfront:">
+        <Heading sub={sub}>
           YOUR QUESTIONS, <span className="highlighter px-2 text-black">ANSWERED.</span>
         </Heading>
         <Accordion
@@ -1067,7 +1083,7 @@ export function Faq() {
           className="mt-14"
           onValueChange={(v) => v && track("faq_opened", { question: v })}
         >
-          {faqs.map((f) => (
+          {items.map((f) => (
             <AccordionItem key={f.q} value={f.q} className="border-primary/20 py-2">
               <AccordionTrigger className="text-left text-xl sm:text-2xl font-black uppercase text-primary font-display hover:no-underline">
                 {f.q}
@@ -1093,7 +1109,7 @@ export function UsVsThem() {
     <section className="reveal-section bg-secondary/20 py-20 sm:py-28">
       <div className="mx-auto max-w-5xl px-4">
         <Heading sub="Why Mumbai families choose us instead of regular handymen.">
-          <span className="font-display font-black tracking-tight text-3xl sm:text-5xl uppercase">Vishwa Windows <span className="text-red-500 px-2 line-through">VS.</span> The Local Mistri</span>
+          <span className="font-display font-black tracking-tight text-3xl sm:text-5xl uppercase">Vishwakarma Windows <span className="text-red-500 px-2 line-through">VS.</span> The Local Mistri</span>
         </Heading>
         <div className="mt-12 overflow-hidden rounded-3xl border-2 border-border bg-card shadow-xl shadow-accent/5">
           <div className="grid grid-cols-2 divide-x divide-border sm:grid-cols-3">
@@ -1104,7 +1120,7 @@ export function UsVsThem() {
               <p className="text-xl sm:text-2xl font-black text-red-700 font-display uppercase tracking-tight">Local Mistri</p>
             </div>
             <div className="bg-orange-50/80 p-5 sm:p-6 text-center border-b-2 border-orange-200">
-              <p className="text-xl sm:text-2xl font-black text-amber-950 font-display uppercase tracking-tight">Vishwa Windows</p>
+              <p className="text-xl sm:text-2xl font-black text-amber-950 font-display uppercase tracking-tight">Vishwakarma Windows</p>
             </div>
           </div>
           <div className="divide-y divide-border">
@@ -1187,7 +1203,7 @@ export function Benefits() {
       <div className="mt-12 text-center max-w-md mx-auto">
         <WhatsAppButton location="benefits" className="cta-live" />
         <p className="mt-4 text-xs font-semibold text-slate-700">
-          Replies in 5 mins • 100% Doorstep Service Anywhere in Mumbai • No Fix, No Fee
+          Replies in 5 mins • Doorstep Service in Powai &amp; Nearby Areas • No Fix, No Fee
         </p>
       </div>
     </section>
@@ -1214,7 +1230,7 @@ export function Disqualifiers() {
              <ul className="space-y-6">
                <li className="flex items-start gap-4">
                  <Check className="h-7 w-7 text-[#16a34a] shrink-0 mt-0.5" strokeWidth={3} />
-                 <span className="text-[17px] leading-relaxed text-slate-700 font-medium">Homeowners in Powai, Bandra, Worli & South Mumbai who value premium, professional work.</span>
+                 <span className="text-[17px] leading-relaxed text-slate-700 font-medium">Homeowners in Powai, Chandivali, Vikhroli, Kanjurmarg, Bhandup & Mulund who value quality, professional work.</span>
                </li>
                <li className="flex items-start gap-4">
                  <Check className="h-7 w-7 text-[#16a34a] shrink-0 mt-0.5" strokeWidth={3} />
@@ -1289,7 +1305,7 @@ export function FoundersStory() {
                 "The truth? 90% of the time, it's just a worn-out ₹500 roller or a bent track."
               </p>
               <p>
-                "I started Vishwa Windows with a simple mission: <b className="text-accent font-black">Repair first, replace only when absolutely necessary.</b> We give you honest advice, upfront pricing, and a 'No Fix, No Fee' guarantee. It's how service should be."
+                "I started Vishwakarma Windows with a simple mission: <b className="text-accent font-black">Repair first, replace only when absolutely necessary.</b> We give you honest advice, upfront pricing, and a 'No Fix, No Fee' guarantee. It's how service should be."
               </p>
             </div>
             <p className="mt-8 text-xl font-bold text-white font-display uppercase tracking-wider">— {business.founder}, Founder</p>
@@ -1303,25 +1319,34 @@ export function FoundersStory() {
 
 /* ---------------- 22. FINAL CTA ---------------- */
 
-export function FinalCTA() {
+export function FinalCTA({
+  line1 = "STOP STRUGGLING WITH",
+  line2 = "STUCK WINDOWS.",
+  text = "Take a photo and send it on WhatsApp right now. We'll give you a free, honest diagnosis before you commit.",
+  message,
+  location = "final_cta",
+}: {
+  line1?: string;
+  line2?: string;
+  text?: string;
+  message?: string;
+  location?: string;
+} = {}) {
   return (
     <section className="reveal-section bg-primary py-16 text-primary-foreground sm:py-24">
       <div className="mx-auto max-w-3xl px-4 text-center">
         <h2 className="section-h2 text-white">
-          STOP STRUGGLING WITH <br />
-          <span className="text-accent">STUCK WINDOWS.</span>
+          {line1} <br />
+          <span className="text-accent">{line2}</span>
         </h2>
         <p className="mx-auto mt-6 max-w-lg text-[18px] text-primary-foreground/90 font-medium">
-          Take a photo and send it on WhatsApp right now. We'll give you a free, honest diagnosis before you commit.
+          {text}
         </p>
         
         <div className="mt-10 flex flex-col justify-center gap-4">
-          <div className="w-full flex justify-center text-[40px] animate-bounce">
-            👇
-          </div>
-          <WhatsAppButton location="final_cta" className="cta-live w-full" />
+          <WhatsAppButton location={location} {...(message ? { message } : {})} className="cta-live w-full" />
           <CallButton
-            location="final_cta"
+            location={location}
             className="border-primary-foreground/30 bg-transparent text-primary-foreground w-full"
           />
         </div>
@@ -1371,7 +1396,7 @@ export function StickyMobileCTA() {
       <div className="grid grid-cols-[1fr_2.4fr] gap-2">
         <a
           href={business.phoneHref}
-          aria-label={`Call Vishwa Windows at ${business.phone}`}
+          aria-label={`Call Vishwakarma Windows at ${business.phone}`}
           onClick={() => track("call_click", { location: "sticky_mobile" })}
           className="tap flex min-h-[50px] items-center justify-center gap-1.5 rounded-xl border-2 border-primary bg-primary/5 text-primary text-xs font-black uppercase tracking-wide active:scale-95 transition-transform"
         >
@@ -1382,7 +1407,7 @@ export function StickyMobileCTA() {
           href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Contact Vishwa Windows on WhatsApp for Free Window Repair Diagnosis"
+          aria-label="Contact Vishwakarma Windows on WhatsApp for Free Window Repair Diagnosis"
           onClick={() => track("whatsapp_click", { location: "sticky_mobile" })}
           className="tap cta-live flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-whatsapp text-[13px] font-black text-white shadow-[var(--shadow-cta)] active:scale-95 transition-transform font-display tracking-wide uppercase"
         >
@@ -1409,6 +1434,9 @@ export function Footer() {
           <p className="mt-3 text-sm text-primary-foreground/70">
             Powai and nearby areas
           </p>
+          <p className="mt-1 text-xs text-primary-foreground/60">
+            Also known as {business.alternateNames.join(" / ")}
+          </p>
           {business.address ? (
             <p className="mt-1 text-sm text-primary-foreground/70">
               {business.address}
@@ -1421,7 +1449,7 @@ export function Footer() {
           <p className="mt-2">
             <a
               href={business.phoneHref}
-              aria-label={`Call Vishwa Windows at ${business.phone}`}
+              aria-label={`Call Vishwakarma Windows at ${business.phone}`}
             >
               {business.phone}
             </a>
@@ -1431,7 +1459,7 @@ export function Footer() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Contact Vishwa Windows on WhatsApp for Free Window Repair Diagnosis"
+              aria-label="Contact Vishwakarma Windows on WhatsApp for Free Window Repair Diagnosis"
             >
               WhatsApp us
             </a>
@@ -1445,7 +1473,7 @@ export function Footer() {
               }
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="View Vishwa Windows 4.9-star customer reviews on Google Maps"
+              aria-label="View Vishwakarma Windows customer reviews on Google (rated 4.9)"
               onClick={() => track("google_profile_click", { location: "footer" })}
               className="underline underline-offset-4"
             >
@@ -1459,28 +1487,10 @@ export function Footer() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Contact Vishwa Windows on WhatsApp for Free Window Repair Diagnosis"
+                aria-label="Contact Vishwakarma Windows on WhatsApp for Free Window Repair Diagnosis"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 hover:bg-whatsapp hover:text-white transition-colors"
               >
                 <WhatsAppIcon className="h-5 w-5" />
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 hover:bg-[#1877F2] hover:text-white transition-colors text-white"
-              >
-                <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:text-white transition-all text-white"
-              >
-                <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
               </a>
             </div>
           </div>
@@ -1524,6 +1534,9 @@ export function Footer() {
             </li>
             <li>
               <a href="/new-window-installation-mumbai">New Window Installation</a>
+            </li>
+            <li>
+              <a href="/upvc-windows-mumbai">uPVC Windows</a>
             </li>
             <li>
               <a href="/invisible-grills-mumbai">Invisible Grills</a>
@@ -1606,7 +1619,7 @@ function altFromFilename(filename: string) {
     .split("-")
     .map((w) => (w === "mumbai" ? "Mumbai" : w === "upvc" ? "uPVC" : w));
   const text = words.join(" ");
-  return `${text.charAt(0).toUpperCase()}${text.slice(1)} by Vishwa Windows`;
+  return `${text.charAt(0).toUpperCase()}${text.slice(1)} by Vishwakarma Windows`;
 }
 
 const newVideos: GalleryItem[] = Object.keys(newVideosGlob)
