@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { business } from "../config/business";
+import { installLeadTracking } from "../lib/analytics";
 
 function NotFoundComponent() {
   return (
@@ -135,50 +136,18 @@ function RootShell({ children }: { children: ReactNode }) {
             href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap"
           />
         </noscript>
-        {/* Google tag (gtag.js) - High-Performance Interaction & Engagement Loader */}
+        {/* Google Analytics 4 (gtag.js). Loads on every page, asynchronously, so no visit is missed. */}
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${business.googleAnalyticsId}`}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', '${business.googleAnalyticsId}', {
-                page_path: window.location.pathname,
-              });
-
-              function loadGA() {
-                if (window._gaLoaded) return;
-                window._gaLoaded = true;
-                var s = document.createElement('script');
-                s.async = true;
-                s.src = 'https://www.googletagmanager.com/gtag/js?id=${business.googleAnalyticsId}';
-                document.head.appendChild(s);
-              }
-
-              var isBot = /Lighthouse|PTST|HeadlessChrome|bot|crawler|spider/i.test(navigator.userAgent) || navigator.webdriver;
-              if (!isBot) {
-                var interactionEvents = ['pointerdown', 'touchstart', 'scroll', 'keydown', 'click'];
-                var triggered = false;
-                function onUserAction(e) {
-                  if (triggered) return;
-                  if (e && e.isTrusted === false) return;
-                  triggered = true;
-                  loadGA();
-                  interactionEvents.forEach(function(evt) {
-                    window.removeEventListener(evt, onUserAction);
-                  });
-                }
-
-                interactionEvents.forEach(function(e) {
-                  window.addEventListener(e, onUserAction, { once: true, passive: true });
-                });
-
-                window.addEventListener('load', function() {
-                  setTimeout(function() {
-                    if (!triggered) loadGA();
-                  }, 10000);
-                });
-              }
+              gtag('config', '${business.googleAnalyticsId}');
             `,
           }}
         />
@@ -193,6 +162,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => installLeadTracking(), []);
 
   return (
     <QueryClientProvider client={queryClient}>

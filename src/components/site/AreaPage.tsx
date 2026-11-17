@@ -10,11 +10,11 @@ import {
   WhyChooseUs,
   WorkGallery,
 } from "@/components/site/Sections";
-import { CardGrid, PageHero, SignsGrid, cardClass } from "@/components/site/PageBlocks";
+import { CardGrid, MarqueeRow, PageHero, SignsGrid, cardClass } from "@/components/site/PageBlocks";
 import { business, businessPostalAddress, faqs, serviceCategories } from "@/config/business";
 import { areasList } from "@/config/areas";
 import { getHeroImage } from "@/config/heroImages";
-import { CheckCircle2, Wrench, ArrowRight } from "lucide-react";
+import { Wrench, ArrowRight } from "lucide-react";
 
 /** Highest-search services, each given an area-specific H3 on every area page. */
 const topAreaServices = [
@@ -158,17 +158,9 @@ export function AreaPage({
                 <h2 className="text-center text-xl sm:text-2xl font-black uppercase tracking-wide text-primary font-display">
                   Societies &amp; complexes we serve in {content.areaName}
                 </h2>
-                <ul className="mt-6 flex flex-wrap justify-center gap-2.5">
-                  {content.popularComplexes.map((c) => (
-                    <li
-                      key={c}
-                      className="flex items-center gap-2 rounded-full border-2 border-border/60 bg-white px-4 py-2 text-sm font-bold text-primary shadow-sm"
-                    >
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                      {c}
-                    </li>
-                  ))}
-                </ul>
+                <div className="relative left-1/2 mt-6 w-screen -translate-x-1/2">
+                  <MarqueeRow items={content.popularComplexes.map((c) => ({ label: c }))} />
+                </div>
               </div>
             )}
           </CardGrid>
@@ -194,19 +186,21 @@ export function AreaPage({
               </a>
             ))}
           </div>
-          <ul className="mt-10 flex flex-wrap justify-center gap-2">
-            {areaServiceLinks.map((s) => (
-              <li key={s.path}>
-                <a
-                  href={s.path}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-1.5 text-[13px] font-semibold text-foreground hover:border-primary/40 hover:text-primary"
-                >
-                  {s.name} in {content.areaName}
-                  <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                </a>
-              </li>
+          <h2 className="mt-16 text-center text-xl sm:text-2xl font-black uppercase tracking-wide text-primary font-display">
+            All services in {content.areaName}
+          </h2>
+          <div className="relative left-1/2 mt-6 flex w-screen -translate-x-1/2 flex-col gap-2">
+            {[0, 1].map((row) => (
+              <MarqueeRow
+                key={row}
+                direction={row === 0 ? "left" : "right"}
+                tone="navy"
+                items={areaServiceLinks
+                  .filter((_, i) => i % 2 === row)
+                  .map((s) => ({ label: s.name.replace(/ Mumbai$/, ""), href: s.path }))}
+              />
             ))}
-          </ul>
+          </div>
         </CardGrid>
 
         <HowItWorks />

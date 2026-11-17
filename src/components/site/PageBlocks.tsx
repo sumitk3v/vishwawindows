@@ -338,7 +338,7 @@ export function CardGrid({
 }) {
   return (
     <section
-      className={`reveal-section py-20 sm:py-24 ${tone === "tint" ? "bg-secondary/20" : "bg-background"}`}
+      className={`reveal-section overflow-x-clip py-20 sm:py-24 ${tone === "tint" ? "bg-secondary/20" : "bg-background"}`}
     >
       <div className="mx-auto max-w-6xl px-4">
         <Heading {...(sub ? { sub } : {})}>
@@ -352,3 +352,57 @@ export function CardGrid({
 
 export const cardClass =
   "rounded-3xl border-2 border-border/60 bg-white p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl";
+
+/**
+ * Endless scrolling row of slanted chips, styled like the home page area marquee.
+ * Items repeat so one copy is always wider than the screen; the second copy is
+ * hidden from screen readers and keyboard focus.
+ */
+export function MarqueeRow({
+  items,
+  direction = "left",
+  tone = "red",
+  minPerCopy = 12,
+}: {
+  items: readonly { label: string; href?: string }[];
+  direction?: "left" | "right";
+  tone?: "red" | "navy";
+  minPerCopy?: number;
+}) {
+  if (items.length === 0) return null;
+  const copy: { label: string; href?: string }[] = [];
+  while (copy.length < Math.max(minPerCopy, items.length)) copy.push(...items);
+  const chip = `block shrink-0 -skew-x-[12deg] px-5 py-2 sm:px-7 sm:py-2.5 shadow-sm transition-transform hover:scale-105 ${
+    tone === "red" ? "bg-[#e63c15]" : "bg-primary"
+  }`;
+  const render = (hidden: boolean) =>
+    copy.map((it, i) => {
+      const inner = (
+        <span className="block skew-x-[12deg] whitespace-nowrap text-base sm:text-xl font-black italic uppercase tracking-wider text-white">
+          {it.label}
+        </span>
+      );
+      const key = `${hidden ? "b" : "a"}${i}`;
+      return it.href ? (
+        <a key={key} href={it.href} tabIndex={hidden ? -1 : undefined} className={chip}>
+          {inner}
+        </a>
+      ) : (
+        <span key={key} className={chip}>
+          {inner}
+        </span>
+      );
+    });
+  return (
+    <div className="flex w-full overflow-hidden py-1">
+      <div
+        className={`flex w-max gap-4 px-2 ${direction === "left" ? "animate-marquee-left" : "animate-marquee-right"} pause-on-hover`}
+      >
+        <div className="flex gap-4">{render(false)}</div>
+        <div className="flex gap-4" aria-hidden="true">
+          {render(true)}
+        </div>
+      </div>
+    </div>
+  );
+}
