@@ -3,7 +3,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Aluminium Sliding Windows & Fabricator in Powai, Mumbai";
 const description =
-  "New aluminium sliding windows, Domal and uPVC windows made in our Powai workshop and fitted in your flat. 2-track or 3-track with mosquito net. Price on WhatsApp.";
+  "New aluminium sliding windows, Domal and uPVC windows made in our Powai workshop and fitted in your flat. 2 or 3-track with mosquito net. Price on WhatsApp.";
 
 const sections = [
   {

@@ -3,7 +3,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Sliding Window Servicing & Alignment in Mumbai";
 const description =
-  "Sliding window servicing in Mumbai: alignment, roller height adjustment, track cleaning and lubrication for aluminium and Domal windows. Ideal before the monsoon.";
+  "Sliding window servicing and alignment in Powai & Mumbai: track cleaning, roller adjustment, lubrication and seal checks for smooth, quiet windows.";
 
 const sections = [
   {

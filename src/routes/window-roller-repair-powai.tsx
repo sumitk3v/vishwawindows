@@ -4,7 +4,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Sliding Window Roller & Bearing Replacement in Powai, Mumbai";
 const description =
-  "Sliding window dragging or noisy? We replace sliding window rollers, wheels and bearings for aluminium and Domal windows and glass doors in Powai & Mumbai. Same-day repair.";
+  "Sliding window dragging or noisy? We replace rollers, wheels and bearings on aluminium and Domal windows and glass doors in Powai. Same-day repair.";
 
 const sections = [
   {

@@ -4,7 +4,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Aluminium Window Repair in Powai, Mumbai | Sliding & Domal";
 const description =
-  "Aluminium window repair in Powai & Mumbai: loose joints, leaks, broken fittings, rollers and locks on aluminium sliding and Domal windows. Send a photo for a free estimate.";
+  "Aluminium window repair in Powai: loose joints, leaks, rollers, locks and fittings on aluminium sliding and Domal windows. Send a photo for a free estimate.";
 
 const sections = [
   {

@@ -3,7 +3,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Aluminium Kitchen Cupboard & Cabinets in Mumbai | Waterproof";
 const description =
-  "Aluminium kitchen cupboards, cabinets, trolleys and shutters made to measure in our Powai workshop and fitted in Powai & nearby areas. Waterproof and termite-proof. Send a photo for a price.";
+  "Aluminium kitchen cupboards, cabinets and trolleys made to measure in our Powai workshop. Waterproof and termite-proof. Send a photo for the price.";
 
 const sections = [
   {

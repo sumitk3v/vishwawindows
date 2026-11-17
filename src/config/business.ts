@@ -17,6 +17,10 @@ export const business = {
   // Phone number used for the CALL NOW buttons
   phone: "+91 90045 15924",
   phoneHref: "tel:+919004515924",
+  // International format for structured data (schema.org telephone).
+  phoneE164: "+919004515924",
+  // Square logo for structured data.
+  logoPath: "/favicon-512x512.png",
 
   // Leave address empty until it is verified. Empty = not shown.
   address: "Shop no S/159/160 IIT MARKET, Near IIT Mumbai College, Jyotiba Phule Nagar, Powai, Mumbai 400076",

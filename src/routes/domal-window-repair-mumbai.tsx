@@ -3,7 +3,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Domal Windows in Mumbai | Domal Sliding Window & Slim Domal";
 const description =
-  "Domal sliding windows, slim Domal and Domal doors made in our Powai workshop and fitted in Powai, Chandivali, Kanjurmarg & nearby. Repairs too. Price on WhatsApp.";
+  "Domal sliding windows, slim Domal and Domal doors made in our Powai workshop and fitted in Powai, Chandivali & Kanjurmarg. Repairs too. Price on WhatsApp.";
 
 const sections = [
   {

@@ -3,7 +3,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Window Leakage Repair & Waterproofing in Mumbai | Gasket";
 const description =
-  "Window leaking in the rain? We replace window rubber gaskets and brushes and reseal with silicone to stop window water leakage, dust and wind noise in Powai & nearby areas.";
+  "Window leaking in the rain? We replace rubber gaskets and brushes and reseal with silicone to stop leaks, dust and wind noise in Powai & nearby areas.";
 
 const sections = [
   {

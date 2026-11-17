@@ -3,7 +3,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Shower Glass Partition & Bathroom Glass Partition in Mumbai";
 const description =
-  "Shower glass partitions, bathroom glass separators and glass shower doors in toughened glass, made to measure and fitted in Powai & nearby areas. Send a photo of your bathroom for a price.";
+  "Shower glass partitions, bathroom glass separators and sliding shower doors in toughened glass, made to measure in Powai. Send a photo for the price.";
 
 const sections = [
   {

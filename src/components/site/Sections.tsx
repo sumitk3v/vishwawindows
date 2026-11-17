@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
-import { allPopularComplexes, getAreaByName } from "@/config/areas";
+import { allPopularComplexes, areasList, getAreaByName } from "@/config/areas";
 import {
   ArrowRight,
   CalendarCheck,
@@ -1580,6 +1580,16 @@ export function Footer() {
             <li>
               <a href="/terms">Terms</a>
             </li>
+          </ul>
+          <p className="mt-6 font-bold uppercase text-primary-foreground">Areas We Serve</p>
+          <ul className="mt-2 space-y-1">
+            {areasList.map((a) => (
+              <li key={a.path}>
+                <a href={a.path}>
+                  {a.name === "Mumbai" ? "All Areas" : `Window Repair in ${a.name}`}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Kitchen & Bathroom Exhaust Fan Window in Mumbai";
 const description =
-  "Kitchen window with exhaust fan, bathroom window with exhaust fan, louvre ventilators, extra mosquito net track and new hardware fitted to existing windows in Powai & nearby areas.";
+  "Exhaust fan windows for kitchens and bathrooms, louvre ventilators, extra mosquito net tracks and new hardware for existing windows in Powai & nearby.";
 
 const sections = [
   {

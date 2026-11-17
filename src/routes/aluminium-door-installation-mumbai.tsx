@@ -3,7 +3,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Bathroom Door in Powai, Mumbai | Aluminium & Washroom Doors";
 const description =
-  "Aluminium bathroom doors, washroom doors, aluminium sliding doors and balcony doors made and fitted in Powai & nearby areas. Waterproof and termite-proof. Send a photo for a price.";
+  "Bathroom doors in aluminium: waterproof, termite-proof bathroom, washroom and balcony doors made and fitted in Powai & nearby. Send a photo for a price.";
 
 const sections = [
   {

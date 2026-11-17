@@ -4,7 +4,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Sliding Window Repair Near Me in Powai, Mumbai";
 const description =
-  "Sliding window repair near you in Powai & Mumbai: stuck or jammed windows, rollers, tracks and locks fixed at your doorstep. Send a photo on WhatsApp for a quote.";
+  "Sliding window repair near me in Powai: stuck, heavy or noisy windows fixed with new rollers, tracks and locks, usually in one visit. Send a photo.";
 
 const sections = [
   {

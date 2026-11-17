@@ -3,7 +3,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Aluminium Partition, Glass Door & Floor Spring Repair in Mumbai";
 const description =
-  "Repair of aluminium and glass office partitions, glass doors, floor springs, door closers and patch fittings in Powai & nearby areas. Fast technician visits. Send a photo on WhatsApp.";
+  "Aluminium and glass office partition repair: glass doors, floor springs, door closers and patch fittings in Powai & nearby. Send a photo on WhatsApp.";
 
 const sections = [
   {

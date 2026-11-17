@@ -3,7 +3,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Invisible Grill for Balcony in Powai, Mumbai | SS316";
 const description =
-  "Invisible grill for balcony & windows in Powai, Hiranandani, Chandivali, Mulund & nearby. SS316 stainless steel, child-safe, rust-proof. Send a photo for the price.";
+  "Invisible grill for balcony & windows in Powai, Hiranandani, Chandivali & Mulund. SS316 steel, child-safe, rust-proof. Send a photo for the price.";
 
 const sections = [
   {

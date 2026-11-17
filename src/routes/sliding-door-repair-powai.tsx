@@ -4,7 +4,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Sliding Door Repair Near Me in Powai | Rollers & Track";
 const description =
-  "Sliding door repair in Powai & Mumbai: heavy, stuck or off-track glass sliding doors, balcony and kitchen sliding doors. Rollers, tracks and locks replaced. Send a photo on WhatsApp.";
+  "Sliding door repair in Powai: heavy, stuck or off-track balcony and kitchen glass sliding doors. Rollers, tracks and locks replaced. Send a photo.";
 
 const sections = [
   {

@@ -3,7 +3,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Glass Shop Near Me in Powai | Toughened & Window Glass";
 const description =
-  "Glass shop at IIT Market, Powai, near Ghatkopar & Vikhroli: window glass, toughened glass, frosted bathroom glass and mirrors cut to size and fitted. Send a photo on WhatsApp for the price.";
+  "Glass shop at IIT Market, Powai, near Ghatkopar: toughened glass, window glass, frosted glass and mirrors cut to size and fitted. Price on WhatsApp.";
 
 const sections = [
   {

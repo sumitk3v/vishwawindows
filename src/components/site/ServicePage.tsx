@@ -21,6 +21,7 @@ import {
 } from "@/components/site/PageBlocks";
 import { business, businessPostalAddress } from "@/config/business";
 import { getHeroImage } from "@/config/heroImages";
+import { getAreaByName } from "@/config/areas";
 import { useRouterState } from "@tanstack/react-router";
 
 export type ServicePageContent = {
@@ -125,14 +126,20 @@ export function ServicePage({
             sub="Societies we serve from our IIT Market, Powai workshop."
           >
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {serviceAreaGroups.map((g) => (
-                <div key={g.name} className={cardClass}>
-                  <h3 className="text-[18px] font-black leading-tight tracking-wide text-primary font-display uppercase">
-                    {content.areaKeyword} in {g.name}
-                  </h3>
-                  <p className="mt-2.5 text-[14px] leading-relaxed font-medium text-slate-700">{g.text}</p>
-                </div>
-              ))}
+              {serviceAreaGroups.map((g) => {
+                const areaPath = getAreaByName(g.name)?.path ?? "/window-repair-mumbai";
+                return (
+                  <a key={g.name} href={areaPath} className={`${cardClass} group block`}>
+                    <h3 className="text-[18px] font-black leading-tight tracking-wide text-primary font-display uppercase group-hover:underline underline-offset-4">
+                      {content.areaKeyword} in {g.name}
+                    </h3>
+                    <p className="mt-2.5 text-[14px] leading-relaxed font-medium text-slate-700">{g.text}</p>
+                    <span className="mt-3 inline-block text-[13px] font-bold text-emerald-700">
+                      See all work in {g.name} →
+                    </span>
+                  </a>
+                );
+              })}
             </div>
           </CardGrid>
         )}
@@ -205,10 +212,11 @@ export function serviceHead({
           })),
           provider: {
             "@type": "HomeAndConstructionBusiness",
+            "@id": `${business.siteUrl}/#business`,
             name: business.name,
             alternateName: business.alternateNames,
             url: business.siteUrl,
-            telephone: business.phone,
+            telephone: business.phoneE164,
             address: businessPostalAddress,
             hasMap: business.googleBusinessProfileUrl,
             sameAs: [business.googleBusinessProfileUrl],

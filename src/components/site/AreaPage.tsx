@@ -297,10 +297,11 @@ export function areaHead({
           },
           provider: {
             "@type": "HomeAndConstructionBusiness",
+            "@id": `${business.siteUrl}/#business`,
             name: business.name,
             alternateName: business.alternateNames,
             url: business.siteUrl,
-            telephone: business.phone,
+            telephone: business.phoneE164,
             priceRange: "₹₹",
             address: businessPostalAddress,
             hasMap: business.googleBusinessProfileUrl,

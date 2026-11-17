@@ -4,7 +4,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Window Glass Replacement in Powai | Toughened Glass";
 const description =
-  "Cracked or broken window glass? We replace sliding window glass, toughened glass, frosted bathroom glass and balcony door glass in Powai & Mumbai. Send a photo for a price.";
+  "Cracked or broken window glass? We replace sliding window, toughened, frosted bathroom and balcony door glass in Powai & Mumbai. Send a photo for a price.";
 
 const sections = [
   {

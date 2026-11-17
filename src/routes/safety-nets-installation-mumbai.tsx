@@ -3,7 +3,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Balcony Safety Nets in Mumbai | Child Safety Net, Bird Spikes";
 const description =
-  "Child and pet safety nets for balconies and windows, terrace and duct nets and anti-bird spikes in Powai & nearby areas. Pigeon nets and invisible grills also available. Send a photo for a price.";
+  "Child and pet safety nets for balconies and windows, duct nets and anti-bird spikes in Powai & nearby areas. Send a photo on WhatsApp for the price.";
 
 const sections = [
   {
