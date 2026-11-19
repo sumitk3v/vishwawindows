@@ -116,6 +116,14 @@ export function PageHero({
             <span>✅ No Fix, No Fee</span>
           </div>
 
+          <div className="mt-6 flex max-w-sm items-start gap-2 rounded-lg border-2 border-dashed border-red-500/50 bg-black/20 p-3 text-left backdrop-blur-sm">
+            <span className="mt-0.5 text-sm font-bold text-red-500">⚠️</span>
+            <span className="text-sm font-medium leading-snug text-primary-foreground/90">
+              <b>URGENT:</b> We take a limited number of same-day visits.{" "}
+              <span className="highlighter px-1 text-black">Message early to lock in today's slot.</span>
+            </span>
+          </div>
+
           <div className="mt-6">
             <GoogleRatingBadge location={`${locationKey}_hero`} />
           </div>

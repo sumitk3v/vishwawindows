@@ -2,14 +2,21 @@ import type { ReactNode } from "react";
 
 import { Header } from "@/components/site/Header";
 import {
+  Benefits,
+  Disqualifiers,
   Faq,
   FinalCTA,
   Footer,
+  FoundersStory,
   HowItWorks,
+  Offer,
+  RealWorkGallery,
   Reviews,
   Services,
   StickyMobileCTA,
+  UsVsThem,
   WhyChooseUs,
+  WorkGallery,
 } from "@/components/site/Sections";
 import {
   CardGrid,
@@ -101,8 +108,6 @@ export function ServicePage({
           {...(isRepair ? {} : { ctaLabel: "GET MY FREE QUOTE ➔" })}
         />
 
-        <HowItWorks />
-
         {content.sections && content.sections.length > 0 && (
           <InfoCards
             title={keyword}
@@ -113,11 +118,22 @@ export function ServicePage({
           />
         )}
 
+        <FoundersStory />
+        <UsVsThem />
+
+        <Offer />
+        <Benefits />
+        <HowItWorks />
+
         <PhotoTipBand
           tip={content.photoTip}
           whatsappMessage={content.whatsappMessage}
           locationKey={content.locationKey}
         />
+
+        <RealWorkGallery />
+        <Reviews />
+        <WorkGallery />
 
         {content.areaKeyword && (
           <CardGrid
@@ -146,9 +162,9 @@ export function ServicePage({
 
         {children}
 
-        <Reviews />
-        <WhyChooseUs />
         <Services />
+        <WhyChooseUs />
+        <Disqualifiers />
         {content.faqs && content.faqs.length > 0 ? (
           <Faq items={content.faqs} sub={`Common questions about ${keyword.toLowerCase()}.`} />
         ) : (

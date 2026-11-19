@@ -1,12 +1,18 @@
 import type { ReactNode } from "react";
 import { Header } from "@/components/site/Header";
 import {
+  Benefits,
+  Disqualifiers,
   Faq,
   FinalCTA,
   Footer,
+  FoundersStory,
   HowItWorks,
+  Offer,
+  RealWorkGallery,
   Reviews,
   StickyMobileCTA,
+  UsVsThem,
   WhyChooseUs,
   WorkGallery,
 } from "@/components/site/Sections";
@@ -166,6 +172,14 @@ export function AreaPage({
           </CardGrid>
         )}
 
+
+        <FoundersStory />
+        <UsVsThem />
+
+        <Offer />
+        <Benefits />
+        <HowItWorks />
+
         <CardGrid
           title="Popular services in"
           highlight={`${content.areaName}.`}
@@ -203,13 +217,14 @@ export function AreaPage({
           </div>
         </CardGrid>
 
-        <HowItWorks />
+        <RealWorkGallery />
+        <Reviews />
+        <WorkGallery />
 
         {children}
 
-        <Reviews />
         <WhyChooseUs />
-        <WorkGallery />
+        <Disqualifiers />
 
         <Faq
           items={[...(content.faqs ?? []), ...faqs]}
