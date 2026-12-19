@@ -22,13 +22,13 @@ import {
   RealWorkGallery,
 } from "@/components/site/Sections";
 import { faqs } from "@/config/business";
-import { business, businessPostalAddress } from "@/config/business";
+import { business, businessPostalAddress, businessSameAs } from "@/config/business";
 import heroVideo from "@/assets/videos/hero-sliding-window-pigeon-net-installation-mumbai.mp4";
 import heroPoster from "@/assets/images/hero-sliding-window-pigeon-net-installation-mumbai.jpg";
 
 const title = "Window Repair Near Me in Powai | Pigeon Net, Invisible Grill";
 const description =
-  "Sliding window repair, uPVC & aluminium windows, pigeon nets, invisible grills and glass work from our IIT Market, Powai workshop. Free WhatsApp diagnosis.";
+  "Sliding window repair, uPVC & aluminium windows, pigeon nets, invisible grills and mosquito nets from our IIT Market, Powai workshop. Free WhatsApp diagnosis.";
 const liveUrl = business.siteUrl;
 
 export const Route = createFileRoute("/")({
@@ -83,9 +83,7 @@ export const Route = createFileRoute("/")({
           })),
           address: businessPostalAddress,
           hasMap: business.googleBusinessProfileUrl,
-          sameAs: [
-            business.googleBusinessProfileUrl,
-          ],
+          sameAs: businessSameAs,
           ...(business.hours ? { openingHours: business.hours } : {}),
         }),
       },

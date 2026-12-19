@@ -23,13 +23,8 @@ import blackBalconyDoor from "@/assets/images/new images/black-aluminium-sliding
 import pigeonNetBalcony from "@/assets/images/new images/pigeon-net-for-balcony-mumbai.jpg";
 import balconyPigeonNet from "@/assets/images/balcony-pigeon-net-installation-mumbai-1.webp";
 import mosquitoNet from "@/assets/images/new images/mosquito-net-window-shutter-mumbai.jpg";
-import bathroomDoor from "@/assets/images/new images/aluminium-bathroom-door-mumbai.jpg";
 import officePartition1 from "@/assets/images/office-aluminium-partition-mumbai-1.webp";
 import windowServicing from "@/assets/images/kitchen-aluminium-sliding-door-mumbai.webp";
-import terraceGlass from "@/assets/images/new images/toughened-glass-terrace-railing-mumbai.jpg";
-import louvreWindow from "@/assets/images/poster-louvre-shutter-window-installation-mumbai.jpg";
-import showerPartition from "@/assets/images/shower-glass-partition-bathroom-mumbai.jpeg";
-import glassRailing from "@/assets/images/new images/glass-balcony-railing-mumbai.jpeg";
 import frameFabrication from "@/assets/images/aluminium-frame-fabrication-mumbai.jpg";
 import upvcSoundproof from "@/assets/images/poster-soundproof-upvc-window-installation-mumbai.webp";
 import technicians from "@/assets/images/highrise-sliding-window-repair-technicians-mumbai.webp";
@@ -64,13 +59,8 @@ export const pageHeroImages: Record<string, HeroImage> = {
   "/french-windows-mumbai": { src: blackBalconyDoor, alt: "Black aluminium sliding balcony door" },
   "/pigeon-net-installation-mumbai": { src: pigeonNetBalcony, alt: "Pigeon net installed on a balcony" },
   "/mosquito-net-sliding-window-mumbai": { src: mosquitoNet, alt: "Mosquito net shutter on a sliding window" },
-  "/aluminium-door-installation-mumbai": { src: bathroomDoor, alt: "Aluminium bathroom door installed in Mumbai" },
   "/aluminium-partition-installation-mumbai": { src: officePartition1, alt: "Aluminium and glass office partition" },
   "/window-alignment-maintenance-mumbai": { src: windowServicing, alt: "Technician servicing an aluminium sliding window" },
-  "/glass-shop-powai": { src: terraceGlass, alt: "Toughened glass fitted on a terrace" },
-  "/bathroom-window-mumbai": { src: louvreWindow, alt: "Louvre shutter window installation" },
-  "/glass-partition-mumbai": { src: showerPartition, alt: "Shower glass partition in a bathroom" },
-  "/glass-balcony-railing-mumbai": { src: glassRailing, alt: "Glass balcony railing in Mumbai" },
   "/aluminium-kitchen-cupboard-mumbai": { src: frameFabrication, alt: "Aluminium frame fabrication in our Powai workshop" },
 
   // Area pages

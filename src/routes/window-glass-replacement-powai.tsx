@@ -4,7 +4,7 @@ import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
 const title = "Window Glass Replacement in Powai | Toughened Glass";
 const description =
-  "Cracked or broken window glass? We replace sliding window, toughened, frosted bathroom and balcony door glass in Powai & Mumbai. Send a photo for a price.";
+  "Cracked or broken window glass? We replace sliding window, toughened and balcony door glass in Powai & Mumbai. Send a photo for a price.";
 
 const sections = [
   {
@@ -12,7 +12,7 @@ const sections = [
     body: [
       "Plain and tinted glass for aluminium sliding windows.",
       "Toughened (tuffen) glass for balcony doors, French windows and partitions.",
-      "Frosted and patterned glass for bathroom windows and washroom doors.",
+      "Frosted and patterned glass for privacy.",
       "Acoustic and laminated glass when you want less noise or extra safety.",
     ],
   },
@@ -27,7 +27,7 @@ const sections = [
     body: [
       "Plain glass: for regular windows where safety glass is not needed.",
       "Toughened glass: much stronger, and breaks into small blunt pieces. Best for balcony doors, large windows and homes with children.",
-      "Frosted glass: for bathroom windows and privacy.",
+      "Frosted glass: for extra privacy.",
       "Laminated glass: stays in one piece if broken and reduces noise.",
     ],
   },
@@ -44,11 +44,11 @@ const faqs = [
   },
   {
     q: "Can you replace glass in a sliding door?",
-    a: "Yes. We replace glass in sliding windows, balcony sliding doors, French windows and bathroom windows.",
+    a: "Yes. We replace glass in sliding windows, balcony sliding doors and French windows.",
   },
   {
     q: "How fast can broken window glass be replaced?",
-    a: "Plain and frosted glass can often be cut and fitted quickly from our Powai glass shop. Toughened glass is made to order after measurement, so it takes longer.",
+    a: "Plain and frosted glass can often be cut and fitted quickly from our Powai workshop. Toughened glass is made to order after measurement, so it takes longer.",
   },
   {
     q: "Do you clean up the broken glass?",

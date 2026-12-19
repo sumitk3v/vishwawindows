@@ -17,7 +17,7 @@ import {
   WorkGallery,
 } from "@/components/site/Sections";
 import { CardGrid, MarqueeRow, PageHero, SignsGrid, cardClass } from "@/components/site/PageBlocks";
-import { business, businessPostalAddress, faqs, serviceCategories } from "@/config/business";
+import { business, businessPostalAddress, businessSameAs, faqs, serviceCategories } from "@/config/business";
 import { areasList } from "@/config/areas";
 import { getHeroImage } from "@/config/heroImages";
 import { Wrench, ArrowRight } from "lucide-react";
@@ -71,18 +71,6 @@ const topAreaServices = [
     path: "/french-windows-mumbai",
     text: (a: string) =>
       `Floor-to-ceiling French windows and sliding folding doors for balconies in ${a}.`,
-  },
-  {
-    name: "Aluminium Bathroom Door",
-    path: "/aluminium-door-installation-mumbai",
-    text: (a: string) =>
-      `Waterproof, termite-proof aluminium bathroom and washroom doors made to measure for homes in ${a}.`,
-  },
-  {
-    name: "Glass Work & Toughened Glass",
-    path: "/glass-shop-powai",
-    text: (a: string) =>
-      `Window glass, toughened glass, shower partitions and glass railings measured and fitted in ${a}.`,
   },
   {
     name: "uPVC Windows",
@@ -148,7 +136,7 @@ export function AreaPage({
 
         {content.localGuide && content.localGuide.length > 0 && (
           <CardGrid
-            title={isHub ? "Areas" : "Window & glass work in"}
+            title={isHub ? "Areas" : "Window services in"}
             highlight={isHub ? "we serve." : `${content.areaName}.`}
             tone="tint"
           >
@@ -320,7 +308,7 @@ export function areaHead({
             priceRange: "₹₹",
             address: businessPostalAddress,
             hasMap: business.googleBusinessProfileUrl,
-            sameAs: [business.googleBusinessProfileUrl],
+            sameAs: businessSameAs,
           },
         }),
       },

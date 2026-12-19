@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Window repair, uPVC & aluminium windows, pigeon nets, invisible grills, mosquito nets and glass work in Powai, Chandivali, Vikhroli, Kanjurmarg, Bhandup & Mulund.",
+          "Window repair, uPVC & aluminium windows, pigeon nets, invisible grills and mosquito nets in Powai, Chandivali, Vikhroli, Kanjurmarg, Bhandup & Mulund.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: business.name },

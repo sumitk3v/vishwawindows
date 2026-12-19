@@ -51,7 +51,13 @@ import {
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { CallButton, WhatsAppButton } from "./cta";
-import { WhatsAppIcon } from "./icons";
+import {
+  FacebookColorIcon,
+  InstagramColorIcon,
+  WhatsAppColorIcon,
+  WhatsAppIcon,
+  YouTubeColorIcon,
+} from "./icons";
 
 export function Heading({ children, sub }: { children: React.ReactNode; sub?: string }) {
   return (
@@ -247,7 +253,7 @@ export function Services() {
   return (
     <section id="services" className="reveal-section bg-secondary/5 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4">
-        <Heading sub="Sliding window repair and new aluminium sliding windows, pigeon nets, invisible grills, French windows, toughened glass, glass railings, aluminium bathroom doors, kitchen cupboards and partitions across Powai and Mumbai.">
+        <Heading sub="Sliding window repair and new aluminium sliding windows, pigeon nets, invisible grills, French windows, kitchen cupboards and partitions across Powai and Mumbai.">
           ALUMINIUM WINDOW, GRILL &amp; NET SERVICES <span className="highlighter px-2 text-black">IN MUMBAI</span>
         </Heading>
 
@@ -867,7 +873,7 @@ export function ServiceAreas() {
   return (
     <section id="areas" className="reveal-section py-20 sm:py-28 overflow-hidden bg-background">
       <div className="mx-auto max-w-7xl px-4 text-center mb-10">
-        <Heading sub="Serving homeowners in Powai, Hiranandani, Chandivali, Saki Vihar, Vikhroli, Ghatkopar, Kanjurmarg, Bhandup and Mulund. When you search for 'window repair near me', 'pigeon net near me', 'invisible grill near me' or 'glass shop near me', we are your local workshop at IIT Market, Powai.">
+        <Heading sub="Serving homeowners in Powai, Hiranandani, Chandivali, Saki Vihar, Vikhroli, Ghatkopar, Kanjurmarg, Bhandup and Mulund. When you search for 'window repair near me', 'pigeon net near me' or 'invisible grill near me', we are your local workshop at IIT Market, Powai.">
           FAST, ON-SITE REPAIRS <br className="hidden sm:block" />ACROSS <span className="highlighter px-2 text-black">MUMBAI.</span>
         </Heading>
       </div>
@@ -1482,15 +1488,53 @@ export function Footer() {
           </p>
           <div className="mt-4 pt-3 border-t border-primary-foreground/20">
             <p className="font-semibold text-xs uppercase tracking-wider text-primary-foreground/90 mb-2">Connect With Us</p>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <a
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
+                title="WhatsApp"
                 aria-label="Contact Vishwakarma Windows on WhatsApp for Free Window Repair Diagnosis"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 hover:bg-whatsapp hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-xs font-medium text-primary-foreground hover:bg-white/20 transition-colors"
               >
-                <WhatsAppIcon className="h-5 w-5" />
+                <WhatsAppColorIcon className="h-5 w-5 shrink-0" />
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href={business.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Instagram"
+                aria-label="Follow Vishwakarma Windows on Instagram"
+                onClick={() => track("social_click", { network: "instagram", location: "footer" })}
+                className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-xs font-medium text-primary-foreground hover:bg-white/20 transition-colors"
+              >
+                <InstagramColorIcon className="h-5 w-5 shrink-0" />
+                <span>Instagram</span>
+              </a>
+              <a
+                href={business.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Facebook"
+                aria-label="Follow Vishwakarma Windows on Facebook"
+                onClick={() => track("social_click", { network: "facebook", location: "footer" })}
+                className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-xs font-medium text-primary-foreground hover:bg-white/20 transition-colors"
+              >
+                <FacebookColorIcon className="h-5 w-5 shrink-0" />
+                <span>Facebook</span>
+              </a>
+              <a
+                href={business.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="YouTube"
+                aria-label="Subscribe to Vishwakarma Windows on YouTube"
+                onClick={() => track("social_click", { network: "youtube", location: "footer" })}
+                className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-xs font-medium text-primary-foreground hover:bg-white/20 transition-colors"
+              >
+                <YouTubeColorIcon className="h-5 w-5 shrink-0" />
+                <span>YouTube</span>
               </a>
             </div>
           </div>
@@ -1554,22 +1598,7 @@ export function Footer() {
               <a href="/french-windows-mumbai">French Windows</a>
             </li>
             <li>
-              <a href="/aluminium-door-installation-mumbai">Aluminium Doors</a>
-            </li>
-            <li>
               <a href="/aluminium-partition-installation-mumbai">Aluminium Partitions</a>
-            </li>
-            <li>
-              <a href="/glass-shop-powai">Glass Shop & Toughened Glass</a>
-            </li>
-            <li>
-              <a href="/glass-partition-mumbai">Shower Glass Partitions</a>
-            </li>
-            <li>
-              <a href="/glass-balcony-railing-mumbai">Glass Balcony Railings</a>
-            </li>
-            <li>
-              <a href="/bathroom-window-mumbai">Bathroom Windows</a>
             </li>
             <li>
               <a href="/aluminium-kitchen-cupboard-mumbai">Aluminium Kitchen Cupboards</a>
@@ -1652,6 +1681,8 @@ const excludeFromGallery = new Set([
   'sumit-vishwakarma-founder',
   'wreath-left',
   'wreath-right',
+  'shower-glass-partition',
+  'bathroom',
 ]);
 
 const galleryPhotos: GalleryItem[] = Object.keys(allImagesGlob)

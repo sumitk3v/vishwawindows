@@ -14,6 +14,7 @@ type EventName =
   | "service_clicked"
   | "faq_opened"
   | "google_profile_click"
+  | "social_click"
   | "hero_video_play"
   | "lead_magnet_submit"
   | "exit_intent_triggered"

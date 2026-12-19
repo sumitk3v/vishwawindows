@@ -10,18 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AluminiumDoorInstallationMumbaiRouteImport } from './routes/aluminium-door-installation-mumbai'
 import { Route as AluminiumKitchenCupboardMumbaiRouteImport } from './routes/aluminium-kitchen-cupboard-mumbai'
 import { Route as AluminiumPartitionInstallationMumbaiRouteImport } from './routes/aluminium-partition-installation-mumbai'
 import { Route as AluminiumPartitionRepairMumbaiRouteImport } from './routes/aluminium-partition-repair-mumbai'
 import { Route as AluminiumWindowRepairPowaiRouteImport } from './routes/aluminium-window-repair-powai'
-import { Route as BathroomWindowMumbaiRouteImport } from './routes/bathroom-window-mumbai'
 import { Route as CustomWindowModificationMumbaiRouteImport } from './routes/custom-window-modification-mumbai'
 import { Route as DomalWindowRepairMumbaiRouteImport } from './routes/domal-window-repair-mumbai'
 import { Route as FrenchWindowsMumbaiRouteImport } from './routes/french-windows-mumbai'
-import { Route as GlassBalconyRailingMumbaiRouteImport } from './routes/glass-balcony-railing-mumbai'
-import { Route as GlassPartitionMumbaiRouteImport } from './routes/glass-partition-mumbai'
-import { Route as GlassShopPowaiRouteImport } from './routes/glass-shop-powai'
 import { Route as InvisibleGrillsMumbaiRouteImport } from './routes/invisible-grills-mumbai'
 import { Route as MosquitoNetSlidingWindowMumbaiRouteImport } from './routes/mosquito-net-sliding-window-mumbai'
 import { Route as NewWindowInstallationMumbaiRouteImport } from './routes/new-window-installation-mumbai'
@@ -51,12 +46,6 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AluminiumDoorInstallationMumbaiRoute =
-  AluminiumDoorInstallationMumbaiRouteImport.update({
-    id: '/aluminium-door-installation-mumbai',
-    path: '/aluminium-door-installation-mumbai',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const AluminiumKitchenCupboardMumbaiRoute =
   AluminiumKitchenCupboardMumbaiRouteImport.update({
     id: '/aluminium-kitchen-cupboard-mumbai',
@@ -81,11 +70,6 @@ const AluminiumWindowRepairPowaiRoute =
     path: '/aluminium-window-repair-powai',
     getParentRoute: () => rootRouteImport,
   } as any)
-const BathroomWindowMumbaiRoute = BathroomWindowMumbaiRouteImport.update({
-  id: '/bathroom-window-mumbai',
-  path: '/bathroom-window-mumbai',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CustomWindowModificationMumbaiRoute =
   CustomWindowModificationMumbaiRouteImport.update({
     id: '/custom-window-modification-mumbai',
@@ -100,22 +84,6 @@ const DomalWindowRepairMumbaiRoute = DomalWindowRepairMumbaiRouteImport.update({
 const FrenchWindowsMumbaiRoute = FrenchWindowsMumbaiRouteImport.update({
   id: '/french-windows-mumbai',
   path: '/french-windows-mumbai',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GlassBalconyRailingMumbaiRoute =
-  GlassBalconyRailingMumbaiRouteImport.update({
-    id: '/glass-balcony-railing-mumbai',
-    path: '/glass-balcony-railing-mumbai',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const GlassPartitionMumbaiRoute = GlassPartitionMumbaiRouteImport.update({
-  id: '/glass-partition-mumbai',
-  path: '/glass-partition-mumbai',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GlassShopPowaiRoute = GlassShopPowaiRouteImport.update({
-  id: '/glass-shop-powai',
-  path: '/glass-shop-powai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InvisibleGrillsMumbaiRoute = InvisibleGrillsMumbaiRouteImport.update({
@@ -249,18 +217,13 @@ const WindowTrackRepairPowaiRoute = WindowTrackRepairPowaiRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/aluminium-door-installation-mumbai': typeof AluminiumDoorInstallationMumbaiRoute
   '/aluminium-kitchen-cupboard-mumbai': typeof AluminiumKitchenCupboardMumbaiRoute
   '/aluminium-partition-installation-mumbai': typeof AluminiumPartitionInstallationMumbaiRoute
   '/aluminium-partition-repair-mumbai': typeof AluminiumPartitionRepairMumbaiRoute
   '/aluminium-window-repair-powai': typeof AluminiumWindowRepairPowaiRoute
-  '/bathroom-window-mumbai': typeof BathroomWindowMumbaiRoute
   '/custom-window-modification-mumbai': typeof CustomWindowModificationMumbaiRoute
   '/domal-window-repair-mumbai': typeof DomalWindowRepairMumbaiRoute
   '/french-windows-mumbai': typeof FrenchWindowsMumbaiRoute
-  '/glass-balcony-railing-mumbai': typeof GlassBalconyRailingMumbaiRoute
-  '/glass-partition-mumbai': typeof GlassPartitionMumbaiRoute
-  '/glass-shop-powai': typeof GlassShopPowaiRoute
   '/invisible-grills-mumbai': typeof InvisibleGrillsMumbaiRoute
   '/mosquito-net-sliding-window-mumbai': typeof MosquitoNetSlidingWindowMumbaiRoute
   '/new-window-installation-mumbai': typeof NewWindowInstallationMumbaiRoute
@@ -287,18 +250,13 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/aluminium-door-installation-mumbai': typeof AluminiumDoorInstallationMumbaiRoute
   '/aluminium-kitchen-cupboard-mumbai': typeof AluminiumKitchenCupboardMumbaiRoute
   '/aluminium-partition-installation-mumbai': typeof AluminiumPartitionInstallationMumbaiRoute
   '/aluminium-partition-repair-mumbai': typeof AluminiumPartitionRepairMumbaiRoute
   '/aluminium-window-repair-powai': typeof AluminiumWindowRepairPowaiRoute
-  '/bathroom-window-mumbai': typeof BathroomWindowMumbaiRoute
   '/custom-window-modification-mumbai': typeof CustomWindowModificationMumbaiRoute
   '/domal-window-repair-mumbai': typeof DomalWindowRepairMumbaiRoute
   '/french-windows-mumbai': typeof FrenchWindowsMumbaiRoute
-  '/glass-balcony-railing-mumbai': typeof GlassBalconyRailingMumbaiRoute
-  '/glass-partition-mumbai': typeof GlassPartitionMumbaiRoute
-  '/glass-shop-powai': typeof GlassShopPowaiRoute
   '/invisible-grills-mumbai': typeof InvisibleGrillsMumbaiRoute
   '/mosquito-net-sliding-window-mumbai': typeof MosquitoNetSlidingWindowMumbaiRoute
   '/new-window-installation-mumbai': typeof NewWindowInstallationMumbaiRoute
@@ -326,18 +284,13 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/aluminium-door-installation-mumbai': typeof AluminiumDoorInstallationMumbaiRoute
   '/aluminium-kitchen-cupboard-mumbai': typeof AluminiumKitchenCupboardMumbaiRoute
   '/aluminium-partition-installation-mumbai': typeof AluminiumPartitionInstallationMumbaiRoute
   '/aluminium-partition-repair-mumbai': typeof AluminiumPartitionRepairMumbaiRoute
   '/aluminium-window-repair-powai': typeof AluminiumWindowRepairPowaiRoute
-  '/bathroom-window-mumbai': typeof BathroomWindowMumbaiRoute
   '/custom-window-modification-mumbai': typeof CustomWindowModificationMumbaiRoute
   '/domal-window-repair-mumbai': typeof DomalWindowRepairMumbaiRoute
   '/french-windows-mumbai': typeof FrenchWindowsMumbaiRoute
-  '/glass-balcony-railing-mumbai': typeof GlassBalconyRailingMumbaiRoute
-  '/glass-partition-mumbai': typeof GlassPartitionMumbaiRoute
-  '/glass-shop-powai': typeof GlassShopPowaiRoute
   '/invisible-grills-mumbai': typeof InvisibleGrillsMumbaiRoute
   '/mosquito-net-sliding-window-mumbai': typeof MosquitoNetSlidingWindowMumbaiRoute
   '/new-window-installation-mumbai': typeof NewWindowInstallationMumbaiRoute
@@ -366,18 +319,13 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/aluminium-door-installation-mumbai'
     | '/aluminium-kitchen-cupboard-mumbai'
     | '/aluminium-partition-installation-mumbai'
     | '/aluminium-partition-repair-mumbai'
     | '/aluminium-window-repair-powai'
-    | '/bathroom-window-mumbai'
     | '/custom-window-modification-mumbai'
     | '/domal-window-repair-mumbai'
     | '/french-windows-mumbai'
-    | '/glass-balcony-railing-mumbai'
-    | '/glass-partition-mumbai'
-    | '/glass-shop-powai'
     | '/invisible-grills-mumbai'
     | '/mosquito-net-sliding-window-mumbai'
     | '/new-window-installation-mumbai'
@@ -404,18 +352,13 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/aluminium-door-installation-mumbai'
     | '/aluminium-kitchen-cupboard-mumbai'
     | '/aluminium-partition-installation-mumbai'
     | '/aluminium-partition-repair-mumbai'
     | '/aluminium-window-repair-powai'
-    | '/bathroom-window-mumbai'
     | '/custom-window-modification-mumbai'
     | '/domal-window-repair-mumbai'
     | '/french-windows-mumbai'
-    | '/glass-balcony-railing-mumbai'
-    | '/glass-partition-mumbai'
-    | '/glass-shop-powai'
     | '/invisible-grills-mumbai'
     | '/mosquito-net-sliding-window-mumbai'
     | '/new-window-installation-mumbai'
@@ -442,18 +385,13 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/aluminium-door-installation-mumbai'
     | '/aluminium-kitchen-cupboard-mumbai'
     | '/aluminium-partition-installation-mumbai'
     | '/aluminium-partition-repair-mumbai'
     | '/aluminium-window-repair-powai'
-    | '/bathroom-window-mumbai'
     | '/custom-window-modification-mumbai'
     | '/domal-window-repair-mumbai'
     | '/french-windows-mumbai'
-    | '/glass-balcony-railing-mumbai'
-    | '/glass-partition-mumbai'
-    | '/glass-shop-powai'
     | '/invisible-grills-mumbai'
     | '/mosquito-net-sliding-window-mumbai'
     | '/new-window-installation-mumbai'
@@ -481,18 +419,13 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AluminiumDoorInstallationMumbaiRoute: typeof AluminiumDoorInstallationMumbaiRoute
   AluminiumKitchenCupboardMumbaiRoute: typeof AluminiumKitchenCupboardMumbaiRoute
   AluminiumPartitionInstallationMumbaiRoute: typeof AluminiumPartitionInstallationMumbaiRoute
   AluminiumPartitionRepairMumbaiRoute: typeof AluminiumPartitionRepairMumbaiRoute
   AluminiumWindowRepairPowaiRoute: typeof AluminiumWindowRepairPowaiRoute
-  BathroomWindowMumbaiRoute: typeof BathroomWindowMumbaiRoute
   CustomWindowModificationMumbaiRoute: typeof CustomWindowModificationMumbaiRoute
   DomalWindowRepairMumbaiRoute: typeof DomalWindowRepairMumbaiRoute
   FrenchWindowsMumbaiRoute: typeof FrenchWindowsMumbaiRoute
-  GlassBalconyRailingMumbaiRoute: typeof GlassBalconyRailingMumbaiRoute
-  GlassPartitionMumbaiRoute: typeof GlassPartitionMumbaiRoute
-  GlassShopPowaiRoute: typeof GlassShopPowaiRoute
   InvisibleGrillsMumbaiRoute: typeof InvisibleGrillsMumbaiRoute
   MosquitoNetSlidingWindowMumbaiRoute: typeof MosquitoNetSlidingWindowMumbaiRoute
   NewWindowInstallationMumbaiRoute: typeof NewWindowInstallationMumbaiRoute
@@ -527,13 +460,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/aluminium-door-installation-mumbai': {
-      id: '/aluminium-door-installation-mumbai'
-      path: '/aluminium-door-installation-mumbai'
-      fullPath: '/aluminium-door-installation-mumbai'
-      preLoaderRoute: typeof AluminiumDoorInstallationMumbaiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/aluminium-kitchen-cupboard-mumbai': {
       id: '/aluminium-kitchen-cupboard-mumbai'
       path: '/aluminium-kitchen-cupboard-mumbai'
@@ -562,13 +488,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AluminiumWindowRepairPowaiRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/bathroom-window-mumbai': {
-      id: '/bathroom-window-mumbai'
-      path: '/bathroom-window-mumbai'
-      fullPath: '/bathroom-window-mumbai'
-      preLoaderRoute: typeof BathroomWindowMumbaiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/custom-window-modification-mumbai': {
       id: '/custom-window-modification-mumbai'
       path: '/custom-window-modification-mumbai'
@@ -588,27 +507,6 @@ declare module '@tanstack/react-router' {
       path: '/french-windows-mumbai'
       fullPath: '/french-windows-mumbai'
       preLoaderRoute: typeof FrenchWindowsMumbaiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/glass-balcony-railing-mumbai': {
-      id: '/glass-balcony-railing-mumbai'
-      path: '/glass-balcony-railing-mumbai'
-      fullPath: '/glass-balcony-railing-mumbai'
-      preLoaderRoute: typeof GlassBalconyRailingMumbaiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/glass-partition-mumbai': {
-      id: '/glass-partition-mumbai'
-      path: '/glass-partition-mumbai'
-      fullPath: '/glass-partition-mumbai'
-      preLoaderRoute: typeof GlassPartitionMumbaiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/glass-shop-powai': {
-      id: '/glass-shop-powai'
-      path: '/glass-shop-powai'
-      fullPath: '/glass-shop-powai'
-      preLoaderRoute: typeof GlassShopPowaiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/invisible-grills-mumbai': {
@@ -777,19 +675,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AluminiumDoorInstallationMumbaiRoute: AluminiumDoorInstallationMumbaiRoute,
   AluminiumKitchenCupboardMumbaiRoute: AluminiumKitchenCupboardMumbaiRoute,
   AluminiumPartitionInstallationMumbaiRoute:
     AluminiumPartitionInstallationMumbaiRoute,
   AluminiumPartitionRepairMumbaiRoute: AluminiumPartitionRepairMumbaiRoute,
   AluminiumWindowRepairPowaiRoute: AluminiumWindowRepairPowaiRoute,
-  BathroomWindowMumbaiRoute: BathroomWindowMumbaiRoute,
   CustomWindowModificationMumbaiRoute: CustomWindowModificationMumbaiRoute,
   DomalWindowRepairMumbaiRoute: DomalWindowRepairMumbaiRoute,
   FrenchWindowsMumbaiRoute: FrenchWindowsMumbaiRoute,
-  GlassBalconyRailingMumbaiRoute: GlassBalconyRailingMumbaiRoute,
-  GlassPartitionMumbaiRoute: GlassPartitionMumbaiRoute,
-  GlassShopPowaiRoute: GlassShopPowaiRoute,
   InvisibleGrillsMumbaiRoute: InvisibleGrillsMumbaiRoute,
   MosquitoNetSlidingWindowMumbaiRoute: MosquitoNetSlidingWindowMumbaiRoute,
   NewWindowInstallationMumbaiRoute: NewWindowInstallationMumbaiRoute,

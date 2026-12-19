@@ -30,6 +30,9 @@ export const business = {
   // Shown until the profile link above is added.
   googleMapsSearchUrl:
     "https://www.google.com/maps/search/?api=1&query=Vishwa+Windows+IIT+Market+Powai+Mumbai",
+  instagramUrl: "https://www.instagram.com/vishwakarmawindows_/",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61597449704092",
+  youtubeUrl: "https://www.youtube.com/@VishwakarmaWindows",
   // Leave empty until the real working hours are confirmed. Empty = not shown.
   hours: "",
 
@@ -51,6 +54,14 @@ export const business = {
     "Mulund",
   ],
 } as const;
+
+/** Verified business profiles for schema.org sameAs across all pages. */
+export const businessSameAs = [
+  business.googleBusinessProfileUrl,
+  business.instagramUrl,
+  business.facebookUrl,
+  business.youtubeUrl,
+];
 
 /** Schema.org PostalAddress for the real workshop. Used in all structured data. */
 export const businessPostalAddress = {
@@ -84,7 +95,7 @@ export const problems = [
   { title: "Monsoon Rain Leakage & Drafts", desc: "Water pooling on the sill during heavy Mumbai rains, or expensive AC cooling escaping." },
   { title: "Loud Street Traffic & Rattling Noise", desc: "Traffic horns and construction noise keeping you awake. Single glass window rattles in the wind." },
   { title: "Torn Mosquito Net Or Bird Menace", desc: "Mosquitoes entering your home every evening, or pigeons nesting on your balcony tracks." },
-  { title: "Kitchen Exhaust Duct Or Ventilator", desc: "Chimney duct won't fit through the glass, or bathroom ventilator louvers need repair." },
+  { title: "Kitchen Exhaust Duct Or Ventilator", desc: "Chimney duct won't fit through the glass, or kitchen ventilator louvers need repair." },
   { title: "Heavy Domal Sliding Door Issues", desc: "Heavy luxury Domal panel tilted, dragging on the marble frame, or extremely stiff to slide." },
   { title: "Need Brand New Custom Windows", desc: "Old wooden/iron frames are rusted. Want brand new Jindal aluminium sliding windows custom fitted." },
 ] as const;
@@ -100,7 +111,6 @@ export const serviceCategories = [
       { name: "Sliding Window Track Repair", path: "/window-track-repair-powai", desc: "Bent, worn or dirty bottom tracks repaired or replaced so shutters stop jumping off and slide smoothly." },
       { name: "Lock & Latch Replacement", path: "/window-lock-repair-powai", desc: "Replace sliding glass door locks, aluminium latches and handles for smooth & secure operation." },
       { name: "Window Glass Replacement", path: "/window-glass-replacement-powai", desc: "Cracked or broken sliding door glass repair and window glass pane replacement with safe cleanup." },
-      { name: "Glass Shop & Toughened Glass", path: "/glass-shop-powai", desc: "Window glass, toughened (tuffen) glass, frosted bathroom glass and mirrors cut to size and fitted from our IIT Market, Powai workshop." },
       { name: "Window Alignment & Maintenance", path: "/window-alignment-maintenance-mumbai", desc: "Perfect alignment for smooth operation, track degreasing, and complete servicing for effortless glide." },
     ]
   },
@@ -124,10 +134,6 @@ export const serviceCategories = [
       { name: "Brand New Aluminium Sliding Windows", path: "/new-window-installation-mumbai", desc: "Custom designed, fabricated & installed from our Powai workshop. High-grade Jindal aluminium, smooth-glide rollers, and premium powder-coated finishes." },
       { name: "uPVC Windows & Doors", path: "/upvc-windows-mumbai", desc: "uPVC sliding and casement windows and doors supplied, installed and repaired, including soundproof uPVC with double-glazed glass." },
       { name: "New Domal & Slim Profile Systems", path: "/domal-window-repair-mumbai", desc: "Heavy-duty luxury Domal sliding systems for high-rises and large balcony openings. Maximum wind resistance and acoustic sound isolation." },
-      { name: "Aluminium Doors & Bathroom Doors", path: "/aluminium-door-installation-mumbai", desc: "Waterproof aluminium bathroom doors, sliding & swing glass doors and balcony doors, custom fabricated and installed." },
-      { name: "Bathroom Windows & Exhaust Fan Ventilators", path: "/bathroom-window-mumbai", desc: "Aluminium bathroom windows, louvre ventilators, frosted glass and exhaust fan panels for damp-free washrooms." },
-      { name: "Shower & Bathroom Glass Partitions", path: "/glass-partition-mumbai", desc: "Toughened glass shower partitions, bathroom separators and sliding glass shower doors with rust-free fittings." },
-      { name: "Glass Balcony Railings", path: "/glass-balcony-railing-mumbai", desc: "Toughened glass balcony railings and handrails with rust-free SS fittings for balconies, terraces and staircases." },
       { name: "Aluminium Kitchen Cupboards", path: "/aluminium-kitchen-cupboard-mumbai", desc: "Waterproof, termite-proof aluminium kitchen cabinets, trolleys and utility cupboards made to measure." },
       { name: "Aluminium & Glass Office Partitions", path: "/aluminium-partition-installation-mumbai", desc: "New aluminium and toughened glass partitions, cabins and room dividers for offices, shops and homes." },
       { name: "French Windows, Sliding Folding Doors & Balcony Enclosures", path: "/french-windows-mumbai", desc: "Transform your balcony or living space with full-height floor-to-ceiling glass, custom partitions, and sliding folding systems." },

@@ -26,7 +26,7 @@ import {
   SignsGrid,
   cardClass,
 } from "@/components/site/PageBlocks";
-import { business, businessPostalAddress } from "@/config/business";
+import { business, businessPostalAddress, businessSameAs } from "@/config/business";
 import { getHeroImage } from "@/config/heroImages";
 import { getAreaByName } from "@/config/areas";
 import { useRouterState } from "@tanstack/react-router";
@@ -80,7 +80,7 @@ export function ServicePage({
 }) {
   const pathname = useRouterState({ select: (st) => st.location.pathname });
   const heroImage = getHeroImage(pathname);
-  const keyword = content.areaKeyword ?? "Window & Glass Work";
+  const keyword = content.areaKeyword ?? "Window Services";
   const isRepair = /repair|servicing|alignment|sealing|gasket/i.test(`${pathname} ${keyword}`);
 
   return (
@@ -235,7 +235,7 @@ export function serviceHead({
             telephone: business.phoneE164,
             address: businessPostalAddress,
             hasMap: business.googleBusinessProfileUrl,
-            sameAs: [business.googleBusinessProfileUrl],
+            sameAs: businessSameAs,
           },
         }),
       },

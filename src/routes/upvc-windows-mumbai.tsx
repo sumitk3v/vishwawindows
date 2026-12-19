@@ -17,7 +17,7 @@ const sections = [
     h2: "uPVC Sliding Windows, Casement Windows & Doors",
     body: [
       "uPVC sliding windows: 2-track and 3-track sliding windows, with a mosquito net track if you want one. The most common choice for Mumbai bedrooms and halls.",
-      "uPVC casement windows: open outward on hinges and seal very tightly. Good for noise reduction and for kitchens and bathrooms.",
+      "uPVC casement windows: open outward on hinges and seal very tightly. Good for noise reduction and for kitchens.",
       "uPVC doors: sliding balcony doors and openable doors with multi-point locks.",
       "Soundproof uPVC windows: uPVC frames with laminated or double-glazed (DGU) glass for flats near highways, metro lines and construction.",
     ],

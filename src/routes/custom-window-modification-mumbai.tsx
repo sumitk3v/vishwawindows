@@ -1,21 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, serviceHead } from "@/components/site/ServicePage";
 
-const title = "Kitchen & Bathroom Exhaust Fan Window in Mumbai";
+const title = "Kitchen Exhaust Fan Window & Modification in Mumbai";
 const description =
-  "Exhaust fan windows for kitchens and bathrooms, louvre ventilators, extra mosquito net tracks and new hardware for existing windows in Powai & nearby.";
+  "Kitchen exhaust fan windows, extra mosquito net tracks and new hardware upgrades for existing windows in Powai & nearby.";
 
 const sections = [
   {
     h2: "Kitchen Window With Exhaust Fan",
     body: [
       "Want an exhaust fan in your kitchen without breaking the wall? We modify the existing kitchen window with a fixed panel and a neat round or square cut-out sized for your exhaust fan, sealed properly so rain does not get in.",
-    ],
-  },
-  {
-    h2: "Bathroom Window With Exhaust Fan or Louvres",
-    body: [
-      "For bathrooms we fit an exhaust fan panel or aluminium louvre ventilator with frosted glass, giving ventilation and privacy together.",
     ],
   },
   {
@@ -55,7 +49,7 @@ function Page() {
   return (
     <ServicePage
       content={{
-        h1: "Exhaust Fan Windows for Kitchen & Bathroom, and Window Modification in Mumbai",
+        h1: "Kitchen Exhaust Fan Windows & Window Modification in Mumbai",
         intro:
           "Want to convert difficult-to-operate old windows, add a dedicated mosquito net channel, or retrofit modern flush handles and multipoint locks? Our custom fabrication and retrofitting team handles it on-site with zero wall damage.",
         signs: [

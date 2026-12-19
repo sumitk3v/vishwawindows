@@ -42,7 +42,7 @@ const faqs = [
   },
   {
     q: "Do you repair kitchen and wardrobe sliding doors too?",
-    a: "Yes. We repair aluminium and glass sliding doors in kitchens, balconies, bathrooms and offices.",
+    a: "Yes. We repair aluminium and glass sliding doors in kitchens, balconies and offices.",
   },
   {
     q: "Which areas do you cover for sliding door repair?",

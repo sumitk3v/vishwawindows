@@ -31,7 +31,7 @@ const sections = [
   {
     h2: "Aluminium Fabricator in Powai",
     body: [
-      "We are an aluminium fabricator with our own workshop at IIT Market, Powai. Windows, sliding doors, partitions, bathroom doors and kitchen cupboards are cut and assembled in our workshop and fitted at your home, so you deal with the maker directly, not a middleman.",
+      "We are an aluminium fabricator with our own workshop at IIT Market, Powai. Windows, sliding doors, partitions and kitchen cupboards are cut and assembled in our workshop and fitted at your home, so you deal with the maker directly, not a middleman.",
       "Being close by means quick measurement visits and easy after-service in Powai, Hiranandani, Chandivali, Saki Vihar, Vikhroli, Ghatkopar, Kanjurmarg, Bhandup and Mulund.",
     ],
   },

@@ -18,7 +18,7 @@ const sections = [
   {
     h2: "Magnetic Mosquito Net for Windows & Doors",
     body: [
-      "A magnetic mosquito net has a mesh panel held on the frame with magnetic strips, so it can be taken off for cleaning and put back in seconds. It suits casement windows, bathroom windows and doors where a sliding shutter will not fit.",
+      "A magnetic mosquito net has a mesh panel held on the frame with magnetic strips, so it can be taken off for cleaning and put back in seconds. It suits casement windows and doors where a sliding shutter will not fit.",
     ],
   },
   {
@@ -61,7 +61,7 @@ const faqs = [
   },
   {
     q: "Do you fit magnetic mosquito nets?",
-    a: "Yes. Magnetic mosquito nets suit casement and bathroom windows and doors where a sliding shutter will not fit. They come off easily for cleaning.",
+    a: "Yes. Magnetic mosquito nets suit casement windows and doors where a sliding shutter will not fit. They come off easily for cleaning.",
   },
   {
     q: "Do you fit mosquito nets for doors?",

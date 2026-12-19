@@ -76,8 +76,6 @@ export function Hero() {
                 { to: "/pigeon-net-installation-mumbai", label: "Pigeon Net" },
                 { to: "/invisible-grills-mumbai", label: "Invisible Grill" },
                 { to: "/new-window-installation-mumbai", label: "New Sliding Windows" },
-                { to: "/glass-shop-powai", label: "Glass Work" },
-                { to: "/aluminium-door-installation-mumbai", label: "Bathroom Door" },
               ].map((s) => (
                 <li key={s.to}>
                   <Link
