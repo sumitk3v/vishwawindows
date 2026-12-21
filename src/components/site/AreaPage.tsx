@@ -17,7 +17,9 @@ import {
   WorkGallery,
 } from "@/components/site/Sections";
 import { CardGrid, MarqueeRow, PageHero, SignsGrid, cardClass } from "@/components/site/PageBlocks";
-import { business, businessPostalAddress, businessSameAs, faqs, serviceCategories } from "@/config/business";
+import { QuickAnswer } from "@/components/site/QuickAnswer";
+import { businessRef, webPageSchema } from "@/lib/schema";
+import { business, faqs, serviceCategories } from "@/config/business";
 import { areasList } from "@/config/areas";
 import { getHeroImage } from "@/config/heroImages";
 import { Wrench, ArrowRight } from "lucide-react";
@@ -123,6 +125,8 @@ export function AreaPage({
           locationKey={content.locationKey}
           ctaLabel={`GET FREE QUOTE IN ${content.areaName.toUpperCase()} ➔`}
         />
+
+        <QuickAnswer path={`/${content.slug}`} />
 
         <SignsGrid
           title="Common problems we solve in"
@@ -286,6 +290,7 @@ export function areaHead({
     ],
     links: [{ rel: "canonical", href: fullUrl }],
     scripts: [
+      webPageSchema(fullUrl, title, description),
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -298,18 +303,7 @@ export function areaHead({
             "@type": "Place",
             name: areaName === "Mumbai" ? "Mumbai" : `${areaName}, Mumbai`,
           },
-          provider: {
-            "@type": "HomeAndConstructionBusiness",
-            "@id": `${business.siteUrl}/#business`,
-            name: business.name,
-            alternateName: business.alternateNames,
-            url: business.siteUrl,
-            telephone: business.phoneE164,
-            priceRange: "₹₹",
-            address: businessPostalAddress,
-            hasMap: business.googleBusinessProfileUrl,
-            sameAs: businessSameAs,
-          },
+          provider: businessRef,
         }),
       },
       {

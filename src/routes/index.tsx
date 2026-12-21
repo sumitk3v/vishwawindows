@@ -22,7 +22,9 @@ import {
   RealWorkGallery,
 } from "@/components/site/Sections";
 import { faqs } from "@/config/business";
-import { business, businessPostalAddress, businessSameAs } from "@/config/business";
+import { business } from "@/config/business";
+import { QuickAnswer } from "@/components/site/QuickAnswer";
+import { webPageSchema } from "@/lib/schema";
 import heroVideo from "@/assets/videos/hero-sliding-window-pigeon-net-installation-mumbai.mp4";
 import heroPoster from "@/assets/images/hero-sliding-window-pigeon-net-installation-mumbai.jpg";
 
@@ -51,42 +53,7 @@ export const Route = createFileRoute("/")({
       { rel: "preload", as: "image", href: heroPoster, fetchPriority: "high" },
     ],
     scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          "@id": `${liveUrl}/#website`,
-          name: business.name,
-          alternateName: business.alternateNames,
-          url: `${liveUrl}/`,
-          publisher: { "@id": `${liveUrl}/#business` },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "HomeAndConstructionBusiness",
-          "@id": `${liveUrl}/#business`,
-          name: business.name,
-          logo: `${liveUrl}${business.logoPath}`,
-          alternateName: business.alternateNames,
-          image: `${liveUrl}${heroPoster}`,
-          description,
-          url: liveUrl,
-          telephone: business.phoneE164,
-          priceRange: "₹₹",
-          areaServed: business.serviceAreas.map((a) => ({
-            "@type": "Place",
-            name: `${a}, Mumbai`,
-          })),
-          address: businessPostalAddress,
-          hasMap: business.googleBusinessProfileUrl,
-          sameAs: businessSameAs,
-          ...(business.hours ? { openingHours: business.hours } : {}),
-        }),
-      },
+      webPageSchema(`${liveUrl}/`, title, description),
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -114,6 +81,7 @@ function Index() {
       <main>
         {/* Phase 1: Hook, Agitation & The Epiphany */}
         <Hero />
+        <QuickAnswer path="/" />
         <ProblemSelector />
         <FoundersStory />
         <UsVsThem />

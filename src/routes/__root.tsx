@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { business } from "../config/business";
 import { installLeadTracking } from "../lib/analytics";
+import { siteGraph } from "../lib/schema";
 
 function NotFoundComponent() {
   return (
@@ -118,6 +119,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(siteGraph) }],
   }),
   shellComponent: RootShell,
   component: RootComponent,

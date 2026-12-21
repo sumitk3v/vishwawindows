@@ -26,7 +26,9 @@ import {
   SignsGrid,
   cardClass,
 } from "@/components/site/PageBlocks";
-import { business, businessPostalAddress, businessSameAs } from "@/config/business";
+import { QuickAnswer } from "@/components/site/QuickAnswer";
+import { businessRef, webPageSchema } from "@/lib/schema";
+import { business } from "@/config/business";
 import { getHeroImage } from "@/config/heroImages";
 import { getAreaByName } from "@/config/areas";
 import { useRouterState } from "@tanstack/react-router";
@@ -96,6 +98,8 @@ export function ServicePage({
           locationKey={content.locationKey}
           ctaLabel={isRepair ? "GET MY FREE 15-MIN DIAGNOSIS ➔" : "GET MY FREE QUOTE ➔"}
         />
+
+        <QuickAnswer path={pathname} />
 
         <SignsGrid
           title={isRepair ? "Signs you need" : "Is this"}
@@ -214,6 +218,7 @@ export function serviceHead({
     ],
     links: [{ rel: "canonical", href: fullUrl }],
     scripts: [
+      webPageSchema(fullUrl, title, description),
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -226,17 +231,7 @@ export function serviceHead({
             "@type": "Place",
             name: `${a}, Mumbai`,
           })),
-          provider: {
-            "@type": "HomeAndConstructionBusiness",
-            "@id": `${business.siteUrl}/#business`,
-            name: business.name,
-            alternateName: business.alternateNames,
-            url: business.siteUrl,
-            telephone: business.phoneE164,
-            address: businessPostalAddress,
-            hasMap: business.googleBusinessProfileUrl,
-            sameAs: businessSameAs,
-          },
+          provider: businessRef,
         }),
       },
       {
